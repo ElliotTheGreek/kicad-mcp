@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+python/__pycache__/
+python/*.pyc
+python/.venv/
+
+# Build output
+dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+kicad-mcp*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+
+# Cache
+.cache/
+*.tsbuildinfo
