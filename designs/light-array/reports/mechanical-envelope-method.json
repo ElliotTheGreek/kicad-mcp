@@ -1,0 +1,13 @@
+{
+  "method": "Nominal full PCB envelope replacing KiCad substrate body; component positions unchanged",
+  "native_substrate_bounds_Z_mm": [
+    -0.0,
+    1.109998
+  ],
+  "nominal_pcb_thickness_mm": 1.2,
+  "nominal_pcb_bounds_Z_mm": [
+    -0.04500099999999996,
+    1.154999
+  ],
+  "tolerance_note": "Nominal envelope only; allow fabrication, solder and component tolerances plus0.5mm enclosure clearance."
+}

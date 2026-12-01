@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "crc_reference_vectors": 3,
+  "protocol_cases": [
+    {
+      "case": "valid identities and CRC",
+      "passed": true
+    },
+    {
+      "case": "missing",
+      "passed": true
+    },
+    {
+      "case": "nack",
+      "passed": true
+    },
+    {
+      "case": "short",
+      "passed": true
+    },
+    {
+      "case": "wrongvariant",
+      "passed": true
+    },
+    {
+      "case": "write",
+      "passed": true
+    },
+    {
+      "case": "sgpshort",
+      "passed": true
+    },
+    {
+      "case": "selftest",
+      "passed": true
+    },
+    {
+      "case": "crc",
+      "passed": true
+    }
+  ],
+  "hardware_tested": false
+}

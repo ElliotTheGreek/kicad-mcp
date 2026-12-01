@@ -15,6 +15,8 @@ import {
 
 import { getConfig, Config } from './config.js';
 import { logger } from './utils/logger.js';
+import { getKiCadClient } from './integrations/kicad/ipc-client.js';
+import { stopLocalRouting } from './integrations/freerouting/local.js';
 import { toolRegistry, ToolRegistry } from './mcp/tools/index.js';
 import { resourceRegistry, ResourceRegistry } from './mcp/resources/index.js';
 import { promptRegistry, PromptRegistry } from './mcp/prompts/index.js';
@@ -56,6 +58,7 @@ export class KiCadMcpServer {
     this.toolRegistry = toolRegistry;
     this.resourceRegistry = resourceRegistry;
     this.promptRegistry = promptRegistry;
+    getKiCadClient().on('disconnected', () => this.updateState({ kicadConnected: false }));
 
     this.setupHandlers();
     this.setupErrorHandling();
@@ -244,6 +247,8 @@ export class KiCadMcpServer {
    */
   public async stop(): Promise<void> {
     logger.info('Stopping KiCad MCP Server');
+    await getKiCadClient().stop();
+    stopLocalRouting();
     await this.server.close();
     logger.info('KiCad MCP Server stopped');
   }

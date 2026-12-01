@@ -1,0 +1,85 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T20:15:56",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "gas-array.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Hole clearance violation (pad clearance 0.9000 mm; actual 0.5659 mm)",
+            "items": [
+                {
+                    "description": "Track [/SCL] on B.Cu, length 3.5408 mm",
+                    "pos": {
+                        "x": 33.7855,
+                        "y": 12.7
+                    },
+                    "uuid": "c68b5af7-30ff-462e-9476-6586f53d9322"
+                },
+                {
+                    "description": "NPTH pad of H4",
+                    "pos": {
+                        "x": 36.4,
+                        "y": 12.3
+                    },
+                    "uuid": "1c84904a-f3c7-4a86-a94d-8119b3cfb3e8"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/V3V3] on F.Cu, length 0.8125 mm",
+                    "pos": {
+                        "x": 28.4,
+                        "y": 11.1875
+                    },
+                    "uuid": "46ee3fad-a47b-4054-919f-c77cc982fcd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/V1V8] on F.Cu, length 0.0001 mm",
+                    "pos": {
+                        "x": 26.1899,
+                        "y": 11.1888
+                    },
+                    "uuid": "2fae3841-ceae-4b53-84fa-05b32bb1bbf9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/FAN_5V] on B.Cu, length 2.0124 mm",
+                    "pos": {
+                        "x": 18.95,
+                        "y": 4.6763
+                    },
+                    "uuid": "1514ea91-c0d7-43aa-8a4d-e578d728619d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

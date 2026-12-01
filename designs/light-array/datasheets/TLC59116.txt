@@ -1,0 +1,2697 @@
+
+=== PDF PAGE 1 ===
+                               Product        Sample &         Technical            Tools &          Support &
+                                Folder         Buy            Documents         Software        Community
+
+
+                                                                             TLC59116
+
+                                                                        SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+        TLC59116 16-Channel FM+ I2C-Bus Constant-Current LED Sink Driver
+1  Features                                                                                                                                                                                                                                                                                                                                                                  1
+•  16 LED Drivers (Each Output Programmable at           •  Supports Hot Insertion
+    Off, On, Programmable LED Brightness, or                 •  Low Standby Current
+   Programmable Group Dimming and Blinking                                                                           •  3.3-V or 5-V Supply Voltage
+   Mixed With Individual LED Brightness)
+                                                                           •  5.5-V Tolerant Inputs
+•  16 Constant-Current Output Channels
+                                                                           •  Offered in 28-Pin Thin Shrink Small-Outline
+•  256-Step (8-Bit) Linear Programmable Brightness                                                  Package (TSSOP) (PW) and 32-Pin Quad
+   Per LED Output Varying From Fully Off (Default)                                                           Flatpack No Lead (QFN)
+    to Maximum Brightness Using a 97-kHz PWM
+                                                                           •  –40 °C to 85 °C Operation
+   Signal
+•  256-Step Group Brightness Control Allows         2  Applications
+   General Dimming [Using a 190-Hz PWM Signal
+                                                                           •  Gaming   From Fully Off to Maximum Brightness (Default)]
+                                                                           •  Small Signage•  256-Step Group Blinking With Frequency
+   Programmable From 24 Hz to 10.73 s and Duty           •   Industrial Equipment
+   Cycle From 0% to 99.6%
+                                        3  Description•  Four Hardware Address Pins Allow 14 TLC59116
+   Devices to Be Connected to Same I2C Bus          The TLC59116 is an I2C bus controlled 16-channel
+                                         LED driver that is optimized for red/green/blue/amber•  Four Software-Programmable I2C Bus Addresses
+                                             (RGBA) color mixing and backlight application. Each
+   (One LED Group Call Address and Three LED                                         LED output has its own 8-bit resolution (256 steps)
+   Sub Call Addresses) Allow Groups of Devices to                                                          fixed-frequency   individual PWM   controller   that
+  Be Addressed at Same Time in Any Combination      operates  at 97  kHz,  with a  duty  cycle  that  is
+•  Software Reset Feature (SWRST Call) Allows          adjustable from 0% to 99.6%.
+   Device to Be Reset Through I2C Bus
+                                                               Device Information(1)
+•  Up to 14 Possible Hardware-Adjustable Individual
+   I2C Bus Addresses Per Device, So That Each          PART NUMBER  PACKAGE       BODY SIZE (NOM)
+   Device Can Be Programmed                                      TSSOP (28)         9.70 mm × 4.40 mm                                                         TLC59116
+•  Open-Load and Overtemperature Detection Mode                    VQFN (32)           5.00 mm × 5.00 mm
+    to Detect Individual LED Errors                                   (1) For all available packages, see the orderable addendum at
+                                                                            the end of the datasheet.
+•  Output State Change Programmable on
+   Acknowledge or Stop Command to Update                                                     TLC59116 Typical Application
+   Outputs Byte-by-Byte or All at Same Time (Default
+    to Change on Stop)                                                             +5V          IN     SHDN
+
+
+                                                                                                                                                                                     +3.3V•  Output Current Adjusted Through an External                              GND OUT SENSE
+   Resistor                                                                                                                +3.3V                                                                                                                    ...
+•  Constant Output Current Range: 5 mA to 120 mA                          SCL                   SCL           VDD
+•  Maximum Output Voltage: 17 V                                                   SDA                  SDA           OUT15
+                                                                                                                                                                                                  MCU    RESET                RESET          OUT14
+•  25-MHz Internal Oscillator Requires No External                                                         A0-A3  TLC59116  OUT13
+   Components                                                                                                                   OUT1...
+
+                                                                                                                                           OUT0•  1-MHz Fast-mode Plus (FMT) Compatible I2C Bus                                                  R-EXT
+   Interface With 30-mA High-Drive Capability on                                                     GND
+  SDA Output for Driving High-Capacitive Buses                                             REXT
+•   Internal Power-On Reset
+•  Noise Filter on SCL and SDA Inputs
+•  No Glitch on Power-Up
+•  Active-Low Reset
+
+
+
+
+
+1
+
+
+
+     An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+        intellectual property matters and other important disclaimers. PRODUCTION DATA.
+
+=== PDF PAGE 2 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+                                Table of Contents
+
+  1    Features.................................................................. 1               9.2  Functional Block Diagram ....................................... 12
+  2   Applications ........................................................... 1               9.3  Feature Description................................................. 12
+  3   Description ............................................................. 1               9.4  Device Functional Modes........................................ 15
+                                                                               9.5  Register Maps......................................................... 15  4   Revision History..................................................... 2
+                                                       10  Application and Implementation........................ 23  5   Description (continued)......................................... 3
+                                                                            10.1  Application Information.......................................... 23
+  6   Pin Configuration and Functions......................... 4
+                                                                            10.2  Typical Application ................................................ 28
+  7    Specifications......................................................... 6
+                                                       11  Power Supply Recommendations ..................... 30
+        7.1  Absolute Maximum Ratings ...................................... 6
+                                                       12   Layout................................................................... 30        7.2  Handling Ratings....................................................... 6
+                                                                            12.1  Layout Guidelines ................................................. 30
+        7.3  Recommended Operating Conditions ...................... 6
+                                                                            12.2  Layout Example .................................................... 30
+        7.4  Thermal Information.................................................. 6
+                                                                            12.3  Thermal Considerations........................................ 31
+        7.5  Electrical Characteristics........................................... 7
+        7.6  Timing Requirements................................................ 8       13  Device and Documentation Support ................. 32
+        7.7  Typical Characteristics.............................................. 9              13.1   Trademarks........................................................... 32
+                                                                            13.2  Electrostatic Discharge Caution............................ 32  8  Parameter Measurement Information ................ 10
+                                                                            13.3   Glossary................................................................ 32
+  9   Detailed Description ............................................ 12
+                                                       14  Mechanical, Packaging, and Orderable        9.1  Overview ................................................................. 12
+                                                                 Information ........................................................... 32
+
+
+4  Revision History
+NOTE: Page numbers for previous revisions may differ from page numbers in the current version.
+
+
+Changes from Revision D (June 2011) to Revision E                                                Page
+
+•  Added Pin Configuration and Functions section, ESD Ratings table, Feature Description section, Device Functional
+   Modes, Application and Implementation section, Power Supply Recommendations section, Layout section, Device
+   and Documentation Support section, and Mechanical, Packaging, and Orderable Information section  .............................. 1
+
+
+
+Changes from Revision C (June 2010) to Revision D                                                Page
+
+•  Added Output Current vs Output Voltage Figure. .................................................................................................................. 9
+
+•  Changed "SLEEP" to "OSC" in Mode Register 1 (MODE1) Table....................................................................................... 16
+
+•  Added Bits 6 and 4 to the Mode Register 2 Bit Description Table....................................................................................... 16
+
+•  Changed VALUES column in the Mode Register 2 Bit Description Table. .......................................................................... 16
+
+
+
+
+
+2      Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 3 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+5  Description (continued)
+The individual PWM controller allows each LED to be set to a specific brightness value. An additional 8-bit
+resolution (256 steps) group PWM controller has both a fixed frequency of 190 Hz and an adjustable frequency
+between 24 Hz to once every 10.73 seconds, with a duty cycle that is adjustable from 0% to 99.6%. The group
+PWM controller dims or blinks all LEDs with the same value.
+
+Each LED output can be off, on (no PWM control), or set at its individual PWM controller value at both individual
+and group PWM controller values.
+
+The TLC59116 operates with a supply voltage range of 3 V to 5.5 V and the outputs are 17 V tolerant. LEDs can
+be directly connected to the TLC59116 device outputs.
+Software programmable LED Group and three Sub Call I2C-bus addresses allow  all or defined groups of
+TLC59116 devices to respond to a common I2C-bus address, allowing for example, all the same color LEDs to
+be turned on or off at the same time or marquee chasing effect, thus minimizing I2C-bus commands.
+
+Four hardware address pins allow up to 14 devices on the same bus.
+The Software Reset (SWRST) Call allows the master to perform a reset of the TLC59116 through the I2C-bus,
+identical to the Power-On Reset (POR) that initializes the registers to their default state causing the outputs to be
+set high (LED off). This allows an easy and quick way to reconfigure all device registers to the same condition.
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback      3
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 4 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+6  Pin Configuration and Functions
+
+
+                                   PW PACKAGE
+                                                (TOP VIEW)
+
+                             REXT    1           28     VCC
+                                  A0    2           27   SDA
+                                  A1    3           26   SCL
+                                  A2    4           25   RESET
+                                  A3    5           24   GND
+                             OUT0    6           23   OUT15
+                             OUT1    7           22   OUT14
+                             OUT2    8           21   OUT13
+                             OUT3    9           20   OUT12
+                           GND    10          19   GND
+                             OUT4    11          18   OUT11
+                             OUT5    12          17   OUT10
+                             OUT6    13          16   OUT9
+                             OUT7    14          15   OUT8
+
+
+                                      RHB PACKAGE
+                                                (TOP VIEW)
+
+                                                  A1  A0   REXT  NC  NC   VCC   SDA   SCL
+
+
+
+                                                    32  31  30  29  28  27  26  25
+                                  A2      1                            24    RESET
+
+                                  A3       2                            23    GND
+                             OUT0       3                            22     OUT15
+                             OUT1       4        Exposed         21     OUT14
+                                                      Thermal Pad       20                             OUT2       5                                                                  OUT13
+                                                     6                            19                             OUT3                                OUT12
+                                                     7                            18                          GND                            GND
+                                                     8                            17
+                             OUT4                                OUT11
+                                                      9  10  11  12 13  14  15  16
+
+                                                                                                    OUT5   OUT6   OUT7  NC  NC   OUT8   OUT9    OUT10
+
+       NC - No internal connection
+                   If used, the exposed thermal pad must be connected as a secondary ground.
+
+                                          Pin Functions
+
+              PIN
+                                               I/O(1)                              DESCRIPTION
+  NAME   PW NO.  RHB NO.
+
+ REXT          1        30                I      Input terminal used to connect an external resistor for setting up all output currents
+
+ A0             2        31                I     Address input 0
+
+ A1             3        32                I     Address input 1
+
+ A2             4         1                 I     Address input 2
+
+ A3             5         2                 I     Address input 3
+
+ OUT0          6         3      O     Constant current output 0
+
+ OUT1          7         4      O     Constant current output 1
+
+ OUT2          8         5      O     Constant current output 2
+
+ OUT3          9         6      O     Constant current output 3
+
+ GND           10        7              Ground
+
+
+(1)    I = input, O = output
+
+4      Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 5 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+                                     Pin Functions (continued)
+
+              PIN
+                                               I/O(1)                              DESCRIPTION
+  NAME   PW NO.  RHB NO.
+
+ OUT4          11        8      O     Constant current output 4
+
+ OUT5          12        9      O     Constant current output 5
+
+ OUT6          13        10     O     Constant current output 6
+
+ OUT7          14        11     O     Constant current output 7
+
+ OUT8          15        14     O     Constant current output 8
+
+ OUT9          16        15     O     Constant current output 9
+
+ OUT10         17        16     O     Constant current output 10
+
+ OUT11         18        17     O     Constant current output 11
+
+ GND           19        18             Ground
+
+ OUT12         20        19     O     Constant current output 12
+
+ OUT13         21        20     O     Constant current output 13
+
+ OUT14         22        21     O     Constant current output 14
+
+ OUT15         23        22     O     Constant current output 15
+
+ GND           24        23             Ground
+
+ RESET         25        24                I      Active-low reset input
+
+ SCL           26        25                I       Serial clock input
+
+ SDA           27        26         I/O     Serial data input/output
+
+ VCC            28        27    —    Power supply
+
+                            12, 13,
+ NC       —         —    No internal connection
+                            28, 29
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback      5
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 6 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+7  Specifications
+
+7.1  Absolute Maximum Ratings
+over operating free-air temperature (unless otherwise noted)(1)
+
+                                                                       MIN         MAX         UNIT
+
+ VCC  Supply voltage                                                              0               7          V
+ VI    Input voltage                                                                       –0.4          VCC + 0.4       V
+ VO   Output voltage                                                                      –0.5             20          V
+ IO   Output current per channel                                                                   120        mA
+ TJ   Junction temperature                                                        –40             150          °C
+
+(1)  Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+     only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under Recommended
+     Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+
+7.2  Handling Ratings
+
+                                                                              MIN     MAX      UNIT
+
+ Tstg      Storage temperature range                                                        –55       150        °C
+
+                          Human body model (HBM), per ANSI/ESDA/JEDEC JS-001, all               1500
+                                         pins(1)
+ V(ESD)    Electrostatic discharge                                                                    V
+                               Charged device model (CDM), per JEDEC specification                      500
+                              JESD22-C101, all pins(2)
+
+(1)  JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(2)  JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+
+7.3 Recommended Operating Conditions
+
+All unused inputs of the device must be held at VCC or GND to ensure proper device operation
+                                                                                    MIN     MAX  UNIT
+
+ VCC    Supply voltage                                                                           3         5.5   V
+ VIH     High-level input voltage                        SCL, SDA, RESET, A0, A1, A2, A3           0.7 × VCC       VCC   V
+ VIL     Low-level input voltage                         SCL, SDA, RESET, A0, A1, A2, A3                0   0.3 × VCC   V
+ VO     Supply voltage to output pins                 OUT0 to OUT15                                        17   V
+                                                                     VCC = 3 V                        20
+ IOL     Low-level output current sink                SDA                                        mA
+                                                                     VCC = 5 V                        30
+ IO      Output current per channel                  OUT0 to OUT15                               5       120  mA
+ TA     Operating free-air temperature                                                             –40        85   °C
+
+7.4  Thermal Information
+
+                                                                              TLC59116
+                      THERMAL METRIC(1)                       PW         RHB         UNIT
+
+                                                                            28 PINS        32 PINS
+
+ RθJA         Junction-to-ambient thermal resistance                                   78              34.3
+ RθJC(top)      Junction-to-case (top) thermal resistance                                      18.8             26.3
+ RθJB          Junction-to-board thermal resistance                                     36               8.3
+                                                                                                    °C/W
+ ψJT           Junction-to-top characterization parameter                                       0.5               0.4
+ ψJB          Junction-to-board characterization parameter                                  35.5              8.2
+ RθJC(bot)      Junction-to-case (bottom) thermal resistance                                     n/a               3.3
+
+(1)  For more information about traditional and new thermal metrics, see the IC Package Thermal Metrics application report, SPRA953.
+
+
+
+
+
+6      Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 7 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+
+7.5  Electrical Characteristics
+
+VCC = 3 V to 5.5 V, TA = –40 °C to 85 °C (unless otherwise noted)
+              PARAMETER                        TEST CONDITIONS            MIN      TYP(1)  MAX  UNIT
+
+                                SCL, SDA, A0,
+              Input / output leakage
+  II                                  A1, A2, A3,       VI = VCC or GND                                                ±0.3   μA              current
+                           RESET
+
+            Output leakage current   OUT0 to OUT15 VO = 17 V, TJ = 25°C                                               0.5   μA
+ VPOR      Power-on reset voltage                                                                                 2.5         V
+                                             VCC = 3 V, VOL = 0.4 V                     20
+ IOL         Low-level output current  SDA                                                      mA
+                                             VCC = 5 V, VOL = 0.4 V                     30
+ IO(1)        Output current 1       OUT0 to OUT15 VO = 0.6 V, Rext = 720 Ω, CG = 0.992(2)                  26       mA
+                                                             IO = 26 mA, VO = 0.6 V, Rext = 720 Ω,            Output current error     OUT0 to OUT15                                                ±8%
+                                                      TJ = 25°C
+            Output channel to                             IO = 26 mA, VO = 0.6 V, Rext = 720 Ω,                           OUT0 to OUT15                                                ±6%
+            channel current error                      TJ = 25°C
+ IO(2)        Output current 2       OUT0 to OUT15 VO = 0.8 V, Rext = 360 Ω, CG = 0.992(2)                  52       mA
+                                                             IO = 52 mA, VO = 0.8 V, Rext = 360 Ω,            Output current error     OUT0 to OUT15                                                ±8%
+                                                      TJ = 25°C
+            Output channel to                             IO = 52 mA, VO = 0.8 V, Rext = 360 Ω,                           OUT0 to OUT15                                                ±6%
+            channel current error                      TJ = 25°C
+ IOUT vs     Output current vs output               VO = 1 V to 3 V, IO = 26 mA                              ±0.1                           OUT0 to OUT15                                                         %/V
+ VOUT       voltage regulation                    VO = 3 V to 5.5 V, IO = 26 mA to 120 mA                  ±1
+
+            Threshold current 1 for                                                                               0.5 ×
+ IOUT,Th1                     OUT0 to OUT15  IOUT,target = 26 mA              error detection                                                                         ITARGET%
+
+            Threshold current 2 for                                                                               0.5 ×
+ IOUT,Th2                     OUT0 to OUT15  IOUT,target = 52 mA              error detection                                                                         ITARGET%
+
+            Threshold current 3 for                                                                               0.5 ×
+ IOUT,Th3                     OUT0 to OUT15  IOUT,target = 104 mA              error detection                                                                         ITARGET%
+ TSD        Overtemperature shutdown(3)                                                   150       175    200   °C
+ THYS        Restart hysteresis                                                                        15          °C
+
+                                SCL, A0, A1,
+ Ci           Input capacitance                            VI = VCC or GND                                     5         pF                                    A2, A3, RESET
+
+              Input / output
+ Cio                        SDA              VI = VCC or GND                                     8         pF            capacitance
+
+                                                    OUT0 to OUT15 = OFF,
+                                                                                                        25
+                                                                                Rext = Open
+
+                                                    OUT0 to OUT15 = OFF,
+                                                                                                        29
+                                                                                Rext = 720 Ω
+
+                                                    OUT0 to OUT15 = OFF,
+                                                                                                        32
+                                                                                Rext = 360 Ω
+
+                                                    OUT0 to OUT15 = OFF,
+ ICC        Supply current                        VCC = 5.5 V                                               37  mA                                                                                Rext = 180 Ω
+
+                                                    OUT0 to OUT15 = ON,
+                                                                                                        29
+                                                                                Rext = 720 Ω
+
+                                                    OUT0 to OUT15 = ON,
+                                                                                                        32
+                                                                                Rext = 360 Ω
+
+                                                    OUT0 to OUT15 = ON,
+                                                                                                        37
+                                                                                Rext = 180 Ω
+
+(1)   All typical values are at TA = 25 °C.
+(2) CG is the Current Gain and is defined in Table 12.
+(3)  Specified by design
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback      7
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 8 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+7.6  Timing Requirements
+
+TA = –40 °C to 85 °C
+                                    STANDARD MODE       FAST MODE       FAST MODE PLUS
+                                                           I2C BUS                 I2C BUS                 I2C BUS        UNIT
+                                             MIN     MAX        MIN     MAX      MIN     MAX
+ I2C INTERFACE
+ fSCL      SCL clock frequency(1)                      0       100           0       400         0      1000   kHz
+             I2C bus free time between Stop and
+ tBUF                                                       4.7                       1.3                      0.5              μs               Start conditions
+
+ tHD;STA     Hold time (repeated) Start condition            4                       0.6                    0.26              μs
+
+             Set-up time for a repeated Start
+ tSU;STA                                                     4.7                       0.6                    0.26              μs              condition
+
+ tSU;STO      Set-up time for Stop condition                 4                       0.6                    0.26              μs
+ tHD;DAT     Data hold time                             0                     0                    0              ns
+ tVD;ACK     Data valid acknowledge time(2)                 0.3        3.45           0.1         0.9        0.05        0.45   μs
+ tVD;DAT     Data valid time(3)                              0.3        3.45           0.1         0.9        0.05        0.45   μs
+ tSU;DAT     Data set-up time                         250                   100                   50              ns
+ tLOW      Low period of SCL clock                       4.7                       1.3                      0.5              μs
+ tHIGH       High period of SCL clock                    4                       0.6                    0.26              μs
+               Fall time of both SDA and SCL                                                                   (6)
+  tf             signals(4) (5)                                       300  20+0.1Cb          300                  120   ns
+
+            Rise time of both SDA and SCL                                                                  (6)
+ tr                                                         1000  20+0.1Cb          300                  120   ns              signals
+
+            Pulse width of spikes that must be
+ tSP                                                          50                    50                   50   ns            suppressed by the input filter(7)
+
+ RESET
+
+ tW         Reset pulse width                         10                    10                   10              ns
+ tREC        Reset recovery time                        0                     0                    0              ns
+ tRESET     Time to reset(8)(9)                        400                   400                  400              ns
+
+(1)  Minimum SCL clock frequency is limited by the bus time-out feature, which resets the serial bus interface if either SDA or SCL is held
+    low for a minimum of 25 ms. Disable bus time-out feature for dc operation.
+(2)  tVD;ACK = time for ACK signal from SCL low to SDA (out) low.
+(3)  tVD;DAT = minimum time for SDA data out to be valid following SCL low.
+(4)  A master device must internally provide a hold time of at least 300 ns for the SDA signal (refer to the VIL of the SCL signal) in order to
+     bridge the undefined region of the SCL falling edge.
+(5)  The maximum tf for the SDA and SCL bus lines is specified at 300 ns. The maximum fall time (tf) for the SDA output stage is specified
+     at 250 ns. This allows series protection resistors to be connected between the SDA and the SCL pins and the SDA/SCL bus lines
+     without exceeding the maximum specified tf.
+(6)  Cb = Total capacitance of one bus line in pF
+(7)  Input filters on the SDA and SCL inputs suppress noise spikes less than 50 ns.
+(8)  Resetting the device while actively communicating on the bus may cause glitches or errant Stop conditions.
+(9)  Upon reset, the full delay will be the sum of tRESET and the RC time constant of the SDA bus.
+
+
+
+
+
+8      Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 9 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+7.7  Typical Characteristics
+
+
+
+   140                                                                     150
+
+
+   120                                                                           125                                                                        IO = 120 mA
+
+(A) 100                                                                                                                                                                                IO = 100 mA
+                                                                           100
+Iout                                                                                                                                        (mA)
+    80                                                                                                                                                                                IO = 80 mA
+
+                                                                            75 Current,  60                                                                                                                                                                                                                                  Current                                                                              IO = 60 mA
+
+                                                                            50                                                                        IO = 40 mA Output  40                                                                                                                                                                                                  Output
+                                                                                                                                                                                         IO = 20 mA                                                                            25
+    20
+                                                                                                                                                                                         IO = 5 mA
+     0                                                                       0
+       0      500    1000    1500    2000    2500    3000    3500    4000       0                       1.0                      2.0                      3.0
+                        R ext (W)                                                          Output Voltage (V)
+                      Figure 1. IOUT,target vs Rext                              Figure 2. Output Current vs Output Voltage
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback      9
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 10 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+8  Parameter Measurement Information
+
+
+                                    Start
+
+         SCL                                                                ACK or Read Cycle
+
+
+
+
+
+         SDA
+                                                                                   30%
+
+                                                                                                                                                               tRESET
+
+
+       RESET                                                                       50%
+
+                                                       tREC
+                                                                                                                             tW
+
+
+        OUTn                                                                       50%
+
+
+                                                                                                                                                               tRESET
+
+                                       Figure 3. Reset Timing
+
+
+
+
+       SDA
+                                tBUF
+                                                                                                                                           tHD;STA                 tSP
+                                                                                  tr                                    tf
+                                              tLOW
+       SCL
+
+                                                      tHD;STA                                                                            tSU;DAT                      tSU;STO
+             P      S                          tHD;DAT          tHIGH           tSU;DAT           Sr                      P
+
+                                    Figure 4. Definition of Timing
+
+
+
+               START            Bit 7
+                                                                         Bit 6                       Bit 7              Bit 8            Acknowledge     STOP Condition
+   Protocol         Condition      MSB                                                            (A6)                   (D1)           (D0)                   (A)                    (P)
+                       (S)            (A7)
+
+               tSU;STA                    tHIGH
+                           tLOW                    1/fSCL
+
+
+
+SCL
+
+                                                           tr
+                                                                                                tf
+
+              tBUF
+
+
+
+
+SDA
+
+
+                     tHD;STA                         tSU;DAT       tHD;DAT             tVD;DAT             tVD;ACK                          TSU;STO
+
+         NOTE: Rise and fall times refer to VIL and VIH.
+                                      Figure 5. I2C Bus Timing
+
+
+
+
+
+10     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 11 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+                     Parameter Measurement Information (continued)
+
+                                                                                              VCC
+                                                                  VCC                  Open
+                                                           GND
+                                                                            RL
+                                   Pulse       VI                 VO
+                                            DUT
+                                  Generator
+                                                      RT                   CL
+
+
+
+         NOTE:
+               •   RL = Load resistance for SDA and SCL; should be >1 kΩat 3-mA or lower current
+               •   CL = Load capacitance; includes jig and probe capacitance
+               •   RT = Termination resistance; should be equal to the output impedance (ZO) of the pulse generator
+
+                         Figure 6. Test Circuit for Switching Characteristics
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     11
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 12 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+9  Detailed Description
+
+9.1  Overview
+The TLC59116 is an I2C bus controlled 16-channel LED driver that is optimized for red/green/blue/amber (RGBA)
+color mixing and backlight application. Each LED output has its own 8-bit resolution (256 steps) fixed-frequency
+individual PWM controller that operates at 97 kHz, with a duty cycle that is adjustable from 0% to 99.6%. The
+individual PWM controller allows each LED to be set to a specific brightness value. An additional 8-bit resolution
+(256 steps) group PWM controller has both a fixed frequency of 190 Hz and an adjustable frequency between 24
+Hz to once every 10.73 seconds, with a duty cycle that is adjustable from 0% to 99.6%. The group PWM
+controller dims or blinks all LEDs with the same value.
+
+9.2  Functional Block Diagram
+
+
+                               A0 A1 A2 A3             REXT       OUT0  OUT1       OUT14 OUT15
+
+
+
+   SCL                                                                    I/O Regulator
+                       Input Filter                    2
+   SDA                                                                I C Bus Control
+
+
+
+                                                                                Output Driver and Error Detection
+                   Power-On
+ RESET           Reset Control
+
+                                                                  LED State
+                     PWM Register X                                    Select Register
+                                Brightness Control
+
+
+
+                   97 kHz         24.3 kHz     GRPFRQ
+                                                     Register
+                                                  GRPPWM
+                                                                              Register
+                 25-MHz
+                                                190 kHz
+                    Oscillator
+                                                                   0 = Permanently off
+
+                                                                   1 = Permanently on     VCC
+
+  GND
+
+
+
+
+9.3  Feature Description
+
+9.3.1  Open-Circuit Detection
+
+The TLC59116 LED open-circuit detection compares the effective current level IOUT with the open load detection
+threshold current IOUT,Th. If IOUT is below the threshold IOUT,Th the TLC59116 detects an open load condition. This
+error status can be read out as an error flag through the registers EFLAG1 and EFLAG2.
+
+For open-circuit error detection, a channel must be on and the PWM must be off.
+
+                                   Table 1. Open-Circuit Detection
+
+                             CONDITION OF OUTPUT
+   STATE OF OUTPUT PORT                           ERROR STATUS CODE            MEANING
+                              CURRENT
+
+                Off                           IOUT = 0 mA                       0                      Detection not possible
+
+
+
+
+
+12     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 13 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+Feature Description (continued)
+
+                            Table 1. Open-Circuit Detection (continued)
+
+                             CONDITION OF OUTPUT
+   STATE OF OUTPUT PORT                           ERROR STATUS CODE            MEANING
+                              CURRENT
+                                           IOUT < IOUT,Th(1)                      0                     Open circuit
+           On
+                                           IOUT ≥IOUT,Th(1)            Channel n error status bit 1               Normal
+
+(1)  IOUT,Th = 0.5 × IOUT,target (typical)
+
+9.3.2  Overtemperature Detection and Shutdown
+
+The TLC59116 LED  is equipped with a global overtemperature sensor and 16 individual channel-selective
+overtemperature sensors.
+•  When the global sensor reaches the trip temperature, all output channels are shut down, and the error status
+    is stored in the internal Error Status register of every channel. After shutdown, the channels automatically
+    restart after cooling down, if the control signal (output latch) remains on. The stored error status is not reset
+    after cooling down and can be read out as the error status code in registers EFLAG1 and EFLAG2.
+•  When one of the channel-specific sensors reaches trip temperature, only the affected output channel is shut
+   down, and the error status is stored only in the internal Error Status register of the affected channel. After
+   shutdown, the channel automatically restarts after cooling down,  if the control signal (output latch) remains
+   on. The stored error status is not reset after cooling down and can be read out as error status code in
+    registers EFLAG1 and EFLAG2.
+
+For channel-specific overtemperature error detection, a channel must be on.
+
+The error flags of open-circuit and overtemperature are ORed to set the EFLAG1 and EFLAG2 registers.
+
+The error status code due to overtemperature is reset when the host writes 1 to bit 7 of the MODE2 register. The
+host must write 0 to bit 7 of the MODE2 register to enable the overtemperature error flag.
+
+                                Table 2. Overtemperature Detection(1)
+
+   STATE OF OUTPUT PORT           CONDITION          ERROR STATUS CODE            MEANING
+
+           On                              Tj < Tj,trip global                      1                          Normal
+    On →all channels Off                   Tj > Tj,trip global                    All error status bits = 0           Global overtemperature
+           On                            Tj < Tj,trip channel n                    1                          Normal
+         On →Off                        Tj > Tj,trip channel n         Channel n error status bit = 0      Channel n overtemperature
+
+(1)  The global shutdown threshold temperature is approximately 170°C.
+
+9.3.3  Power-On Reset (POR)
+
+When power is applied to VCC, an internal power-on reset holds the TLC59116 in a reset condition until VCC
+reaches VPOR. At this point, the reset condition is released and the TLC59116 registers, and I2C bus state
+machine are initialized to their default states (all zeroes), causing all the channels to be deselected. Thereafter,
+VCC must be lowered below 0.2 V to reset the device.
+
+9.3.4  External Reset
+
+A reset can be accomplished by holding the RESET pin low for a minimum of tW. The TLC59116 registers and
+I2C state machine are held in their default states until the RESET input is again high.
+
+This input requires a pullup resistor to VCC if no active connection is used.
+
+9.3.5  Software Reset
+The Software Reset Call (SWRST Call) allows all the devices in the I2C bus to be reset to the power-up state
+value through a specific I2C bus command.
+
+The SWRST Call function is defined as the following:
+ 1. A Start command is sent by the I2C bus master.
+ 2. The reserved SWRST I2C bus address 1101 011 with the R/W bit set to 0 (write) is sent by the I2C bus
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     13
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 14 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+    master.
+ 3. The TLC59116 device(s) acknowledge(s) after seeing the SWRST Call address 1101 0110 (D6h) only. If the
+   R/W bit is set to 1 (read), no acknowledge is returned to the I2C bus master.
+ 4. Once the SWRST Call address has been sent and acknowledged, the master sends two bytes with two
+    specific values (SWRST data byte 1 and byte 2):
+    (a) Byte1 = A5h: the TLC59116 acknowledges this value only. If byte 1 is not equal to A5h, the TLC59116
+       does not acknowledge it.
+    (b) Byte 2 = 5Ah: the TLC59116 acknowledges this value only. If byte 2 is not equal to 5Ah, the TLC59116
+       does not acknowledge it.
+
+      If more than two bytes of data are sent, the TLC59116 does not acknowledge any more.
+ 5. Once the  correct two bytes (SWRST data byte 1 and byte 2  only) have been sent and  correctly
+    acknowledged, the master sends a Stop command to end the SWRST Call. The TLC59116 then resets to
+    the default value (power-up value) and is ready to be addressed again within the specified bus free time
+     (tBUF).
+The I2C bus master may interpret a non-acknowledge from the TLC59116 (at any time) as a SWRST Call Abort.
+The TLC59116 does not initiate a reset of its registers. This happens only when the format of the Start Call
+sequence is not correct.
+
+9.3.6  Individual Brightness Control With Group Dimming/Blinking
+
+A 97-kHz fixed-frequency signal with programmable duty cycle (8 bits, 256 steps) is used to control the individual
+brightness for each LED.
+
+On top of this signal, one of the following signals can be superimposed (this signal can be applied to the four
+LED outputs):
+•  A lower 190-Hz fixed-frequency signal with programmable duty cycle (8 bits, 256 steps) provides a global
+   brightness control.
+•  A programmable frequency signal from 24 Hz to 1/10.73 s (8 bits, 256 steps) provides a global blinking
+    control.
+
+ 1 2 3 4 5 6 7 8 9 10 11  12                                        507   508  509   510  511   512 1 2 3 4 5 6 7 8 9 10
+
+
+
+
+                                          N × 40 ns
+                                                            with N = 0 to 255
+                                           (PWM register)
+
+
+
+    M × 256 × 2 × 40 ns
+        with M = 0 to 255
+                                       256 × 40 ns = 10.24 µs
+     (GRPPWM register)
+                                                      (97.6 kHz)
+
+
+
+     Group Dimming Signal
+
+                                  256 × 2 × 256 × 40 ns = 5.24 ms (190.7 Hz)
+
+                                             1 2 3 4 5 6 7 8
+
+
+
+     Resulting Brightness + Group Dimming Signal
+
+         NOTE:
+
+               •   Minimum pulse width for LEDn brightness control is 40 ns.
+
+               •   Minimum pulse width for group dimming is 20.48 μs.
+
+               •  When M = 1 (GRPPWM register value), the resulting LEDn Brightness Control + Group Dimming signal has two
+               pulses of the LED Brightness Control signal (pulse width = n × 40 ns, with n defined in the PWMx register).
+
+               •   This resulting Brightness + Group Dimming signal shows a resulting control signal with M = 4 (8 pulses).
+
+                          Figure 7. Brightness and Group Dimming Signals
+
+
+14     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 15 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+9.4  Device Functional Modes
+
+9.4.1  Active
+
+Active mode occurs when one or more of the output channels is enabled.
+
+9.4.2  Standby
+Standby mode occurs when all output channels are disabled. Standby mode may be entered via I2C command or
+by pulling the RESET pin low.
+
+9.5  Register Maps
+
+Table 3 describes the registers in the TLC59116.
+
+                                   Table 3. Register Descriptions
+
+   REGISTER
+   NUMBER        NAME       ACCESS(1)                          DESCRIPTION
+      (HEX)
+
+       00      MODE1            R/W    Mode 1
+
+       01      MODE2            R/W    Mode 2
+
+       02      PWM0             R/W     Brightness control LED0
+
+       03      PWM1             R/W     Brightness control LED1
+
+       04      PWM2             R/W     Brightness control LED2
+
+       05      PWM3             R/W     Brightness control LED3
+
+       06      PWM4             R/W     Brightness control LED4
+
+       07      PWM5             R/W     Brightness control LED5
+
+       08      PWM6             R/W     Brightness control LED6
+
+       09      PWM7             R/W     Brightness control LED7
+
+       0A      PWM8             R/W     Brightness control LED8
+
+       0B      PWM9             R/W     Brightness control LED9
+
+      0C      PWM10            R/W     Brightness control LED10
+
+      0D      PWM11            R/W     Brightness control LED11
+
+       0E      PWM12            R/W     Brightness control LED12
+
+       0F      PWM13            R/W     Brightness control LED13
+
+       10      PWM14            R/W     Brightness control LED14
+
+       11      PWM15            R/W     Brightness control LED15
+
+       12      GRPPWM          R/W     Group duty cycle control
+
+       13      GRPFREQ          R/W     Group frequency
+
+       14       LEDOUT0          R/W    LED output state 0
+
+       15       LEDOUT1          R/W    LED output state 1
+
+       16       LEDOUT2          R/W    LED output state 2
+
+       17       LEDOUT3          R/W    LED output state 3
+       18       SUBADR1          R/W     I2C bus subaddress 1
+       19       SUBADR2          R/W     I2C bus subaddress 2
+       1A       SUBADR3          R/W     I2C bus subaddress 3
+       1B       ALLCALLADR        R/W    LED All Call I2C bus address
+
+      1C        IREF              R/W    IREF configuration
+
+      1D       EFLAG1           R       Error flags 1
+
+       1E       EFLAG2           R       Error flags 2
+
+(1) R = read, W = write
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     15
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 16 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+9.5.1 Mode Register 1 (MODE1)
+
+Table 4 describes Mode Register 1.
+
+                   Table 4. MODE1 – Mode Register 1 (Address 00h) Bit Description
+
+    BIT      SYMBOL      ACCESS(1)    VALUE                         DESCRIPTION
+                                                              0(2)     Register auto-increment disabled
+     7            AI2          R
+                                            1      Register auto-increment enabled
+                                                              0(2)     Auto-increment bit 1 = 0
+     6            AI1          R
+                                            1      Auto-increment bit 1 = 1
+                                                              0(2)     Auto-increment bit 0 = 0
+     5            AI0          R
+                                            1      Auto-increment bit 0 = 1
+                                            0     Normal mode(3)
+     4        OSC         R/W
+                                                              1(2)      Oscillator off.
+                                                              0(2)     Device does not respond to I2C bus subaddress 1.
+     3        SUB1         R/W
+                                            1      Device responds to I2C bus subaddress 1.
+                                                              0(2)     Device does not respond to I2C bus subaddress 2.
+     2        SUB2         R/W
+                                            1      Device responds to I2C bus subaddress 2.
+                                                              0(2)     Device does not respond to I2C bus subaddress 3.
+     1        SUB3         R/W
+                                            1      Device responds to I2C bus subaddress 3.
+                                            0      Device does not respond to LED All Call I2C bus address.
+     0       ALLCALL        R/W
+                                                              1(2)     Device responds to LED All Call I2C bus address.
+
+(1) R = read, W = write
+(2)  Default value
+(3)  Requires 500 μs maximum for the oscillator to be up and running once OSC bit has been set to logic 1. Timings on LED outputs are not
+    ensured if PWMx, GRPPWM, or GRPFREQ registers are accessed within the 500-μs window.
+
+
+                                  NOTE
+         The OSC bit (Bit 4) must be set to 0 before any outputs will turn on. Proper operation
+           requires this bit to be 0. Setting the bit to a 1 will turn all channels off.
+
+
+9.5.2 Mode Register 2 (MODE2)
+
+Table 5 describes Mode Register 2.
+
+                   Table 5. MODE2 – Mode Register 2 (Address 01h) Bit Description
+
+    BIT      SYMBOL      ACCESS(1)    VALUE                         DESCRIPTION
+                                                              0(2)     Enable error status flag
+     7        EFCLR         R/W
+                                            1      Clear error status flag
+     6                    R               0(2)     Reserved
+                                                              0(2)    Group control = dimming
+     5       DMBLNK        R/W
+                                            1     Group control = blinking
+     4                    R               0(2)     Reserved
+                                                              0(2)     Outputs change on Stop command(3)
+     3       OCH         R/W
+                                            1      Outputs change on ACK
+     2:0                   R            000(2)    Reserved
+
+(1) R = read, W = write
+(2)  Default value
+(3)  Change of the outputs at the Stop command allows synchronizing outputs of more than one TLC59116. Applicable to registers from 02h
+    (PWM0) to 17h (LEDOUT3) only.
+
+
+
+
+
+16     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 17 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+9.5.3  Brightness Control Registers 0 to 15 (PWM0 to PWM15)
+
+Table 6 describes Brightness Control Registers 0 to 15.
+
+   Table 6. PWM0 to PWM15 – Brightness Control Registers 0 to 15 (Address 02h to 11h) Bit Description
+
+  ADDRESS   REGISTER       BIT      SYMBOL    ACCESS(1)    VALUE              DESCRIPTION
+     02h      PWM0          7:0         IDC0[7:0]      R/W      0000 0000(2) PWM0 individual duty cycle
+     03h      PWM1          7:0         IDC1[7:0]      R/W      0000 0000(2) PWM1 individual duty cycle
+     04h      PWM2          7:0         IDC2[7:0]      R/W      0000 0000(2) PWM2 individual duty cycle
+     05h      PWM3          7:0         IDC3[7:0]      R/W      0000 0000(2) PWM3 individual duty cycle
+     06h      PWM4          7:0         IDC4[7:0]      R/W      0000 0000(2) PWM4 individual duty cycle
+     07h      PWM5          7:0         IDC5[7:0]      R/W      0000 0000(2) PWM5 individual duty cycle
+     08h      PWM6          7:0         IDC6[7:0]      R/W      0000 0000(2) PWM6 individual duty cycle
+     09h      PWM7          7:0         IDC7[7:0]      R/W      0000 0000(2) PWM7 individual duty cycle
+    0Ah      PWM8          7:0         IDC8[7:0]      R/W      0000 0000(2) PWM8 individual duty cycle
+    0Bh      PWM9          7:0         IDC9[7:0]      R/W      0000 0000(2) PWM9 individual duty cycle
+    0Ch      PWM10          7:0        IDC10[7:0]      R/W      0000 0000(2) PWM10 individual duty cycle
+    0Dh      PWM11          7:0        IDC11[7:0]      R/W      0000 0000(2) PWM11 individual duty cycle
+    0Eh      PWM12          7:0        IDC12[7:0]      R/W      0000 0000(2) PWM12 individual duty cycle
+     0Fh      PWM13          7:0        IDC13[7:0]      R/W      0000 0000(2) PWM13 individual duty cycle
+     10h      PWM14          7:0        IDC14[7:0]      R/W      0000 0000(2) PWM14 individual duty cycle
+     11h      PWM15          7:0        IDC15[7:0]      R/W      0000 0000(2) PWM15 individual duty cycle
+
+(1) R = read, W = write
+(2)  Default value
+
+A 97-kHz fixed frequency signal is used for each output. Duty cycle is controlled through 256 linear steps from
+00h (0% duty cycle = LED output off) to FFh (99.6% duty cycle = LED output at maximum brightness). Applicable
+to LED outputs programmed with LDRx = 10 or 11 (LEDOUT0, LEDOUT1, LEDOUT2 and LEDOUT3 registers).
+     Duty cycle = IDCn[7:0] / 256                                                                                                 (1)
+
+9.5.4  Group Duty Cycle Control Register (GRPPWM)
+
+Table 7 describes the Group Duty Cycle Control Register.
+
+          Table 7. GRPPWM – Group Brightness Control Register (Address 12h) Bit Description
+
+  ADDRESS   REGISTER       BIT      SYMBOL    ACCESS(1)    VALUE              DESCRIPTION
+     12h     GRPPWM         7:0        GDC0[7:0]      R/W      1111 1111(2) GRPPWM register
+
+(1) R = read, W = write
+(2)  Default value
+
+When the DMBLNK  bit (MODE2 register)  is programmed with logic 0, a 190-Hz fixed-frequency signal  is
+superimposed with the 97-kHz individual brightness control signal. GRPPWM is then used as a global brightness
+control, allowing the LED outputs to be dimmed with the same value. The value in GRPFREQ is then a Don't
+care.
+
+General brightness for the 16 outputs is controlled through 256 linear steps from 00h (0% duty cycle = LED
+output off) to FFh (99.6% duty cycle = maximum brightness). This is applicable to LED outputs programmed with
+LDRx = 11 (LEDOUT0, LEDOUT1, LEDOUT2 and LEDOUT3 registers).
+
+When DMBLNK bit is programmed with logic 1, the GRPPWM and GRPFREQ registers define a global blinking
+pattern, where GRPFREQ defines the blinking period (from 24 Hz to 10.73 s) and GRPPWM defines the duty
+cycle (ON/OFF ratio in %).
+     Duty cycle = GDC0[7:0] / 256                                                                                                (2)
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     17
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 18 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+9.5.5  Group Frequency Register (GRPFREQ)
+
+Table 8 describes the Group Frequency Register.
+
+             Table 8. GRPFREQ – Group Frequency Register (Address 13h) Bit Description
+
+  ADDRESS   REGISTER       BIT      SYMBOL    ACCESS(1)    VALUE              DESCRIPTION
+     13h     GRPFREQ        7:0       GFRQ[7:0]      R/W      0000 0000(2) GRPFREQ register
+
+(1) R = read, W = write
+(2)  Default value
+
+GRPFREQ is used to program the global blinking period when the DMBLNK bit (MODE2 register) is equal to 1.
+Value in this register is a Don't care when DMBLNK = 0. This is applicable to LED output programmed with
+LDRx = 11 (LEDOUT0, LEDOUT1, LEDOUT2 and LEDOUT3 registers).
+
+The blinking period is controlled through 256 linear steps from 00h (41 ms, frequency 24 Hz) to FFh (10.73 s).
+    Global blinking period (seconds) = (GFRQ[7:0] + 1) / 24
+
+9.5.6 LED Driver Output State Registers 0 to 3 (LEDOUT0 to LEDOUT3)
+
+Table 9 describes LED Driver Output State Registers 0 to 3.
+
+     Table 9. LEDOUT0 to LEDOUT3 – LED Driver Output State Registers 0 to 3 (Address 14h to 17h)
+                                                  Bit Description
+
+  ADDRESS   REGISTER       BIT      SYMBOL    ACCESS(1)    VALUE              DESCRIPTION
+                                    7:6        LDR3[1:0]      R/W            00(2)     LED3 output state control
+                                    5:4        LDR2[1:0]      R/W            00(2)     LED2 output state control
+     14h      LEDOUT0
+                                    3:2        LDR1[1:0]      R/W            00(2)     LED1 output state control
+                                    1:0        LDR0[1:0]      R/W            00(2)     LED0 output state control
+                                    7:6        LDR7[1:0]      R/W            00(2)     LED7 output state control
+                                    5:4        LDR6[1:0]      R/W            00(2)     LED6 output state control
+     15h      LEDOUT1
+                                    3:2        LDR5[1:0]      R/W            00(2)     LED5 output state control
+                                    1:0        LDR4[1:0]      R/W            00(2)     LED4 output state control
+                                    7:6       LDR11[1:0]     R/W            00(2)     LED11 output state control
+                                    5:4       LDR10[1:0]     R/W            00(2)     LED10 output state control
+     16h      LEDOUT2
+                                    3:2        LDR9[1:0]      R/W            00(2)     LED9 output state control
+                                    1:0        LDR8[1:0]      R/W            00(2)     LED8 output state control
+                                    7:6       LDR15[1:0]     R/W            00(2)     LED15 output state control
+                                    5:4       LDR14[1:0]     R/W            00(2)     LED14 output state control
+     17h      LEDOUT3
+                                    3:2       LDR13[1:0]     R/W            00(2)     LED13 output state control
+                                    1:0       LDR12[1:0]     R/W            00(2)     LED12 output state control
+
+(1) R = read, W = write
+(2)  Default value
+
+LDRx = 00: LED driver x is off (default power-up state).
+
+LDRx = 01: LED driver x is fully on (individual brightness and group dimming/blinking not controlled).
+
+LDRx = 10: LED driver x is individual brightness can be controlled through its PWMx register.
+
+LDRx = 11: LED driver x is individual brightness and group dimming/blinking can be controlled through its PWMx
+register and the GRPPWM registers.
+
+
+
+
+
+18     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 19 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+9.5.7  I2C Bus Subaddress Registers 1 to 3 (SUBADR1 to SUBADR3)
+Table 10 describes I2C Bus Subaddress Registers 1 to 3.
+
+      Table 10. SUBADR1 to SUBADR3 – I2C Bus Subaddress Registers 1 to 3 (Address 18h to 1Ah)
+                                                  Bit Description
+
+  ADDRESS   REGISTER       BIT      SYMBOL    ACCESS(1)    VALUE              DESCRIPTION
+                                    7:1          A1[7:1]       R/W      1101 001(2)   I2C bus subaddress 1
+     18h      SUBADR1
+                               0            A1[0]        R               0(2)      Reserved
+                                    7:1          A2[7:1]       R/W      1101 010(2)   I2C bus subaddress 2
+     19h      SUBADR2
+                               0            A2[0]        R               0(2)      Reserved
+                                    7:1          A3[7:1]       R/W      1101 100(2)   I2C bus subaddress 3
+    1Ah      SUBADR3
+                               0            A3[0]        R               0(2)      Reserved
+
+(1) R = read, W = write
+(2)  Default value
+Subaddresses are programmable through the I2C bus. Default power-up values are D2h, D4h, D8h. The
+TLC59116 does not acknowledge these addresses immediately after power-up (the corresponding SUBx bit in
+MODE1 register is equal to 0).
+
+Once subaddresses have been programmed to valid values, the SUBx bits (MODE1 register) must be set to 1 to
+allows the device to acknowledge these addresses.
+Only the 7 MSBs representing the I2C bus subaddress are valid. The LSB in SUBADRx register is a read-only bit
+(0).
+When SUBx is set to 1, the corresponding I2C bus subaddress can be used during either an I2C bus read or write
+sequence.
+
+9.5.8 LED All Call I2C Bus Address Register (ALLCALLADR)
+Table 11 describes the LED All Call I2C Bus Address Register.
+
+      Table 11. ALLCALLADR – LED All Call I2C Bus Address Register (Address 1Bh) Bit Description
+
+ ADDRESS    REGISTER        BIT     SYMBOL    ACCESS(1)    VALUE             DESCRIPTION
+                                        7:1         AC[7:1]       R/W      1101 000(2)   All Call I2C bus address
+    1Bh      ALLCALLADR
+                                  0           AC[0]       R               0(2)      Reserved
+
+(1) R = read, W = write
+(2)  Default value
+The LED All Call I2C bus address allows all the TLC59116 devices in the bus to be programmed at the same
+time (ALLCALL bit in register MODE1 must be equal to 1, which is the power-up default state). This address is
+programmable through the I2C bus and can be used during either an I2C bus read or write sequence. The
+register address can also be programmed as a Sub Call.
+Only the seven MSBs representing the All Call I2C bus address are valid. The LSB in ALLCALLADR register is a
+read-only bit (0).
+
+If ALLCALL bit = 0, the device does not acknowledge the address programmed in register ALLCALLADR.
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     19
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 20 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+9.5.9  Output Gain Control Register (IREF)
+
+Table 12 describes the Output Gain Control Register.
+
+              Table 12. IREF – Output Gain Control Register (Address 1Ch) Bit Description
+
+ ADDRESS    REGISTER        BIT     SYMBOL    ACCESS(1)    VALUE             DESCRIPTION
+                                  7       CM        R/W             1(2)      High/low current multiplier
+    1Ch          IREF           6        HC        R/W             1(2)      Subcurrent
+                                        5:0         CC[5:0]      R/W      11 1111(2)   Current multiplier
+
+(1) R = read, W = write
+(2)  Default value
+
+IREF determines the voltage gain (VG), which affects the voltage at the REXT terminal and indirectly the
+reference current (Iref) flowing through the external resistor at terminal REXT. Bit 0 is the Current Multiplier (CM)
+bit, which determines the ratio IOUT,target/Iref. Each combination of VG and CM sets a Current Gain (CG).
+•  VG: the relationship between {HC,CC[0:5]} and the voltage gain is calculated as shown:
+  VG = (1 + HC) × (1 + D/64) / 4
+  D = CC0 × 25 + CC1 × 24 + CC2 × 23 + CC3 × 22 + CC4 × 21 + CC5 × 20
+   Where HC is 1 or 0, and D is the binary value of CC[0:5]. So, the VG could be regarded as a floating-point
+   number with 1-bit exponent HC and 6-bit mantissa CC[0:5]. {HC,CC[0:5]} divides the programmable voltage
+   gain (VG) into 128 steps and two sub-bands:
+       Low-voltage subband (HC = 0): VG = 1/4 to 127/256, linearly divided into 64 steps
+       High-voltage subband (HC = 1): VG = 1/2 to 127/128, linearly divided into 64 steps
+•  CM: In addition to determining the ratio IOUT,target/Iref, CM limits the output current range.
+   High Current Multiplier (CM = 1): IOUT,target/Iref = 15, suitable for output current range IOUT = 10 mA to 120 mA.
+  Low Current Multiplier (CM = 0): IOUT,target/Iref = 5, suitable for output current range IOUT = 5 mA to 40 mA
+•  CG: The total Current Gain is defined as:
+   VREXT = 1.26 V × VG
+      Iref = VREXT/Rext, if the external resistor (Rext) is connected to ground.
+    IOUT,target = Iref × 15 × 3CM – 1 = 1.26 V/Rext × VG × 15 × 3CM – 1 = (1.26 V/Rext × 15) × CG
+  CG = VG × 3CM – 1
+   Therefore, CG = (1/12) to (127/128), divided into 256 steps.
+
+Examples
+•  IREF Code {CM, HC, CC[0:5]} = {1,1,111111}
+  VG = 127/128 = 0.992 and CG = VG × 30 = VG = 0.992
+•  IREF Code {CM, HC, CC[0:5]} = {1,1,000000}
+  VG = (1 + 1) × (1 + 0/64)/4 = 1/2 = 0.5, and CG = 0.5
+•  IREF Code {CM, HC, CC[0:5]} = {0,0,000000}
+  VG = (1 + 0) × (1 + 0/64)/4 = 1/4, and CG = (1/4) × 3–1 = 1/12
+
+After power-on, the default value of the Configuration Code {CM, HC, CC[0:5]} is {1,1,111111}. Therefore,
+VG = CG = 0.992. The relationship between the Configuration Code and the Current Gain is shown in Figure 8.
+
+
+
+
+
+20     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 21 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+
+
+                                1.00
+
+                          CM = 0 (Low Current Multiplier)       CM = 1 (High Current Multiplier)
+
+
+
+                                0.75
+
+                                                      (CG)        HC = 0 (Low      HC = 1 (High      HC = 0 (Low
+                                      Voltage SubBand)   Voltage SubBand)   Voltage SubBand)                                                                      HC =                                                                                               1 (High                                0.50                                                      Gain                                                                                                  Voltage                                                                                          SubBand)
+                                                                                               Current
+
+                                0.25
+
+
+
+
+
+                                0.00
+                                                                                                                                                                                                                  {0,0,000000}                 {0,0,010000}                  {0,0,100000}                  {0,0,110000}                  {0,1,000000}                  {0,1,010000}                  {0,1,100000}                  {0,1,110000}                  {1,0,000000}                  {1,0,010000}                  {1,0,100000}                  {1,0,110000}                  {1,1,000000}                  {1,1,010000}                  {1,1,100000}                  {1,1,110000}
+
+                                                Configuration Code (CM, HC, CC[0:5]) in Binary Format
+
+                            Figure 8. Current Gain vs Configuration Code
+
+
+9.5.10  Error Flags Registers (EFLAG1, EFLAG2)
+
+Table 13 describes Error Flags Registers 1 and 2.
+
+        Table 13. EFLAG1, EFLAG2 – Error Flags Registers (Address 1Dh and 1Eh) Bit Description
+
+  ADDRESS   REGISTER       BIT      SYMBOL    ACCESS(1)    VALUE(2)              DESCRIPTION(3)
+
+                               0        EFLAG1[0]                    0     A 1 indicates an error - Channel 0
+
+                               1        EFLAG1[1]                    0     A 1 indicates an error - Channel 1
+
+                               2        EFLAG1[2]                    0     A 1 indicates an error - Channel 2
+
+                               3        EFLAG1[3]                    0     A 1 indicates an error - Channel 3
+    1Dh       EFLAG1                          R
+                               4        EFLAG1[4]                    0     A 1 indicates an error - Channel 4
+
+                               5        EFLAG1[5]                    0     A 1 indicates an error - Channel 5
+
+                               6        EFLAG1[6]                    0     A 1 indicates an error - Channel 6
+
+                               7        EFLAG1[7]                    0     A 1 indicates an error - Channel 7
+
+                               0        EFLAG1[0]                    0     A 1 indicates an error - Channel 8
+
+                               1        EFLAG1[1]                    0     A 1 indicates an error - Channel 9
+
+                               2        EFLAG1[2]                    0     A 1 indicates an error - Channel 10
+
+                               3        EFLAG1[3]                    0     A 1 indicates an error - Channel 11
+    1Eh       EFLAG2                          R
+                               4        EFLAG1[4]                    0     A 1 indicates an error - Channel 12
+
+                               5        EFLAG1[5]                    0     A 1 indicates an error - Channel 13
+
+                               6        EFLAG1[6]                    0     A 1 indicates an error - Channel 14
+
+                               7        EFLAG1[7]                    0     A 1 indicates an error - Channel 15
+
+(1) R = read, W = write
+(2)  Default value
+(3)  At power-up, in order to initialize the Error Flags registers, the host must write 1 to bit 7 of the MODE2 register and then write 0 to bit 7
+     of the MODE2 register.
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     21
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 22 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+
+9.5.11  Control Register
+
+Following the successful acknowledgment of the slave address, LED All Call address or LED Sub Call address,
+the bus master sends a byte to the TLC59116, which is stored in the Control register. The lowest five bits are
+used as a pointer to determine which register is accessed (D[4:0]). The highest three bits are used as auto-
+increment flag and auto-increment options (AI[2:0]).
+
+                                        Auto-Increment       Register Address
+                                              Flag
+
+
+                                             AI2  AI1 AI0  D4  D3  D2  D1  D0
+
+
+
+                                              Auto-Increment
+                                                Options
+
+                                     Figure 9. Control Register
+
+
+When the auto-increment flag is set (AI2 = logic 1), the five low order bits of the Control register are automatically
+incremented after a read or write. This allows the user to program the registers sequentially. Four different types
+of auto-increment are possible, depending on AI1 and AI0 values.
+
+                                  Table 14. Auto-Increment Options
+
+   AI2       AI1       AI0                                    DESCRIPTION
+
+    0        0        0    No auto-increment
+
+    1        0        0     Auto-increment for all registers. D[4:0] roll over to 0 0000 after the last register (1 1011) is accessed.
+
+                                Auto-increment for individual brightness registers only. D[4:0] roll over to 0 0010 after the last register
+    1        0        1
+                                   (1 0001) is accessed.
+
+                                Auto-increment for global control registers only. D[4:0] roll over to 1 0010 after the last register (1 0011) is
+    1        1        0
+                               accessed.
+
+                                Auto-increment for individual and global control registers only. D[4:0] roll over to 0 0010 after the last
+    1        1        1
+                                      register (1 0011) is accessed.
+
+
+                                  NOTE
+          Other combinations are not shown in Table 14. (AI[2:0] = 001, 010, and 011) are reserved
+         and must not be used for proper device operation.
+
+AI[2:0] = 000  is used when the same register must be accessed several times during a single I2C bus
+communication, for example, changing the brightness of a single LED. Data is overwritten each time the register
+is accessed during a write operation.
+
+AI[2:0] = 100 is used when all the registers must be sequentially accessed, for example, power-up programming.
+
+AI[2:0] = 101 is used when the four LED drivers must be individually programmed with different values during the
+same I2C bus communication, for example, changing a color setting to another color setting.
+
+AI[2:0] = 110 is used when the LED drivers must be globally programmed with different settings during the same
+I2C bus communication, for example, global brightness or blinking change.
+AI[2:0] = 111  is used when individually and global changes must be performed during the same I2C bus
+communication, for example, changing color and global brightness at the same time.
+
+Only the five least significant bits D[4:0] are affected by the AI[2:0] bits.
+
+When the Control register is written, the register entry point determined by D[4:0] is the first register that will be
+addressed (read or write operation), and can be anywhere between 0 0000 and 1 1011 (as defined in Table 3).
+When AI[2] = 1, the Auto-Increment flag is set and the rollover value at which the point where the register
+increment stops and goes to the next one is determined by AI[2:0]. See Table 14 for rollover values. For
+example, if the Control register = 1111 0100 (F4h), then the register addressing sequence will be (in hex):
+
+
+
+22     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 23 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+14 →... →1B →00 →... →13 →02 →... →13 →02 →... as long as the master keeps sending or reading
+data.
+
+
+10  Application and Implementation
+
+
+                                  NOTE
+           Information  in  the  following  applications  sections  is  not  part  of  the  TI component
+            specification, and TI does not warrant its accuracy or completeness. TI’s customers are
+           responsible for determining suitability of components for their purposes. Customers should
+            validate and test their design implementation to confirm system functionality.
+
+
+10.1  Application Information
+
+10.1.1  Device Address
+
+Following a Start condition, the bus master must output the address of the slave it is accessing.
+
+10.1.2  Regular I2C Bus Slave Address
+The I2C bus slave address of the TLC59116 is shown in Figure 10. To conserve power, no internal pullup
+resistors are incorporated on the hardware-selectable address pins, and they must be pulled high or low. For
+buffer management purposes, a set of sector information data should be stored.
+
+                                                    Slave Address
+
+
+
+                                         1   1   0  A3  A2  A1  A0 R/W
+
+
+                                               Fixed        Hardware
+                                                                Selectable
+
+                                     Figure 10. Slave Address
+
+
+The last bit of the address byte defines the operation to be performed. When set to logic 1, a read operation is
+selected. When set to logic 0, a write operation is selected.
+
+10.1.3 LED All Call I2C Bus Address
+•   Default power-up value (ALLCALLADR register): D0h or 1101 000
+•  Programmable through I2C bus (volatile programming)
+•  At power-up, LED All Call I2C bus address is enabled. TLC59116 sends an ACK when D0h (R/W = 0) or D1h
+   (R/W = 1) is sent by the master.
+
+See LED All Call I2C Bus Address Register (ALLCALLADR) for more detail.
+
+
+                                  NOTE
+         The default LED All Call I2C bus address (D0h or 1101 000) must not be used as a regular
+           I2C bus slave address, since this address is enabled at power-up. All the TLC59116
+          devices on the I2C bus will acknowledge the address if it is sent by the I2C bus master.
+
+
+10.1.4 LED Sub Call I2C Bus Address
+•  Three different I2C bus addresses can be used
+•   Default power-up values:
+   – SUBADR1 register: D2h or 1101 001
+   – SUBADR2 register: D4h or 1101 010
+   – SUBADR3 register: D8h or 1101 100
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     23
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 24 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+Application Information (continued)
+
+•  Programmable through I2C bus (volatile programming)
+•  At power-up, Sub Call I2C bus address is disabled. TLC59116 does not send an ACK when D2h (R/W = 0) or
+  D3h (R/W = 1) or D4h (R/W = 0) or D5h (R/W = 1) or D8h (R/W = 0) or D9h (R/W = 1) is sent by the master.
+
+See I2C Bus Subaddress Registers 1 to 3 (SUBADR1 to SUBADR3) for more detail.
+
+
+                                  NOTE
+         The LED Sub Call I2C bus addresses may be used as regular I2C bus slave addresses if
+             their corresponding enable bits are set to 0 in the MODE1 Register.
+
+
+10.1.5  Software Reset I2C Bus Address
+
+The address shown in Figure 11 is used when a reset of the TLC59116 is performed by the master. The
+software reset address (SWRST Call) must be used with R/W = 0.  If R/W = 1, the TLC59116 does not
+acknowledge the SWRST. See Software Reset for more detail.
+
+
+                                         1   1   0   1   0   1   1  R/W
+
+
+                                 Figure 11. Software Reset Address
+
+
+                                  NOTE
+         The Software Reset I2C bus address is reserved address and cannot be use as regular
+           I2C bus slave address or as an LED All Call or LED Sub Call address.
+
+
+10.1.6  Characteristics of the I2C Bus
+The I2C bus is for two-way two-line communication between different devices or modules. The two lines are a
+serial data line (SDA) and a serial clock line (SCL). Both lines must be connected to a positive supply via a
+pullup resistor when connected to the output stages of a device. Data transfer may be initiated only when the bus
+is not busy.
+
+10.1.6.1  Bit Transfer
+
+One data bit is transferred during each clock pulse. The data on the SDA line must remain stable during the high
+period of the clock pulse as changes in the data line at this time will be interpreted as control signals (see
+Figure 12).
+
+
+
+
+                SDA
+
+
+
+
+
+                 SCL
+
+
+                                          Data Line       Change
+                                                 Stable;           of Data
+                                         Data Valid        Allowed
+
+                                       Figure 12. Bit Transfer
+
+10.1.6.2  Start and Stop Conditions
+
+Both data and clock lines remain high when the bus is not busy. A high-to-low transition of the data line while the
+clock is high is defined as the Start condition (S). A low-to-high transition of the data line while the clock is high is
+defined as the Stop condition (P) (see Figure 13).
+
+
+
+24     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 25 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+Application Information (continued)
+
+
+
+
+              SDA
+
+
+
+
+
+               SCL
+                           S                                         P
+
+                                 Start Condition                                      Stop Condition
+
+                                Figure 13. Start and Stop Conditions
+
+10.1.6.3  Acknowledge
+
+The number of data bytes transferred between the Start and the Stop conditions from transmitter to receiver is
+not limited. Each byte of eight bits is followed by one acknowledge bit. The acknowledge bit is a high level put on
+the bus by the transmitter, whereas the master generates an extra acknowledge related clock pulse.
+
+A slave receiver that is addressed must generate an acknowledge after the reception of each byte. Also a master
+must generate an acknowledge after the reception of each byte that has been clocked out of the slave
+transmitter. The device that acknowledges has to pull down the SDA line during the acknowledge clock pulse, so
+that the SDA line is stable low during the high period of the acknowledge related clock pulse; set-up time and
+hold time must be taken into account.
+
+A master receiver must signal an end of data to the transmitter by not generating an acknowledge on the last
+byte that has been clocked out of the slave. In this event, the transmitter must leave the data line high to enable
+the master to generate a Stop condition.
+
+
+
+     Data Output
+  by Transmitter
+
+
+
+                                                                    NACK
+
+     Data Output
+     by Receiver
+
+
+
+                                                                          ACK
+
+
+
+     SCL From
+         Master                           1               2                         8               9
+
+                    S
+
+
+                           Start                                                                     Clock Pulse for
+                     Condition                                                             Acknowledgment
+
+                        Figure 14. Acknowledge/Not Acknowledge on I2C Bus
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     25
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 26 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+Application Information (continued)
+
+
+               Slave Address                  Control Register
+
+
+      S  1  1  0 A3 A2 A1 A0  0  A  X X  X D4 D3 D2 D1 D0 A                     A  P
+
+
+      Start Condition           R/W                   ACK From Slave      ACK From Slave  Stop Condition
+
+                                              Auto-Increment Options
+
+                                         Auto-Increment Flag
+
+                            ACK From Slave
+
+                               Figure 15. Write to a Specific Register
+
+
+
+          Slave Address                  Control Register           MODE1 Register           MODE2 Register
+
+
+  S  1  1  0 A3 A2 A1 A0  0  A  1  0  0  0  0  0  0  0  A                     A                     A
+
+
+Start Condition           R/W                       ACK From Slave           ACK From Slave
+
+                                       MODE1 Register Selection
+
+                                         Auto-Increment On All Registers (see Note A)
+
+                                    Auto-Increment On
+
+                        ACK From Slave
+
+
+
+
+        SUBADR3 Register         ALLCALLADR Register
+
+
+                         A                     A  P
+
+
+                        ACK From Slave   ACK From Slave  Stop Condition
+
+      A.  See Table 3 for register definitions.
+
+                        Figure 16. Write to All Registers Using Auto-Increment
+
+
+
+          Slave Address                  Control Register           PWM0 Register            PWM1 Register
+
+
+  S A6 A5 A4 A3 A2 A1 A0  0  A  1  0  1  0  0  0  1  0  A                     A                     A
+
+
+Start Condition           R/W                       ACK From Slave           ACK From Slave
+
+                                     PWM0 Register Selection
+
+                                         Auto-Increment On Brightness Registers Only
+
+                                    Auto-Increment On
+
+                        ACK From Slave
+
+
+
+
+         PWM14 Register           PWM15 Register           PWM0 Register                PWMx Register
+
+
+                         A                     A                     A                          A  P
+
+
+                        ACK From Slave   ACK From Slave           ACK From Slave                ACK From Slave
+
+                                                                                                                     Stop Condition
+
+          Figure 17. Multiple Writes to Individual Brightness Registers Using Auto-Increment
+
+
+
+
+
+26     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 27 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+Application Information (continued)
+
+
+
+          Slave Address                  Control Register                 Slave Address           Data From MODE1 Register
+
+
+  S A6 A5 A4 A3 A2 A1 A0  0  A  1  0  0  0  0  0  0  0  A  Sr A6 A5 A4 A3 A2 A1 A0 1  A                     A
+
+
+Start Condition           R/W                       ACK From Slave         R/W ACK From Slave              ACK From Master
+
+                                       MODE1 Register Selection
+
+                                         Auto-Increment On All Registers
+
+                                    Auto-Increment On
+
+                        ACK From Slave
+
+
+
+
+       Data From MODE2 Register      Data From PWM0 Register         Data From ALLCALLADR Register  Data From MODE1 Register
+
+
+                         A                     A                         A                     A
+
+
+                        ACK From Master           ACK From Master               ACK From Master           ACK From Master
+
+
+
+
+       Data From Last Read Byte
+
+
+                         A  P
+
+
+              NACK From Master
+
+                        Stop Condition
+
+                            Figure 18. Read All Registers Auto-Increment
+
+
+                                                              New LED All Call I 2C Address
+                         Slave Address                  Control Register                  (see Note B)
+
+
+Sequence A     S A6 A5 A4 A3 A2 A1 A0  0  A  X X  X  1  1  0  1  1  A  1  1  0  1  1  0  1  X  A  P
+
+
+                  Start Condition           R/W                   ACK From Slave      ACK From Slave  Stop Condition
+
+                                                     ALLCALLADR Register Selection
+
+                                                        Auto-Increment Options
+
+                                                   Auto-Increment Flag
+
+                                   ACK From Slave
+
+
+                                                                   The 16 LEDs are on at ACK (see Note C)
+                LED All Call I 2C Address              Control Register    LEDOUT0 Register (LED3 to 0 Fully On)
+
+
+Sequence B     S  1   1  0  1  1  0  1  0  A  X X  X  1  0  1  0  0  A  0   1  0  1  0  1  0  1  A  P
+
+
+                  Start Condition           R/W                     ACK From the       ACK From the  Stop Condition
+                                                                        Four Slaves          Four Slaves
+
+
+                                                     LEDOUT0 Register Selection
+
+                                   ACK From Slave
+
+      A.   In this example, several TLC59116 devices are used, and the same Sequence A is sent to each of them.
+
+      B.  The ALLCALL bit in the MODE1 register is equal to 1 for this example.
+
+      C.  The OCH bit in the MODE2 register is equal to 1 for this example.
+           Figure 19. LED All Call I2C Bus Address Programming and LED All Call Sequence
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     27
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 28 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+Application Information (continued)
+
+10.1.7  System Configuration
+
+A device generating a message is a transmitter; a device receiving is the receiver. The device that controls the
+message is the master and the devices that are controlled by the master are the slaves (see Figure 20).
+
+       SDA
+
+       SCL
+
+                    Master                          Slave                          Master                   2
+                                     Slave                          Master                                                I C Bus
+                    Transmitter/                       Transmitter/                       Transmitter/
+                                    Receiver                        Transmitter                        Multiplexer
+                   Receiver                        Receiver                        Receiver
+
+
+
+                                                                                      Slave
+
+
+
+
+                                  Figure 20. System Configuration
+
+
+10.1.8  Constant Current Output
+
+In LED display applications, TLC59116 provides nearly no current variations from channel to channel and from
+device to device. While IOUT ≤52 mA, the maximum current skew between channels is less than ±6% and less
+than ±8% between devices.
+
+10.2  Typical Application
+
+          +5V
+
+                              IN     SHDN
+
+
+                                                                               +3.3V
+                    GND     SENSE
+                         OUT
+                                +3.3V                                                                                                                    ...
+
+
+                        SCL                   SCL           VDD
+
+                      SDA                  SDA           OUT15
+
+                      RESET                RESET          OUT14                                 MCU
+                                                    A0-A3  TLC59116  OUT13
+
+                                                                                                                      ...
+                                                          OUT1
+
+                                                          OUT0
+                                                R-EXT
+                                              GND
+
+                                      REXT
+                                          931Ω
+
+
+
+                              Figure 21. TLC59116 Typical Application
+
+
+10.2.1  Design Requirements
+
+Set the LED current to 20mA using the REXT resistor.
+
+
+
+
+
+28     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 29 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+Typical Application (continued)
+
+10.2.2  Detailed Design Procedure
+
+10.2.2.1  Adjusting Output Current
+
+TLC59116 scales up the reference current (Iref) set by the external resistor (Rext) to sink the output current (Iout) at
+each output port. Table 12 shows the Configuration Code and discusses bits CM, HC, and CC[5:0]. The following
+formulas can be used to calculate the target output current IOUT,target in the saturation region:
+     VREXT = 1.26 V × VG                                                                                                         (3)
+          Iref = VREXT/Rext, if another end of the external resistor Rext is connected to ground                                        (4)
+        IOUT,target = Iref × 15 × 3CM – 1                                                                                                  (5)
+
+Where Rext is the resistance of the external resistor connected to the REXT terminal, and VREXT is the voltage of
+REXT, which is controlled by the programmable voltage gain (VG), which is defined by the Configuration Code.
+
+The Current Multiplier bit (CM) sets the ratio IOUT,target/Iref to 15 or 5 (sets the exponent "CM – 1" to either 0 or
+–1). After power-on, the default value of VG is 127/128 = 0.992, and the default value of CM is 1, so that the ratio
+IOUT,target/Iref = 15. Based on the default VG and CM:
+     VREXT = 1.26 V × 127/128 = 1.25 V                                                                                          (6)
+        IOUT,target = (1.25 V/Rext) × 15                                                                                                 (7)
+
+Therefore, the default current is approximately 20mA at 931 ohms.. The default relationship after power-on
+between IOUT,target and Rext is shown in Figure 1.
+
+Figure 2 shows the output voltage versus the output current with several different resistor values on REXT. This
+shows the minimum voltage required at the device to have full VF across the LED. The VLED voltage must be
+higher than the VF plus the VOL of the driver. If the VLED is too high, more power will be dissipated in the driver.
+If this is the case, a resistor can be inserted in series with the LED to dissipate the excess power and reduce the
+thermal conditions on the driver.
+
+If a single driver is used with LEDs that have different VF values, resistors can also be used in series with the
+LED to remove the excess power from the driver. In cases where not all outputs are being used, the unused
+outputs can be left floating without issue.
+
+10.2.3  Application Curve
+
+Figure 22 shows 20 mA of LED current along with programmed PWM dimming.
+
+
+
+
+
+                         Figure 22. LED Current Set to 20 mA Through REXT
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     29
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 30 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+11 Power Supply Recommendations
+
+TLC59116 is designed to operate from a VCC range of 3 V to 5.5 V.
+
+
+12  Layout
+
+12.1  Layout Guidelines
+The I2C signals (SDA / SCL) should be kept away from potential noise sources.
+
+The traces carrying power through the LEDS should be wide enough to the handle necessary current.
+
+All LED current passes through the device and into the ground node. There must be a strong connection
+between the device ground and the circuit board ground. For the RHB package, the thermal pad should be
+connected to ground to help dissipate heat.
+
+12.2  Layout Example
+
+
+
+
+
+                                   Figure 23. PW Layout Example
+
+
+
+
+
+30     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 31 ===
+                                                                             TLC59116
+
+www.ti.com                                                              SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014
+
+Layout Example (continued)
+
+                                    VIA to GND
+
+
+
+
+
+                                                                                           To µC
+
+                                                                                                           To µC
+
+                                                                                                           To µC                                              A1 A0 REXT NC NC VCC SDA SCL
+
+                                 A2                   RESET
+                                 A3                 GND
+                            OUT0                    OUT15
+                            OUT1                    OUT14
+                            OUT2                    OUT13
+                            OUT3                    OUT12
+                          GND                 GND
+                            OUT4                    OUT11
+                                                                                            OUT5 OUT6 OUT7 NC NC OUT8 OUT9 OUT10
+
+
+
+
+
+                                  Figure 24. RHB Layout Example
+
+
+The thermal relief vias are connected to the power pad of the RHB package shown in Figure 24.
+
+12.3  Thermal Considerations
+
+The maximum IC junction temperature should be restricted to 150°C under normal operating conditions. To
+calculate the maximum allowable dissipation, PD(max) for a given ambient temperature, use the following
+equation as a guideline:
+         TJ(max) - TA
+   PD(max) =         Q
+                       JA
+
+    where
+              •   PD(max) = maximum allowable power dissipation
+              •   TJ(max) = maximum allowable junction temperature (150°C for the TLC59116)
+              •   TA = ambient temperature of the device
+              •   ΘJA = junction to air thermal impedance.                                                                          (8)
+
+See Thermal Information section. This parameter is highly dependent upon board layout.
+
+Power dissipation in the device is determined by the LED current and the voltage at the OUTx pins. For example,
+if the LED current is 50 mA continuous through each channel and the output voltage is 1 V on each channel,
+then the total power dissipation is 50 mA x 1 V x 16 ch = 0.8 W
+
+
+
+
+
+Copyright © 2008–2014, Texas Instruments Incorporated                                           Submit Documentation Feedback     31
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 32 ===
+TLC59116
+
+SLDS157E –FEBRUARY 2008–REVISED DECEMBER 2014                                                                www.ti.com
+
+13  Device and Documentation Support
+
+13.1  Trademarks
+All trademarks are the property of their respective owners.
+
+13.2  Electrostatic Discharge Caution
+
+        These devices have limited built-in ESD protection. The leads should be shorted together or the device placed in conductive foam
+         during storage or handling to prevent electrostatic damage to the MOS gates.
+
+
+13.3  Glossary
+
+SLYZ022 — TI Glossary.
+    This glossary lists and explains terms, acronyms, and definitions.
+
+
+14  Mechanical, Packaging, and Orderable Information
+
+The following pages include mechanical, packaging, and orderable information. This information is the most
+current data available for the designated devices. This data is subject to change without notice and revision of
+this document. For browser-based versions of this data sheet, refer to the left-hand navigation.
+
+
+
+
+
+32     Submit Documentation Feedback                                                     Copyright © 2008–2014, Texas Instruments Incorporated
+
+                                                 Product Folder Links: TLC59116
+
+=== PDF PAGE 33 ===
+                                                         PACKAGE OPTION ADDENDUM
+
+
+    www.ti.com                                                                                                                                                                   10-Nov-2025
+
+
+PACKAGING INFORMATION
+
+   Orderable part number     Status   Material type    Package | Pins    Package qty | Carrier    RoHS        Lead finish/       MSL rating/       Op temp (°C)           Part marking
+                                                      (1)                 (2)                                                                                          (3)            Ball material        Peak reflow                                                              (6)
+                                                                                                                                                                                                    (4)                                (5)
+      TLC59116IPWR          Active     Production    TSSOP (PW) | 28    2000 | LARGE T&R      Yes          NIPDAU        Level-1-260C-UNLIM        -40 to 85              Y59116
+     TLC59116IPWR.A         Active     Production    TSSOP (PW) | 28    2000 | LARGE T&R      Yes          NIPDAU        Level-1-260C-UNLIM        -40 to 85              Y59116
+     TLC59116IPWR.B         Active     Production    TSSOP (PW) | 28    2000 | LARGE T&R      Yes          NIPDAU        Level-1-260C-UNLIM        -40 to 85              Y59116
+     TLC59116IPWRG4         Active     Production    TSSOP (PW) | 28    2000 | LARGE T&R      Yes          NIPDAU        Level-1-260C-UNLIM        -40 to 85              Y59116
+    TLC59116IPWRG4.A        Active     Production    TSSOP (PW) | 28    2000 | LARGE T&R      Yes          NIPDAU        Level-1-260C-UNLIM        -40 to 85              Y59116
+    TLC59116IPWRG4.B        Active     Production    TSSOP (PW) | 28    2000 | LARGE T&R      Yes          NIPDAU        Level-1-260C-UNLIM        -40 to 85              Y59116
+     TLC59116IRHBR          Active     Production    VQFN (RHB) | 32    3000 | LARGE T&R      Yes          NIPDAU        Level-2-260C-1 YEAR        -40 to 85              Y59116
+     TLC59116IRHBR.A         Active     Production    VQFN (RHB) | 32    3000 | LARGE T&R      Yes          NIPDAU        Level-2-260C-1 YEAR        -40 to 85              Y59116
+     TLC59116IRHBR.B         Active     Production    VQFN (RHB) | 32    3000 | LARGE T&R      Yes          NIPDAU        Level-2-260C-1 YEAR        -40 to 85              Y59116
+    TLC59116IRHBRG4        Active     Production    VQFN (RHB) | 32    3000 | LARGE T&R      Yes          NIPDAU        Level-2-260C-1 YEAR        -40 to 85              Y59116
+   TLC59116IRHBRG4.A       Active     Production    VQFN (RHB) | 32    3000 | LARGE T&R      Yes          NIPDAU        Level-2-260C-1 YEAR        -40 to 85              Y59116
+   TLC59116IRHBRG4.B       Active     Production    VQFN (RHB) | 32    3000 | LARGE T&R      Yes          NIPDAU        Level-2-260C-1 YEAR        -40 to 85              Y59116
+
+(1) Status: For more details on status, see our product life cycle.
+
+(2) Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+
+(3) RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+
+(4) Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+
+(5) MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+
+(6) Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+
+
+                                                                               Addendum-Page 1
+
+=== PDF PAGE 34 ===
+                                                         PACKAGE OPTION ADDENDUM
+
+
+    www.ti.com                                                                                                                                                                   10-Nov-2025
+
+
+
+
+
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+OTHER QUALIFIED VERSIONS OF TLC59116 :
+• Automotive : TLC59116-Q1
+
+
+NOTE: Qualified Version Definitions:
+       • Automotive - Q100 devices qualified for high-reliability automotive applications targeting zero defects
+
+
+
+
+
+                                                                               Addendum-Page 2
+
+=== PDF PAGE 35 ===
+                         PACKAGE MATERIALS INFORMATION
+
+
+www.ti.com                                                                                                                                  24-Jul-2025
+
+TAPE AND REEL INFORMATION
+
+     REEL DIMENSIONS                                  TAPE DIMENSIONS
+                                                       K0    P1
+
+
+                                                   W                                                                               B0
+                                      Reel
+                                    Diameter
+                                                                         Cavity       A0
+                                         A0  Dimension designed to accommodate the component width
+                                           B0  Dimension designed to accommodate the component length
+                                         K0  Dimension designed to accommodate the component thickness
+                           W   Overall width of the carrier tape
+                                               P1   Pitch between successive cavity centers
+
+                                      Reel Width (W1)
+                  QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+                                                                                         Sprocket Holes
+
+
+                                  Q1  Q2     Q1  Q2
+
+                                  Q3  Q4     Q3  Q4             User Direction of Feed
+
+
+                                                      Pocket Quadrants
+
+
+*All dimensions are nominal
+        Device        Package Package Pins  SPQ     Reel     Reel    A0    B0    K0    P1   W     Pin1
+                       Type   Drawing               Diameter  Width  (mm)  (mm)  (mm)  (mm)  (mm) Quadrant
+                                                 (mm)  W1 (mm)
+    TLC59116IPWR    TSSOP   PW    28    2000    330.0     16.4    6.75   10.1    1.8    12.0   16.0    Q1
+   TLC59116IPWRG4   TSSOP   PW    28    2000    330.0     16.4    6.75   10.1    1.8    12.0   16.0    Q1
+    TLC59116IRHBR    VQFN   RHB    32    3000    330.0     12.4     5.3     5.3     1.5     8.0    12.0    Q2
+   TLC59116IRHBRG4   VQFN   RHB    32    3000    330.0     12.4     5.3     5.3     1.5     8.0    12.0    Q2
+
+
+
+
+
+                                                  Pack Materials-Page 1
+
+=== PDF PAGE 36 ===
+                         PACKAGE MATERIALS INFORMATION
+
+
+www.ti.com                                                                                                                                  24-Jul-2025
+
+
+ TAPE AND REEL BOX DIMENSIONS
+
+
+
+
+
+                                                                                                   Width (mm)     H
+
+
+
+
+
+     W             L
+
+
+
+
+
+*All dimensions are nominal
+         Device          Package Type  Package Drawing  Pins   SPQ    Length (mm)  Width (mm)   Height (mm)
+    TLC59116IPWR        TSSOP        PW         28     2000        353.0         353.0          32.0
+   TLC59116IPWRG4       TSSOP        PW         28     2000        353.0         353.0          32.0
+    TLC59116IRHBR        VQFN         RHB        32     3000        353.0         353.0          32.0
+   TLC59116IRHBRG4       VQFN         RHB        32     3000        353.0         353.0          32.0
+
+
+
+
+
+                                                  Pack Materials-Page 2
+
+=== PDF PAGE 37 ===
+
+
+=== PDF PAGE 38 ===
+                               GENERIC PACKAGE VIEW
+RHB 32                                 VQFN - 1 mm max height
+5 x 5, 0.5 mm pitch                                                      PLASTIC QUAD FLATPACK - NO LEAD
+
+
+
+
+
+     Images above are just a representation of the package family, actual package may vary.
+      Refer to the product data sheet for package details.
+
+
+                                                                                                                          4224745/A
+
+
+
+                                                    www.ti.com
+
+=== PDF PAGE 39 ===
+                                 PACKAGE OUTLINE
+RHB0032E                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              SCALE 3.000            VQFN - 1 mm max height
+                                                                         PLASTIC QUAD FLATPACK - NO LEAD
+
+
+                                                       5.1                   B                   A                                                       4.9
+
+
+
+
+
+       PIN 1 INDEX AREA
+                                                                                     5.1                                     (0.1)
+                                                                                     4.9
+
+
+
+
+
+                                                                                     SIDE WALL20.000   DETAIL
+                                                                          OPTIONAL METAL THICKNESS
+
+
+
+                                                           C               1 MAX
+
+                                                                       SEATING PLANE
+                   0.05
+                   0.00                                                                   0.08 C
+                                        2X 3.5
+                                                  3.45  0.1                                                                    (0.2) TYP
+                                9                             16      EXPOSED
+                                                          THERMAL PAD
+            28X 0.5
+                          8
+                                                                   17      SEE SIDE WALL
+                                                                               DETAIL
+
+
+
+               2X                                                33             SYMM
+                    3.5
+
+
+
+                                                                                             0.3                                                                     32X                                                                                             0.2
+                                                                   24          0.1   C A B
+                          1
+                                                                                         0.05   C
+
+                                 32                         25
+                  PIN 1 ID               SYMM
+              (OPTIONAL)                                       0.5                                                  32X                                                                    0.3
+                                                                                                    4223442/B  08/2019
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+  per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.
+
+
+
+
+
+                                                     www.ti.com
+
+=== PDF PAGE 40 ===
+                             EXAMPLE BOARD LAYOUT
+RHB0032E                               VQFN - 1 mm max height
+                                                                         PLASTIC QUAD FLATPACK - NO LEAD
+
+
+                                                                                       (  3.45)
+
+                                       SYMM
+                                32                                         25
+            32X (0.6)
+
+
+
+                      1                                                                24
+
+         32X (0.25)
+
+
+                                                                                                             (1.475)
+            28X (0.5)
+                                                         33                           SYMM
+
+
+                                                                                                                                         (4.8)
+                 (  0.2) TYP
+                 VIA
+
+
+
+
+                      8                                                                17
+
+               (R0.05)
+             TYP
+
+
+                                  9                                       16
+                                                                           (1.475)
+
+                                                                        (4.8)
+
+                            LAND PATTERN EXAMPLE
+                                                SCALE:18X
+
+                          0.07 MAX                                             0.07 MIN
+                  ALL AROUND                                 ALL AROUND
+
+                                                                       SOLDER MASK                                   METAL                                                                          OPENING
+
+
+                                  SOLDER MASK                             METAL UNDER
+                                    OPENING                                SOLDER MASK
+
+                  NON SOLDER MASK                                                           SOLDER MASK                          DEFINED                                                                   DEFINED                        (PREFERRED)
+                              SOLDER MASK DETAILS
+
+                                                                                                    4223442/B  08/2019
+
+NOTES: (continued)
+
+4. This package is designed to be soldered to a thermal pad on the board. For more information, see Texas Instruments literature
+  number SLUA271 (www.ti.com/lit/slua271).
+5. Vias are optional depending on application, refer to device data sheet. If any vias are implemented, refer to their locations shown
+  on this view. It is recommended that vias under paste be filled, plugged or tented.
+
+
+
+
+                                                     www.ti.com
+
+=== PDF PAGE 41 ===
+                            EXAMPLE STENCIL DESIGN
+RHB0032E                               VQFN - 1 mm max height
+                                                                         PLASTIC QUAD FLATPACK - NO LEAD
+
+
+
+
+
+                                    4X (  1.49)
+                (R0.05) TYP                                         (0.845)
+                               32                                           25
+        32X (0.6)
+
+
+
+                  1                                                                       24
+
+      32X (0.25)
+
+
+
+
+         28X (0.5)                                                                                                                (0.845)
+                                                                         SYMM
+                                                          33
+
+                                                                                                                                             (4.8)
+
+
+
+
+
+                  8                                                                       17
+
+
+         METAL
+          TYP
+
+
+                                  9                                      16
+                                      SYMM
+
+                                                                       (4.8)
+
+
+                           SOLDER PASTE EXAMPLE
+                                 BASED ON 0.125 mm THICK STENCIL
+
+                                      EXPOSED PAD 33:
+                        75% PRINTED SOLDER COVERAGE BY AREA UNDER PACKAGE
+                                                SCALE:20X
+
+
+
+
+
+                                                                                                    4223442/B  08/2019
+
+NOTES: (continued)
+
+6. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+  design recommendations.
+
+
+
+
+
+                                                     www.ti.com
+
+=== PDF PAGE 42 ===
+                 IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS”
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+
+TI’s products are provided subject to TI’s Terms of Sale, TI’s General Quality Guidelines, or other applicable terms available either on
+ti.com or provided in conjunction with such TI products. TI’s provision of these resources does not expand or otherwise alter TI’s applicable
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+are standard, catalog, general purpose devices.
+
+TI objects to and rejects any additional or different terms you may propose.
+
+IMPORTANT NOTICE
+
+
+                                          Copyright © 2025, Texas Instruments Incorporated
+
+                                                       Last updated 10/2025

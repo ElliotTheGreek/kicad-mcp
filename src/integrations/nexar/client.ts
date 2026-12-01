@@ -448,8 +448,7 @@ export class NexarClient {
 
     logger.info('Getting CAD models for part', { partId });
 
-    // Return empty array - actual implementation would need SnapEDA/UltraLibrarian integration
-    return [];
+    throw new Error('Provider CAD downloads are not available through Nexar. Supply local assets to install_component_library.');
   }
 
   /**

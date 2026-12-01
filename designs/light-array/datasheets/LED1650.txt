@@ -1,0 +1,114 @@
+
+=== PDF PAGE 1 ===
+                               SWIR Infrared Emitter
+                                                                                       Product No: MTSM5116MT2-BK
+
+
+ Peak Emission Wavelength: 1650nm
+  The MTSM5116MT2-BK consists of a 1650nm high output infrared die in a PLCC-2 black plastic
+  molded surface mount package. Custom package solutions and sorting are available.
+
+ FEATURES                                   APPLICATIONS
+ > High Output Power                        > Optical Switches & Sensors
+ > Wide Beam Angle                          > Fiber Optical Communication
+ > High Reliability                            > Bar-code Reader
+
+
+
+ Absolute Maximum Ratings (Ta=25ºC)
+
+  ITEMS                    SYMBOL         RATINGS        UNIT
+  Forward Current (DC)               IF              100        mA
+  Forward Current (Pulse)*1        IFP             1            A
+  Reverse Voltage             VR              5            V
+  Power Dissipation           PD                   --        mW
+  Operating Temperature Range    Topr              -20 ~ +80       ºC
+  Storage Temperature Range      Tstg              -30 ~ +100      ºC
+  Junction Temperature               Tj              100            ºC
+  Lead Soldering Temperature       Tls              260            ºC
+
+
+                                                                                 *1: Tw=10µsec, T=10msec.
+
+  Electrical & Optical Characteristics (Ta = 25ºC)
+
+  ITEMS                    SYMBOL         CONDITIONS    MIN           TYP          MAX            UNIT
+  Power Output             PO              IF=20mA           --                1.0                 --        mW
+  Power Output             PO             IF=50mA          --                1.9                 --        mW
+  Forward Voltage              VF              IF=20mA           --               0.85               --            V
+  Forward Voltage              VF              IF=50mA          --               0.95               --            V
+  Reverse Current                  IR             VR=5V             --                  --            100           µA
+  Peak Emission Wavelength      λp              IF=50mA          --             1650                --          nm
+  Spectral Line Half Width        ∆λ              IF=50mA          --             115                 --          nm
+ H alf Intensity Beam Angle     Ө              IF=50mA          --             ±60                 --             deg
+
+
+
+
+
+                                                                                                                                   2020-04-30
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       1
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 2 ===
+                               SWIR Infrared Emitter
+                                                                                        Product No: MTSM5116MT2-BK
+
+
+
+
+
+                                                              SPECTRAL OUTPUT
+
+
+
+
+
+                                                                                                                           Unit: mm, Tolerance: ±0.2
+
+
+                                                                                                                                  2020-04-30
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       2
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 3 ===
+                               SWIR Infrared Emitter
+                                                                                        Product No: MTSM5116MT2-BK
+
+
+
+
+
+                 RADIATION PATTERN                                    VIEW ANGLE
+
+
+
+
+
+The information contained herein is subject to change without notice.
+                                                                                                                                  2020-04-30
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       3
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 4 ===
+                               SWIR Infrared Emitter
+                                                                                        Product No: MTSM5116MT2-BK
+
+
+
+
+
+          FORWARD I-V CHARACTERISTICS
+
+
+
+
+
+The information contained herein is subject to change without notice.
+                                                                                                                                  2020-04-30
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       4
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com

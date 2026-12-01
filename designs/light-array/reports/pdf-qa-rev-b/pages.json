@@ -1,0 +1,27 @@
+[
+  {
+    "file": "Verification-summary.pdf",
+    "pages": 2,
+    "text_within_page_bounds": true
+  },
+  {
+    "file": "Assembly-and-test-guide.pdf",
+    "pages": 5,
+    "text_within_page_bounds": true
+  },
+  {
+    "file": "assembly-top.pdf",
+    "pages": 1,
+    "text_within_page_bounds": true
+  },
+  {
+    "file": "assembly-bottom.pdf",
+    "pages": 1,
+    "text_within_page_bounds": true
+  },
+  {
+    "file": "schematic.pdf",
+    "pages": 1,
+    "text_within_page_bounds": true
+  }
+]

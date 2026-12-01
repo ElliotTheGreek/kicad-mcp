@@ -1,0 +1,4100 @@
+{
+  "width": 40,
+  "height": 14,
+  "validOutline": true,
+  "layerCount": 4,
+  "componentCount": 66,
+  "trackCount": 0,
+  "viaCount": 0,
+  "zoneCount": 0,
+  "thickness": 1.6,
+  "components": [
+    {
+      "reference": "U11",
+      "value": "TPS61023DRLR",
+      "footprint": "Package_TO_SOT_SMD:SOT-563",
+      "position": {
+        "x": 17,
+        "y": 6.5
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-563.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_FB",
+          "x": 17.5,
+          "y": 7.2125,
+          "size": [
+            0.675,
+            0.35
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/FAN_RUN_EN",
+          "x": 17,
+          "y": 7.2125,
+          "size": [
+            0.675,
+            0.35
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/FAN_VIN",
+          "x": 16.5,
+          "y": 7.2125,
+          "size": [
+            0.675,
+            0.35
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/GND",
+          "x": 16.5,
+          "y": 5.7875,
+          "size": [
+            0.675,
+            0.35
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/FAN_SW",
+          "x": 17,
+          "y": 5.7875,
+          "size": [
+            0.675,
+            0.35
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/FAN_5V",
+          "x": 17.5,
+          "y": 5.7875,
+          "size": [
+            0.675,
+            0.35
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U10",
+      "value": "TPS2553DBVR-1",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "position": {
+        "x": 11.3,
+        "y": 2.5
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 12.25,
+          "y": 3.6375,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 11.3,
+          "y": 3.6375,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/FAN_POWER_EN",
+          "x": 10.35,
+          "y": 3.6375,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/FAN_FAULT_N",
+          "x": 10.35,
+          "y": 1.3625,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/FAN_ILIM",
+          "x": 11.3,
+          "y": 1.3625,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/FAN_VIN",
+          "x": 12.25,
+          "y": 1.3625,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U9",
+      "value": "TCA9536DGKR",
+      "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+      "position": {
+        "x": 13.5,
+        "y": 11.1
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-8_3x3mm_P0.65mm.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_POWER_EN",
+          "x": 11.3875,
+          "y": 12.075,
+          "size": [
+            1.625,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/FAN_RUN_EN",
+          "x": 11.3875,
+          "y": 11.425,
+          "size": [
+            1.625,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/FAN_FAULT_N",
+          "x": 11.3875,
+          "y": 10.775,
+          "size": [
+            1.625,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/GND",
+          "x": 11.3875,
+          "y": 10.125,
+          "size": [
+            1.625,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "unconnected-(U9-P3_UNUSED-Pad5)",
+          "x": 15.6125,
+          "y": 10.125,
+          "size": [
+            1.625,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/SCL",
+          "x": 15.6125,
+          "y": 10.775,
+          "size": [
+            1.625,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "7",
+          "net": "/SDA",
+          "x": 15.6125,
+          "y": 11.425,
+          "size": [
+            1.625,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "8",
+          "net": "/V3V3",
+          "x": 15.6125,
+          "y": 12.075,
+          "size": [
+            1.625,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U8",
+      "value": "AP2112K-1.8TRG1",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "position": {
+        "x": 7.5,
+        "y": 7
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 8.45,
+          "y": 8.1375,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 7.5,
+          "y": 8.1375,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/V3V3",
+          "x": 6.55,
+          "y": 8.1375,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "unconnected-(U8-NC-Pad4)",
+          "x": 6.55,
+          "y": 5.8625,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/V1V8",
+          "x": 8.45,
+          "y": 5.8625,
+          "size": [
+            1.325,
+            0.6
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U7",
+      "value": "LTC4316CDD#PBF",
+      "footprint": "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm",
+      "position": {
+        "x": 25,
+        "y": 6.5
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm.step"
+      ],
+      "pads": [
+        {
+          "number": "",
+          "net": "",
+          "x": 24.59,
+          "y": 7.095,
+          "size": [
+            0.67,
+            0.96
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "",
+          "net": "",
+          "x": 24.59,
+          "y": 5.905,
+          "size": [
+            0.67,
+            0.96
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "",
+          "net": "",
+          "x": 25.41,
+          "y": 7.095,
+          "size": [
+            0.67,
+            0.96
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "",
+          "net": "",
+          "x": 25.41,
+          "y": 5.905,
+          "size": [
+            0.67,
+            0.96
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "1",
+          "net": "/GND",
+          "x": 23.55,
+          "y": 7.5,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/XORH",
+          "x": 23.55,
+          "y": 7,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/GND",
+          "x": 23.55,
+          "y": 6.5,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/V3V3",
+          "x": 23.55,
+          "y": 6,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/V3V3",
+          "x": 23.55,
+          "y": 5.5,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/XLATE_RDY",
+          "x": 26.45,
+          "y": 5.5,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "7",
+          "net": "/SDA",
+          "x": 26.45,
+          "y": 6,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "8",
+          "net": "/SDA_X",
+          "x": 26.45,
+          "y": 6.5,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "9",
+          "net": "/SCL_X",
+          "x": 26.45,
+          "y": 7,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "10",
+          "net": "/SCL",
+          "x": 26.45,
+          "y": 7.5,
+          "size": [
+            0.85,
+            0.25
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "11",
+          "net": "/GND",
+          "x": 25,
+          "y": 6.5,
+          "size": [
+            1.65,
+            2.38
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U6",
+      "value": "BME690",
+      "footprint": "Package_LGA:Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering",
+      "position": {
+        "x": 28,
+        "y": 10
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_LGA.3dshapes/Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x": 26.8,
+          "y": 8.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/V3V3",
+          "x": 27.6,
+          "y": 8.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/SDA_X",
+          "x": 28.4,
+          "y": 8.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/SCL_X",
+          "x": 29.2,
+          "y": 8.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/V3V3",
+          "x": 29.2,
+          "y": 11.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/V3V3",
+          "x": 28.4,
+          "y": 11.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "7",
+          "net": "/GND",
+          "x": 27.6,
+          "y": 11.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "8",
+          "net": "/V1V8",
+          "x": 26.8,
+          "y": 11.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U5",
+      "value": "ENS160",
+      "footprint": "GasArray:ENS160_LGA9_3x3mm",
+      "position": {
+        "x": 20,
+        "y": 10
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KIPRJMOD}/GasArray.3dshapes/ENS160-envelope.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/SDA",
+          "x": 18.95,
+          "y": 8.95,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/SCL",
+          "x": 18.95,
+          "y": 10,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/GND",
+          "x": 18.95,
+          "y": 11.05,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/V1V8",
+          "x": 20,
+          "y": 11.05,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/V3V3",
+          "x": 21.05,
+          "y": 11.05,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/ENS_INT",
+          "x": 21.05,
+          "y": 10,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "7",
+          "net": "/V3V3",
+          "x": 21.05,
+          "y": 8.95,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "8",
+          "net": "/GND",
+          "x": 20,
+          "y": 8.95,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "9",
+          "net": "/GND",
+          "x": 20,
+          "y": 10,
+          "size": [
+            0.85,
+            0.85
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U4",
+      "value": "SGP41",
+      "footprint": "GasArray:SGP41_DFN6_EP_2.44x2.44mm",
+      "position": {
+        "x": 12,
+        "y": 10
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KIPRJMOD}/GasArray.3dshapes/SGP4x.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/SGP_VDD",
+          "x": 10.85,
+          "y": 9.2,
+          "size": [
+            0.55,
+            0.4
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 10.85,
+          "y": 10,
+          "size": [
+            0.55,
+            0.4
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/SDA",
+          "x": 10.85,
+          "y": 10.8,
+          "size": [
+            0.55,
+            0.4
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/GND",
+          "x": 13.15,
+          "y": 10.8,
+          "size": [
+            0.55,
+            0.4
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/V3V3",
+          "x": 13.15,
+          "y": 10,
+          "size": [
+            0.55,
+            0.4
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/SCL",
+          "x": 13.15,
+          "y": 9.2,
+          "size": [
+            0.55,
+            0.4
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "7",
+          "net": "/GND",
+          "x": 12,
+          "y": 10,
+          "size": [
+            1.25,
+            1.7
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "",
+          "net": "",
+          "x": 12,
+          "y": 10,
+          "size": [
+            1.05,
+            1.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U3",
+      "value": "BME688",
+      "footprint": "Package_LGA:Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering",
+      "position": {
+        "x": 28,
+        "y": 4
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_LGA.3dshapes/Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x": 26.8,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/V3V3",
+          "x": 27.6,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/SDA_X",
+          "x": 28.4,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/SCL_X",
+          "x": 29.2,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/GND",
+          "x": 29.2,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/V3V3",
+          "x": 28.4,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "7",
+          "net": "/GND",
+          "x": 27.6,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "8",
+          "net": "/V1V8",
+          "x": 26.8,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U2",
+      "value": "BME688",
+      "footprint": "Package_LGA:Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering",
+      "position": {
+        "x": 20,
+        "y": 4
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_LGA.3dshapes/Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x": 18.8,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/V3V3",
+          "x": 19.6,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/SDA",
+          "x": 20.4,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/SCL",
+          "x": 21.2,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/V3V3",
+          "x": 21.2,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/V3V3",
+          "x": 20.4,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "7",
+          "net": "/GND",
+          "x": 19.6,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "8",
+          "net": "/V1V8",
+          "x": 18.8,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "U1",
+      "value": "BME688",
+      "footprint": "Package_LGA:Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering",
+      "position": {
+        "x": 12,
+        "y": 4
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_LGA.3dshapes/Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x": 10.8,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/V3V3",
+          "x": 11.6,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/SDA",
+          "x": 12.4,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/SCL",
+          "x": 13.2,
+          "y": 2.8125,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "5",
+          "net": "/GND",
+          "x": 13.2,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "6",
+          "net": "/V3V3",
+          "x": 12.4,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "7",
+          "net": "/GND",
+          "x": 11.6,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "8",
+          "net": "/V1V8",
+          "x": 10.8,
+          "y": 5.1875,
+          "size": [
+            0.5,
+            0.525
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "TP7",
+      "value": "SCL",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "position": {
+        "x": 33.7,
+        "y": 12.7
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/SCL",
+          "x": 33.7,
+          "y": 12.7,
+          "size": [
+            1,
+            1
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "TP6",
+      "value": "SDA",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "position": {
+        "x": 34.2,
+        "y": 3.8
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/SDA",
+          "x": 34.2,
+          "y": 3.8,
+          "size": [
+            1,
+            1
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "TP5",
+      "value": "XLATE_RDY",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "position": {
+        "x": 31.8,
+        "y": 2.3
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/XLATE_RDY",
+          "x": 31.8,
+          "y": 2.3,
+          "size": [
+            1,
+            1
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "TP4",
+      "value": "ENS_INT",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "position": {
+        "x": 30,
+        "y": 13
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/ENS_INT",
+          "x": 30,
+          "y": 13,
+          "size": [
+            1,
+            1
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "TP3",
+      "value": "V1V8",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "position": {
+        "x": 27.4,
+        "y": 12.6
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V1V8",
+          "x": 27.4,
+          "y": 12.6,
+          "size": [
+            1,
+            1
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "TP2",
+      "value": "GND",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "position": {
+        "x": 25.2,
+        "y": 12.6
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x": 25.2,
+          "y": 12.6,
+          "size": [
+            1,
+            1
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "TP1",
+      "value": "V3V3",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "position": {
+        "x": 23,
+        "y": 12.6
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 23,
+          "y": 12.6,
+          "size": [
+            1,
+            1
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R15",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 29.5,
+        "y": 3.2
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_5V",
+          "x": 29.5,
+          "y": 3.71,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 29.5,
+          "y": 2.69,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R14",
+      "value": "100k 0.1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 19.8,
+        "y": 9.5
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_FB",
+          "x": 19.29,
+          "y": 9.5,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 20.31,
+          "y": 9.5,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R13",
+      "value": "732k 0.1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 19.8,
+        "y": 8.199999
+      },
+      "rotation": 180,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_5V",
+          "x": 20.31,
+          "y": 8.199999,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/FAN_FB",
+          "x": 19.29,
+          "y": 8.199999,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R12",
+      "value": "37.4k 1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 13.6,
+        "y": 2.3
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_ILIM",
+          "x": 13.6,
+          "y": 2.81,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 13.6,
+          "y": 1.79,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R11",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 9.5,
+        "y": 12.9
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 9.5,
+          "y": 13.41,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/FAN_FAULT_N",
+          "x": 9.5,
+          "y": 12.39,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R10",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 16.6,
+        "y": 8.9
+      },
+      "rotation": 90,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_RUN_EN",
+          "x": 16.6,
+          "y": 9.41,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 16.6,
+          "y": 8.39,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R9",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 16,
+        "y": 6.8
+      },
+      "rotation": 90,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_POWER_EN",
+          "x": 16,
+          "y": 7.31,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 16,
+          "y": 6.29,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R8",
+      "value": "4.7k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 17.7,
+        "y": 9.55
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/PULLUPS",
+          "x": 17.19,
+          "y": 9.55,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/SCL",
+          "x": 18.21,
+          "y": 9.55,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R7",
+      "value": "4.7k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 17,
+        "y": 8.35
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/PULLUPS",
+          "x": 16.49,
+          "y": 8.35,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/SDA",
+          "x": 17.51,
+          "y": 8.35,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R6",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 25,
+        "y": 9.2
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 24.49,
+          "y": 9.2,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/XLATE_RDY",
+          "x": 25.51,
+          "y": 9.2,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R5",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 28,
+        "y": 8
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 28,
+          "y": 8.51,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/SCL_X",
+          "x": 28,
+          "y": 7.49,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R4",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 28,
+        "y": 6
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 28,
+          "y": 6.51,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/SDA_X",
+          "x": 28,
+          "y": 5.49,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R3",
+      "value": "392k 1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 25.1,
+        "y": 3.9
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/XORH",
+          "x": 24.59,
+          "y": 3.9,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 25.61,
+          "y": 3.9,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R2",
+      "value": "1M 1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 23,
+        "y": 3.9
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 22.49,
+          "y": 3.9,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/XORH",
+          "x": 23.51,
+          "y": 3.9,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "R1",
+      "value": "4.7",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "position": {
+        "x": 9.1,
+        "y": 8.7
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 8.59,
+          "y": 8.7,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/SGP_VDD",
+          "x": 9.61,
+          "y": 8.7,
+          "size": [
+            0.54,
+            0.64
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "L1",
+      "value": "1uH XFL4020-102MEC",
+      "footprint": "GasArray:XFL4020",
+      "position": {
+        "x": 17,
+        "y": 2.7
+      },
+      "rotation": -90,
+      "layer": "B.Cu",
+      "models": [
+        "${KIPRJMOD}/GasArray.3dshapes/XFL4020-envelope.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_VIN",
+          "x": 17,
+          "y": 1.515,
+          "size": [
+            0.98,
+            3.4
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/FAN_SW",
+          "x": 17,
+          "y": 3.885,
+          "size": [
+            0.98,
+            3.4
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "JP1",
+      "value": "PU_ON",
+      "footprint": "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm",
+      "position": {
+        "x": 11.8,
+        "y": 7.2
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 11.8,
+          "y": 7.85,
+          "size": [
+            1,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/PULLUPS",
+          "x": 11.8,
+          "y": 6.55,
+          "size": [
+            1,
+            0.5
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "J3",
+      "value": "FAN 5V 0.2A",
+      "footprint": "GasArray:Fan_Wire_2P",
+      "position": {
+        "x": 31.2,
+        "y": 7.2
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_5V",
+          "x": 31.2,
+          "y": 5.93,
+          "size": [
+            1.8,
+            1.8
+          ],
+          "drill": [
+            0.8,
+            0.8
+          ],
+          "attribute": 0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 31.2,
+          "y": 8.47,
+          "size": [
+            1.8,
+            1.8
+          ],
+          "drill": [
+            0.8,
+            0.8
+          ],
+          "attribute": 0
+        }
+      ]
+    },
+    {
+      "reference": "J2",
+      "value": "QWIIC",
+      "footprint": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+      "position": {
+        "x": 36.75,
+        "y": 7
+      },
+      "rotation": 90,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x": 34.75,
+          "y": 8.5,
+          "size": [
+            0.6,
+            1.55
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/V3V3",
+          "x": 34.75,
+          "y": 7.5,
+          "size": [
+            0.6,
+            1.55
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/SDA",
+          "x": 34.75,
+          "y": 6.5,
+          "size": [
+            0.6,
+            1.55
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/SCL",
+          "x": 34.75,
+          "y": 5.5,
+          "size": [
+            0.6,
+            1.55
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "MP",
+          "net": "/GND",
+          "x": 38.625,
+          "y": 9.8,
+          "size": [
+            1.2,
+            1.8
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "MP",
+          "net": "/GND",
+          "x": 38.625,
+          "y": 4.2,
+          "size": [
+            1.2,
+            1.8
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "J1",
+      "value": "QWIIC",
+      "footprint": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+      "position": {
+        "x": 3.25,
+        "y": 7
+      },
+      "rotation": -90,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x": 5.25,
+          "y": 5.5,
+          "size": [
+            0.6,
+            1.55
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/V3V3",
+          "x": 5.25,
+          "y": 6.5,
+          "size": [
+            0.6,
+            1.55
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "3",
+          "net": "/SDA",
+          "x": 5.25,
+          "y": 7.5,
+          "size": [
+            0.6,
+            1.55
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "4",
+          "net": "/SCL",
+          "x": 5.25,
+          "y": 8.5,
+          "size": [
+            0.6,
+            1.55
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "MP",
+          "net": "/GND",
+          "x": 1.375,
+          "y": 4.2,
+          "size": [
+            1.2,
+            1.8
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "MP",
+          "net": "/GND",
+          "x": 1.375,
+          "y": 9.8,
+          "size": [
+            1.2,
+            1.8
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "H4",
+      "value": "M1.6",
+      "footprint": "GasArray:MountingHole_1.8mm_M1.6",
+      "position": {
+        "x": 36.4,
+        "y": 12.3
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "",
+          "net": "",
+          "x": 36.4,
+          "y": 12.3,
+          "size": [
+            1.8,
+            1.8
+          ],
+          "drill": [
+            1.8,
+            1.8
+          ],
+          "attribute": 3
+        }
+      ]
+    },
+    {
+      "reference": "H3",
+      "value": "M1.6",
+      "footprint": "GasArray:MountingHole_1.8mm_M1.6",
+      "position": {
+        "x": 3.6,
+        "y": 12.3
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "",
+          "net": "",
+          "x": 3.6,
+          "y": 12.3,
+          "size": [
+            1.8,
+            1.8
+          ],
+          "drill": [
+            1.8,
+            1.8
+          ],
+          "attribute": 3
+        }
+      ]
+    },
+    {
+      "reference": "H2",
+      "value": "M1.6",
+      "footprint": "GasArray:MountingHole_1.8mm_M1.6",
+      "position": {
+        "x": 36.4,
+        "y": 1.7
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "",
+          "net": "",
+          "x": 36.4,
+          "y": 1.7,
+          "size": [
+            1.8,
+            1.8
+          ],
+          "drill": [
+            1.8,
+            1.8
+          ],
+          "attribute": 3
+        }
+      ]
+    },
+    {
+      "reference": "H1",
+      "value": "M1.6",
+      "footprint": "GasArray:MountingHole_1.8mm_M1.6",
+      "position": {
+        "x": 3.6,
+        "y": 1.7
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [],
+      "pads": [
+        {
+          "number": "",
+          "net": "",
+          "x": 3.6,
+          "y": 1.7,
+          "size": [
+            1.8,
+            1.8
+          ],
+          "drill": [
+            1.8,
+            1.8
+          ],
+          "attribute": 3
+        }
+      ]
+    },
+    {
+      "reference": "D1",
+      "value": "PMEG2010ER",
+      "footprint": "Diode_SMD:Nexperia_CFP3_SOD-123W",
+      "position": {
+        "x": 34.4,
+        "y": 7.2
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/Nexperia_CFP3_SOD-123W.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_5V",
+          "x": 34.4,
+          "y": 8.6,
+          "size": [
+            1.2,
+            1.2
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 34.4,
+          "y": 5.8,
+          "size": [
+            1.2,
+            1.2
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C23",
+      "value": "10uF",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "position": {
+        "x": 21.3,
+        "y": 1.5
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_VIN",
+          "x": 20.35,
+          "y": 1.5,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 22.25,
+          "y": 1.5,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C22",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 8.5,
+        "y": 2.3
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 8.02,
+          "y": 2.3,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 8.98,
+          "y": 2.3,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C21",
+      "value": "10uF",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "position": {
+        "x": 33.5,
+        "y": 10.6
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_5V",
+          "x": 32.55,
+          "y": 10.6,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 34.45,
+          "y": 10.6,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C20",
+      "value": "10uF",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "position": {
+        "x": 19.9,
+        "y": 6.2
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_5V",
+          "x": 18.95,
+          "y": 6.2,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 20.85,
+          "y": 6.2,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C19",
+      "value": "10uF",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "position": {
+        "x": 14.7,
+        "y": 6.95
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/FAN_VIN",
+          "x": 14.7,
+          "y": 7.9,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 14.7,
+          "y": 6,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C18",
+      "value": "10uF",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "position": {
+        "x": 7.8,
+        "y": 2
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 6.85,
+          "y": 2,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 8.75,
+          "y": 2,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C17",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 17.5,
+        "y": 12
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 17.5,
+          "y": 12.48,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 17.5,
+          "y": 11.52,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C16",
+      "value": "22uF",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "position": {
+        "x": 4.4,
+        "y": 7
+      },
+      "rotation": 90,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 4.4,
+          "y": 7.95,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 4.4,
+          "y": 6.05,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C15",
+      "value": "10uF",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "position": {
+        "x": 7.5,
+        "y": 10.6
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V1V8",
+          "x": 6.55,
+          "y": 10.6,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 8.45,
+          "y": 10.6,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C14",
+      "value": "4.7uF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "position": {
+        "x": 7.5,
+        "y": 4.099999
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 6.725,
+          "y": 4.099999,
+          "size": [
+            0.9,
+            0.95
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 8.275,
+          "y": 4.099999,
+          "size": [
+            0.9,
+            0.95
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C13",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 21,
+        "y": 4
+      },
+      "rotation": 180,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 21.48,
+          "y": 4,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 20.52,
+          "y": 4,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C12",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 22.5,
+        "y": 10.7
+      },
+      "rotation": 90,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 22.5,
+          "y": 11.18,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 22.5,
+          "y": 10.22,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C11",
+      "value": "10uF",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "position": {
+        "x": 20,
+        "y": 12
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V1V8",
+          "x": 19.05,
+          "y": 12,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 20.95,
+          "y": 12,
+          "size": [
+            1,
+            1.45
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C10",
+      "value": "1uF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 14.8,
+        "y": 10.2
+      },
+      "rotation": 0,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 14.32,
+          "y": 10.2,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 15.28,
+          "y": 10.2,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C9",
+      "value": "1uF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 9.1,
+        "y": 10.2
+      },
+      "rotation": 180,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/SGP_VDD",
+          "x": 9.58,
+          "y": 10.2,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 8.62,
+          "y": 10.2,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C8",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 30.1,
+        "y": 11.4
+      },
+      "rotation": 0,
+      "layer": "B.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 29.62,
+          "y": 11.4,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 30.58,
+          "y": 11.4,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C7",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 25.1,
+        "y": 11.19
+      },
+      "rotation": 180,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V1V8",
+          "x": 25.58,
+          "y": 11.19,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 24.62,
+          "y": 11.19,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C6",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 28.4,
+        "y": 6.9
+      },
+      "rotation": -90,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 28.4,
+          "y": 6.42,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 28.4,
+          "y": 7.38,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C5",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 25.1,
+        "y": 5.189999
+      },
+      "rotation": 180,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V1V8",
+          "x": 25.58,
+          "y": 5.189999,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 24.62,
+          "y": 5.189999,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C4",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 20.4,
+        "y": 6.9
+      },
+      "rotation": -90,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 20.4,
+          "y": 6.42,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 20.4,
+          "y": 7.38,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C3",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 17.1,
+        "y": 5.189999
+      },
+      "rotation": 180,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V1V8",
+          "x": 17.58,
+          "y": 5.189999,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 16.62,
+          "y": 5.189999,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C2",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 12.4,
+        "y": 6.9
+      },
+      "rotation": -90,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V3V3",
+          "x": 12.4,
+          "y": 6.42,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 12.4,
+          "y": 7.38,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    },
+    {
+      "reference": "C1",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "position": {
+        "x": 9.1,
+        "y": 5.189999
+      },
+      "rotation": 180,
+      "layer": "F.Cu",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+      ],
+      "pads": [
+        {
+          "number": "1",
+          "net": "/V1V8",
+          "x": 9.58,
+          "y": 5.189999,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x": 8.62,
+          "y": 5.189999,
+          "size": [
+            0.56,
+            0.62
+          ],
+          "drill": [
+            0,
+            0
+          ],
+          "attribute": 1
+        }
+      ]
+    }
+  ],
+  "drawings": [
+    {
+      "uuid": "57d12f2d-edc3-40c1-8bf1-91707a04d17b",
+      "layer": "Edge.Cuts",
+      "text": null
+    },
+    {
+      "uuid": "1fd19f20-e4d8-4587-bd97-c2d23af53c5b",
+      "layer": "Edge.Cuts",
+      "text": null
+    },
+    {
+      "uuid": "63a748e7-cc08-490b-886c-37ff7e75ae18",
+      "layer": "Edge.Cuts",
+      "text": null
+    },
+    {
+      "uuid": "a135e77b-d95d-425e-9099-ad479084aaef",
+      "layer": "Edge.Cuts",
+      "text": null
+    }
+  ],
+  "nets": [
+    {
+      "name": "",
+      "code": 0
+    },
+    {
+      "name": "/ENS_INT",
+      "code": 1
+    },
+    {
+      "name": "/FAN_5V",
+      "code": 2
+    },
+    {
+      "name": "/FAN_FAULT_N",
+      "code": 3
+    },
+    {
+      "name": "/FAN_FB",
+      "code": 4
+    },
+    {
+      "name": "/FAN_ILIM",
+      "code": 5
+    },
+    {
+      "name": "/FAN_POWER_EN",
+      "code": 6
+    },
+    {
+      "name": "/FAN_RUN_EN",
+      "code": 7
+    },
+    {
+      "name": "/FAN_SW",
+      "code": 8
+    },
+    {
+      "name": "/FAN_VIN",
+      "code": 9
+    },
+    {
+      "name": "/GND",
+      "code": 10
+    },
+    {
+      "name": "/PULLUPS",
+      "code": 11
+    },
+    {
+      "name": "/SCL",
+      "code": 12
+    },
+    {
+      "name": "/SCL_X",
+      "code": 13
+    },
+    {
+      "name": "/SDA",
+      "code": 14
+    },
+    {
+      "name": "/SDA_X",
+      "code": 15
+    },
+    {
+      "name": "/SGP_VDD",
+      "code": 16
+    },
+    {
+      "name": "/V1V8",
+      "code": 17
+    },
+    {
+      "name": "/V3V3",
+      "code": 18
+    },
+    {
+      "name": "/XLATE_RDY",
+      "code": 19
+    },
+    {
+      "name": "/XORH",
+      "code": 20
+    },
+    {
+      "name": "unconnected-(U8-NC-Pad4)",
+      "code": 21
+    },
+    {
+      "name": "unconnected-(U9-P3_UNUSED-Pad5)",
+      "code": 22
+    }
+  ],
+  "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\gas-array.kicad_pcb"
+}

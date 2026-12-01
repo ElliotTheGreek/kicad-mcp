@@ -1,0 +1,9 @@
+LIGHT ARRAY A - START HERE
+This is a first-prototype fabrication package. Saved CAD and host protocol simulation checks pass; physical operation and optical performance are not yet tested.
+Read fabrication/Verification-summary.pdf and fabrication/Assembly-and-test-guide.pdf first.
+Fabrication: fabrication/pcb (Gerber, paste, drills, drill maps), BOM.csv, positions-assembly.csv, assembly-top.pdf, assembly-bottom.pdf, light-array.ipc.
+Editable source: hardware/light-array.kicad_pro, .kicad_sch, .kicad_pcb, project symbols/footprints and portable 3D models. KiCad10 required.
+Enclosure: fabrication/light-array-assembly.step, light-array-assembly.stl, light-array-bare-board.stl. STL coordinates are millimetres.
+Host control: firmware/light_array.py; needs Python3, smbus2, a Linux3.3V I2C host. Unit tests use a simulated bus. Official AS7265x Gen2 flash image is under firmware/vendor and MUST be programmed.
+Evidence: reports/final-erc.json, final-drc.json, independent-audit.json, model-audit.json, protocol-tests.txt, package-verification.json. SHA256SUMS.txt covers packaged files.
+Optical heads face forward around the central opening; they need a fixed sample geometry and calibration. No camera or fibers are included.

@@ -1,0 +1,38 @@
+REV C PROCUREMENT UPDATE -2026-11-30
+U5 LTR-390UV-01: PROCUREMENT HOLD, obsolete/discontinued; no verified allocatable stock.
+https://shop.schukat.com/de/en/EUR/Lite-On/LTR-390UV-01/p/47009
+https://www.digikey.com/en/products/detail/lite-on-inc/LTR-390UV-01/7322497
+U7 SST25PF040C-40I/SN replaces AT25SF041B; use the current BOM.
+https://www.digikey.com/en/products/detail/microchip-technology/SST25PF040C-40I-SN/5844622
+1uF: TDK C1608X7R1C105K080AC, current-production16VX7R0603.
+https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC
+4.7uF: Murata GRM185R61C475KE11D, current16VX5R0603.
+https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM185R61C475KE11-01A.pdf
+R8=1.69k1%; U12=PCA9306DCTR. Use Rev C BOM84parts/45MPNlines.
+The following earlier price research is historical; exact replacements/quantities are in the current BOM. Obtain a current quote.
+
+Price observations and procurement routing,2026-11-30. Listed availability and prices may change; obtain a full quote. BOM estimates mix observed distributor prices and conservative engineering allowances and are not an offer to supply.
+
+AS7265x: USD9.15 each shown by DigiKey; use the BLGT ordering codes in the BOM.
+https://www.digikey.com/en/products/detail/ams-osram-usa-inc/AS72652-BLGT/7428280
+https://www.digikey.com/en/products/detail/ams-osram-usa-inc/AS72651-BLGT/7428279
+https://www.digikey.com/en/products/detail/ams-osram-usa-inc/AS72653-BLGT/7428281
+
+InGaAs PD1: USD36.99, quantity1 listing.
+https://www.digikey.com/en/products/detail/marktech-optoelectronics/MTSM1346SMF1-100/18735185
+
+1200/1460/1550nm: USD13.62 each quantity1 listings.
+https://www.digikey.com/en/products/detail/marktech-optoelectronics/MTSM0012-194-IR/13282616
+https://www.digikey.com/en/products/detail/marktech-optoelectronics/MTSM6014-194-IR/13282617
+https://www.digikey.com/en/products/detail/marktech-optoelectronics/MTSM5015-194-IR/13282618
+
+1300nm: Mouser quantity1USD13.82 listing. DigiKey's current reel-only listing is not a low-volume purchase option. Distributor metadata incorrectly lists1200nm in one table; the manufacturer part/datasheet governs the1300nm specification.
+https://www.mouser.com/en/ProductDetail/Marktech-Optoelectronics/MTSM0013-194-IR?qs=DRkmTr78QARsNib2vdTrFg%3D%3D
+
+1050nm: use Mouser193-MTSM5010-199-IR. Quantity1 availability observed on Mouser's regional listing; USD15 allowance used, not a confirmed US quote. DigiKey's MOQ500 listing is unsuitable for a single prototype.
+https://www.mouser.ca/fr/ProductDetail/Marktech-Optoelectronics/MTSM5010-199-IR?qs=sGAEpiMZZMurHQmwyojo5P%252Bmi6R6mAjpgJQ2DWU4o2ICERojujMiCQ%3D%3D
+
+1650nm: use Mouser193-MTSM5116MT2-BK cut tape quantity1. EUR19.27 / regional USD20.60 listings observed; USD22.50 allowance used for US purchasing. DigiKey's MOQ200 listing is unsuitable for a single prototype.
+https://eu.mouser.com/en/ProductDetail/Marktech-Optoelectronics/MTSM5116MT2-BK?qs=sGAEpiMZZMt82OzCyDsLFFGLSZEheAwd449cHO7PvbI%3D
+
+Other BOM prices are engineering allowances requiring an assembler/distributor quote. Do not buy counterfeit-prone substitutions from an unknown broker to force the budget. Parts targetUSD250; fabrication, assembly, programming, shipping and taxes are additional.

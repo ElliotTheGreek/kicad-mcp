@@ -1,0 +1,5 @@
+Official ams OSRAM AS7265x evaluation software v4.2.1 archive:
+https://ams-osram.com/o/download-server/document-download/download/29941137
+Extracted Generation_2 firmware files, retrieved2026-11-30. Use AS7265_complete.bin at address0 for a blank flash, not the update image. Original filenames and vendor warning are retained.
+SHA256 complete image: 2ce8b9c8717e7e93c188854f33b287641ac602e554b283c55fd91273acafac85
+Manufacturer firmware remains subject to the manufacturer terms.

@@ -6,9 +6,10 @@
 
 import * as fs from 'fs/promises';
 import * as path from 'path';
+import { createHash } from 'node:crypto';
+import { parseSExpr, sexprText, children, child, atom, type SExpr } from '../utils/sexpr.js';
 import {
   CircuitSession,
-  ComponentInstance,
   ExportOptions,
   ExportResult,
   ValidationResult,
@@ -16,15 +17,41 @@ import {
 } from '../types/circuit-builder.js';
 import { getSymbol, getSessionStats } from './session.js';
 import { generateLibSymbol, isLibrarySymbol, formatLibrarySymbol } from './symbol-builder.js';
-import { mergeConnectionsIntoNets, validateNetlist, isPowerNetName } from './netlist-builder.js';
-import { autoLayoutComponents, generateWires, DEFAULT_GRID_SPACING } from './layout-engine.js';
+import { mergeConnectionsIntoNets, validateNetlist, isPowerNetName, resolvePin } from './netlist-builder.js';
+import { autoLayoutComponents, getPinPosition, DEFAULT_GRID_SPACING } from './layout-engine.js';
 import {
   generateUUID,
   escapeKicadString,
   formatCoordinate,
   validateKicadContent,
 } from '../utils/kicad-validator.js';
+import { loadLibrarySymbol, unitOffset } from './library-loader.js';
 import { logger } from '../utils/logger.js';
+
+function customLibraryName(session: CircuitSession, outputPath?: string): string {
+  return 'MCP_' + (outputPath ? path.basename(outputPath, '.kicad_sch') : session.name).replace(/[^A-Za-z0-9_-]/g, '_');
+}
+
+async function writeProjectSymbols(session: CircuitSession, outputPath: string): Promise<void> {
+  if (!session.symbols.size) return;
+  const directory = path.dirname(outputPath);
+  const name = customLibraryName(session, outputPath);
+  const filename = name + '.kicad_sym';
+  const library = `(kicad_symbol_lib (version 20231120) (generator "kicad-mcp-server")\n${[...session.symbols.values()].map(generateLibSymbol).join('\n')}\n)`;
+  const tablePath = path.join(directory, 'sym-lib-table');
+  let table: SExpr[];
+  try { table = parseSExpr(await fs.readFile(tablePath, 'utf8')); }
+  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; table = ['sym_lib_table', ['version', '7']]; }
+  const existing = children(table, 'lib').find(lib => atom(child(lib, 'name')?.[1]) === name);
+  if (existing) table.splice(table.indexOf(existing), 1);
+  table.push(['lib', ['name', JSON.stringify(name)], ['type', 'KiCad'], ['uri', JSON.stringify('${KIPRJMOD}/' + filename)], ['options', '""'], ['descr', '"Circuit builder symbols"']]);
+  await fs.writeFile(path.join(directory, filename), library);
+  await fs.writeFile(tablePath, sexprText(table));
+  // KiCad loads project-local library tables only when a project file exists.
+  const project = outputPath.replace(/\.kicad_sch$/i, '.kicad_pro');
+  try { await fs.writeFile(project, '{}\n', { flag: 'wx' }); }
+  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error; }
+}
 
 // ============================================================================
 // Export Functions
@@ -43,6 +70,7 @@ export async function exportSchematic(
   });
 
   try {
+    if (path.extname(options.outputPath).toLowerCase() !== '.kicad_sch') throw new Error('Schematic output must have a .kicad_sch extension');
     // Validate the circuit
     const validation = validateCircuit(session);
     if (!validation.valid && validation.issues.some((i) => i.severity === 'error')) {
@@ -58,17 +86,13 @@ export async function exportSchematic(
       const unplaced = Array.from(session.components.values()).filter((c) => !c.position);
       if (unplaced.length > 0) {
         logger.info('Auto-laying out components', { count: unplaced.length });
+        const placed = [...session.components.values()].filter(c => c.position).map(c => ({ component: c, position: c.position, rotation: c.rotation }));
         autoLayoutComponents(session, {
           gridSpacing: options.gridSpacing || DEFAULT_GRID_SPACING,
         });
+        for (const entry of placed) { entry.component.position = entry.position; entry.component.rotation = entry.rotation; }
       }
     }
-
-    // Generate wires
-    const wires = generateWires(session, { style: 'orthogonal' });
-
-    // Copy wires to session
-    session.wires = wires;
 
     // Generate the schematic content
     const content = generateSchematicContent(session, options);
@@ -76,14 +100,13 @@ export async function exportSchematic(
     // Validate the generated content
     const contentValidation = validateKicadContent(content, 'schematic');
     if (!contentValidation.valid) {
-      logger.warn('Generated schematic has format issues', {
-        errors: contentValidation.errors,
-      });
+      throw new Error(contentValidation.errors.map(e => e.message).join('; '));
     }
 
     // Ensure output directory exists
     const outputDir = path.dirname(options.outputPath);
     await fs.mkdir(outputDir, { recursive: true });
+    await writeProjectSymbols(session, options.outputPath);
 
     // Write the file
     await fs.writeFile(options.outputPath, content, 'utf-8');
@@ -121,286 +144,93 @@ export function generateSchematicContent(
   session: CircuitSession,
   options: Partial<ExportOptions> = {}
 ): string {
-  const lines: string[] = [];
-  const schematicUUID = generateUUID();
-
-  // File header
-  lines.push('(kicad_sch (version 20231120) (generator "kicad-mcp-server")');
-  lines.push('');
-  lines.push(`  (uuid "${schematicUUID}")`);
-  lines.push('');
-
-  // Paper size
-  const paperSize = options.paperSize || 'A4';
-  lines.push(`  (paper "${paperSize}")`);
-  lines.push('');
-
-  // Title block
-  lines.push('  (title_block');
-  lines.push(`    (title "${escapeKicadString(options.title || session.name)}")`);
-  lines.push(`    (date "${new Date().toISOString().split('T')[0]}")`);
-  if (options.revision) {
-    lines.push(`    (rev "${escapeKicadString(options.revision)}")`);
-  }
-  if (options.company) {
-    lines.push(`    (company "${escapeKicadString(options.company)}")`);
-  }
-  if (session.description) {
-    lines.push(`    (comment 1 "${escapeKicadString(session.description.slice(0, 100))}")`);
-  }
-  lines.push('    (comment 2 "Generated by kicad-mcp-server Circuit Builder")');
-  lines.push('  )');
-  lines.push('');
-
-  // Library symbols section
-  lines.push('  (lib_symbols');
-
-  // Add custom symbol definitions
+  const q = (value: string) => `"${escapeKicadString(value)}"`;
+  const xy = (value: number) => formatCoordinate(value);
+  const projectName = options.outputPath ? path.basename(options.outputPath, '.kicad_sch') : session.name;
+  const lines = [`(kicad_sch (version 20250114) (generator "kicad-mcp-server") (uuid ${q(session.id)}) (paper ${q(options.paperSize || 'A4')})`];
+  lines.push(`(title_block (title ${q(options.title || session.name)}) (rev ${q(options.revision || '')}) (company ${q(options.company || '')}))`);
+  lines.push('(lib_symbols');
   for (const symbol of session.symbols.values()) {
-    lines.push(generateLibSymbol(symbol));
+    const embedded = parseSExpr(generateLibSymbol(symbol));
+    embedded[1] = q(`${customLibraryName(session, options.outputPath)}:${symbol.name}`);
+    lines.push(sexprText(embedded));
   }
-
-  // Add placeholder for library symbols (KiCad will resolve these)
-  const usedLibSymbols = new Set<string>();
+  const used = new Set<string>();
   for (const component of session.components.values()) {
     if (isLibrarySymbol(component.symbol)) {
-      const libId = formatLibrarySymbol(component.symbol);
-      if (!usedLibSymbols.has(libId)) {
-        usedLibSymbols.add(libId);
-        lines.push(generateLibSymbolPlaceholder(component.symbol.library, component.symbol.symbol));
-      }
+      const id = formatLibrarySymbol(component.symbol);
+      if (!used.has(id)) { lines.push(loadLibrarySymbol(component.symbol).content); used.add(id); }
     }
+    if (!component.position) throw new Error(`Component ${component.reference} has no position; enable autoLayout or place it first`);
   }
-
-  lines.push('  )');
-  lines.push('');
-
-  // Wires
-  for (const wire of session.wires) {
-    lines.push('  (wire (pts');
-    lines.push(`    (xy ${formatCoordinate(wire.start.x)} ${formatCoordinate(wire.start.y)})`);
-    lines.push(`    (xy ${formatCoordinate(wire.end.x)} ${formatCoordinate(wire.end.y)})`);
-    lines.push('  )');
-    lines.push('    (stroke (width 0) (type default))');
-    lines.push(`    (uuid "${wire.id}")`);
-    lines.push('  )');
-    lines.push('');
-  }
-
-  // Junctions
-  for (const junction of session.junctions) {
-    lines.push(`  (junction (at ${formatCoordinate(junction.position.x)} ${formatCoordinate(junction.position.y)})`);
-    lines.push('    (diameter 0) (color 0 0 0 0)');
-    lines.push(`    (uuid "${junction.id}")`);
-    lines.push('  )');
-    lines.push('');
-  }
-
-  // Labels
-  for (const label of session.labels) {
-    const labelType = label.type === 'global' ? 'global_label' : label.type === 'hierarchical' ? 'hierarchical_label' : 'label';
-    lines.push(`  (${labelType} "${escapeKicadString(label.text)}"`);
-    lines.push(`    (at ${formatCoordinate(label.position.x)} ${formatCoordinate(label.position.y)} ${label.rotation || 0})`);
-    lines.push('    (effects (font (size 1.27 1.27)))');
-    lines.push(`    (uuid "${label.id}")`);
-    lines.push('  )');
-    lines.push('');
-  }
-
-  // Power symbols for power nets
-  const nets = mergeConnectionsIntoNets(session);
-  for (const net of nets.values()) {
-    if (net.isPower || isPowerNetName(net.name)) {
-      // Add power symbol near the first connected component
-      if (net.nodes.length > 0) {
-        const firstNode = net.nodes[0];
-        const component = session.components.get(firstNode.component);
-        if (component?.position) {
-          lines.push(generatePowerSymbol(
-            net.name,
-            component.position.x - 10.16,
-            component.position.y
-          ));
-        }
-      }
-    }
-  }
-
-  // Component symbols
-  for (const component of session.components.values()) {
-    lines.push(generateComponentSymbol(session, component));
-    lines.push('');
-  }
-
-  // Sheet instances
-  lines.push('  (sheet_instances');
-  lines.push('    (path "/"');
-  lines.push('      (page "1")');
-  lines.push('    )');
-  lines.push('  )');
-  lines.push('');
-
-  // Symbol instances
-  lines.push('  (symbol_instances');
-  for (const component of session.components.values()) {
-    const uuid = (component as { uuid?: string }).uuid || generateUUID();
-    lines.push(`    (path "/${uuid}"`);
-    lines.push(`      (reference "${component.reference}")`);
-    lines.push('      (unit 1)');
-    lines.push(`      (value "${escapeKicadString(component.value)}")`);
-    lines.push(`      (footprint "${escapeKicadString(component.footprint || '')}")`);
-    lines.push('    )');
-  }
-  lines.push('  )');
-
   lines.push(')');
-
-  return lines.join('\n');
-}
-
-// ============================================================================
-// Helper Functions
-// ============================================================================
-
-/**
- * Generate a placeholder lib_symbol for a library reference
- */
-function generateLibSymbolPlaceholder(library: string, symbol: string): string {
-  const libId = `${library}:${symbol}`;
-  return `    (symbol "${escapeKicadString(libId)}" (pin_names (offset 0)) (in_bom yes) (on_board yes)
-      (symbol "${escapeKicadString(libId)}_1_1"
-        (rectangle (start -2.54 2.54) (end 2.54 -2.54)
-          (stroke (width 0.254) (type default))
-          (fill (type background))
-        )
-      )
-    )`;
-}
-
-/**
- * Generate a component symbol instance
- */
-function generateComponentSymbol(
-  session: CircuitSession,
-  component: ComponentInstance
-): string {
-  const lines: string[] = [];
-  const uuid = generateUUID();
-
-  // Store UUID for symbol_instances reference
-  (component as { uuid?: string }).uuid = uuid;
-
-  // Determine library ID
-  let libId: string;
-  if (typeof component.symbol === 'string') {
-    // Custom symbol
-    libId = component.symbol;
-  } else {
-    // Library symbol
-    libId = formatLibrarySymbol(component.symbol);
+  // Label each exact pin endpoint. Direct star-routing can inadvertently short unrelated nets.
+  session.wires = [];
+  session.labels = [];
+  const occupied = new Map<string, string>();
+  for (const net of mergeConnectionsIntoNets(session).values()) {
+    for (const node of net.nodes) {
+      const position = getPinPosition(session, node);
+      if (!position) throw new Error(`Cannot locate ${node.component}.${node.pin}`);
+      const point = `${xy(position.x)},${xy(position.y)}`;
+      if (occupied.has(point) && occupied.get(point) !== net.name) throw new Error(`Different nets overlap at ${point}`);
+      occupied.set(point, net.name);
+      const id = generateUUID();
+      let labelPosition = position, rotation = 0, justify = 'left';
+      if (options.labelStubs) {
+        const component = session.components.get(node.component)!;
+        const pin = resolvePin(session, node)!.pin;
+        const angle = ((pin.rotation || 0) + (component.rotation || 0)) * Math.PI / 180;
+        const dx = -Math.cos(angle) * (component.mirror ? -1 : 1), dy = Math.sin(angle);
+        labelPosition = { x: position.x + dx * 2.54, y: position.y + dy * 2.54 };
+        rotation = Math.abs(dy) > 0.5 ? 90 : 0;
+        justify = dx < -0.5 || dy > 0.5 ? 'right' : 'left';
+        session.wires.push({ id: generateUUID(), start: position, end: labelPosition, netName: net.name });
+        lines.push(`(wire (pts (xy ${xy(position.x)} ${xy(position.y)}) (xy ${xy(labelPosition.x)} ${xy(labelPosition.y)})) (stroke (width 0) (type default)) (uuid ${q(generateUUID())}))`);
+      }
+      session.labels.push({ id, text: net.name, position: labelPosition, type: 'local', rotation: rotation as 0 | 90 });
+      lines.push(`(label ${q(net.name)} (at ${xy(labelPosition.x)} ${xy(labelPosition.y)} ${rotation}) (effects (font (size 1.27 1.27)) (justify ${justify} bottom)) (uuid ${q(id)}))`);
+    }
   }
-
-  const x = component.position?.x || 0;
-  const y = component.position?.y || 0;
-  const rotation = component.rotation || 0;
-
-  lines.push(`  (symbol (lib_id "${escapeKicadString(libId)}")`);
-  lines.push(`    (at ${formatCoordinate(x)} ${formatCoordinate(y)} ${rotation})`);
-
-  if (component.mirror) {
-    lines.push('    (mirror y)');
-  }
-
-  lines.push(`    (unit ${component.unit || 1})`);
-  lines.push(`    (uuid "${uuid}")`);
-
-  // Properties
-  lines.push(`    (property "Reference" "${component.reference}"`);
-  lines.push(`      (at ${formatCoordinate(x)} ${formatCoordinate(y - 5.08)} 0)`);
-  lines.push('      (effects (font (size 1.27 1.27)))');
-  lines.push('    )');
-
-  lines.push(`    (property "Value" "${escapeKicadString(component.value)}"`);
-  lines.push(`      (at ${formatCoordinate(x)} ${formatCoordinate(y + 5.08)} 0)`);
-  lines.push('      (effects (font (size 1.27 1.27)))');
-  lines.push('    )');
-
-  lines.push(`    (property "Footprint" "${escapeKicadString(component.footprint || '')}"`);
-  lines.push(`      (at ${formatCoordinate(x)} ${formatCoordinate(y)} 0)`);
-  lines.push('      (effects (font (size 1.27 1.27)) hide)');
-  lines.push('    )');
-
-  lines.push(`    (property "Datasheet" ""`);
-  lines.push(`      (at ${formatCoordinate(x)} ${formatCoordinate(y)} 0)`);
-  lines.push('      (effects (font (size 1.27 1.27)) hide)');
-  lines.push('    )');
-
-  // Custom properties
-  if (component.properties) {
-    for (const [key, value] of Object.entries(component.properties)) {
-      if (!['Reference', 'Value', 'Footprint', 'Datasheet'].includes(key)) {
-        lines.push(`    (property "${escapeKicadString(key)}" "${escapeKicadString(value)}"`);
-        lines.push(`      (at ${formatCoordinate(x)} ${formatCoordinate(y)} 0)`);
-        lines.push('      (effects (font (size 1.27 1.27)) hide)');
-        lines.push('    )');
+  for (const component of session.components.values()) {
+    const libId = typeof component.symbol === 'string' ? `${customLibraryName(session, options.outputPath)}:${component.symbol}` : formatLibrarySymbol(component.symbol);
+    const library = typeof component.symbol === 'string' ? undefined : loadLibrarySymbol(component.symbol);
+    const allPins = library?.pins || getSymbol(session, component.symbol as string)!.pins;
+    for (let unit = 1; unit <= (library?.unitCount || 1); unit++) {
+      const pins = allPins.filter(p => !p.unit || p.unit === unit);
+      const x = component.position!.x + unitOffset(unit).x;
+      const y = component.position!.y + unitOffset(unit).y;
+      // Keep every package unit stable across exports; unit 1 retains the component ID.
+      const hash = createHash('sha256').update(`${component.id}:${unit}`).digest('hex');
+      const id = unit === 1 ? component.id : `${hash.slice(0, 8)}-${hash.slice(8, 12)}-4${hash.slice(13, 16)}-8${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
+      lines.push(`(symbol (lib_id ${q(libId)}) (at ${xy(x)} ${xy(y)} ${component.rotation || 0}) ${component.mirror ? '(mirror y)' : ''} (unit ${unit}) (in_bom ${component.excludeFromBom ? 'no' : 'yes'}) (on_board yes) (dnp no) (uuid ${q(id)})`);
+      const properties = { Reference: component.reference, Value: component.value, Footprint: component.footprint || '', Datasheet: '', ...component.properties };
+      const pinYs = pins.map(p => getPinPosition(session, { component: component.reference, pin: p.number })!.y);
+      for (const [name, value] of Object.entries(properties)) {
+        const visible = (name === 'Reference' || name === 'Value') && !(options.labelStubs && component.reference.startsWith('#'));
+        let propertyX = x;
+        let propertyY = name === 'Reference' ? Math.min(y, ...pinYs) - 5.08 : name === 'Value' ? Math.max(y, ...pinYs) + 5.08 : y;
+        if (options.labelStubs && visible && pins.length) {
+          if (pins.length <= 2) {
+            propertyX += 6.35;
+            propertyY = y + (name === 'Reference' ? -1.27 : 1.27);
+          } else {
+            propertyY = Math.min(y, ...pinYs) - (name === 'Reference' ? 12.7 : 10.16);
+          }
+        }
+        lines.push(`(property ${q(name)} ${q(value)} (at ${xy(propertyX)} ${xy(propertyY)} 0) (effects (font (size 1.27 1.27)) ${visible ? '' : 'hide'}))`);
+      }
+      for (const pin of pins) lines.push(`(pin ${q(String(pin.number))} (uuid ${q(generateUUID())}))`);
+      lines.push(`(instances (project ${q(projectName)} (path ${q('/' + session.id)} (reference ${q(component.reference)}) (unit ${unit}))))`);
+      lines.push(')');
+      for (const pin of pins.filter(p => p.type === 'no_connect')) {
+        const at = getPinPosition(session, { component: component.reference, pin: pin.number })!;
+        lines.push(`(no_connect (at ${xy(at.x)} ${xy(at.y)}) (uuid ${q(generateUUID())}))`);
       }
     }
   }
-
-  // Pin instances (for custom symbols)
-  if (typeof component.symbol === 'string') {
-    const symbol = getSymbol(session, component.symbol);
-    if (symbol) {
-      for (const pin of symbol.pins) {
-        lines.push(`    (pin "${String(pin.number)}" (uuid "${generateUUID()}"))`);
-      }
-    }
-  }
-
-  lines.push('  )');
-
+  lines.push('(sheet_instances (path "/" (page "1")))', ')');
   return lines.join('\n');
-}
-
-/**
- * Generate a power symbol
- */
-function generatePowerSymbol(netName: string, x: number, y: number): string {
-  const uuid = generateUUID();
-  const isGround = netName.toUpperCase().includes('GND') ||
-                   netName.toUpperCase().includes('VSS') ||
-                   netName.toUpperCase().includes('VEE');
-
-  const rotation = isGround ? 0 : 180;
-
-  // Determine power symbol type
-  let powerType = netName;
-  if (netName.toUpperCase() === 'GND' || netName.toUpperCase() === 'GNDA') {
-    powerType = 'GND';
-  } else if (netName.includes('3V3') || netName.includes('3.3')) {
-    powerType = '+3V3';
-  } else if (netName.includes('5V')) {
-    powerType = '+5V';
-  } else if (netName.includes('12V')) {
-    powerType = '+12V';
-  } else if (netName.toUpperCase() === 'VCC') {
-    powerType = 'VCC';
-  } else if (netName.toUpperCase() === 'VDD') {
-    powerType = 'VDD';
-  }
-
-  return `  (symbol (lib_id "power:${powerType}")
-    (at ${formatCoordinate(x)} ${formatCoordinate(y)} ${rotation})
-    (unit 1)
-    (uuid "${uuid}")
-    (property "Reference" "#PWR?" (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Value" "${powerType}" (at 0 ${isGround ? 2.54 : -2.54} 0)
-      (effects (font (size 1.27 1.27)))
-    )
-  )
-`;
 }
 
 // ============================================================================

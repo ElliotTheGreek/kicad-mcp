@@ -1,0 +1,172 @@
+
+=== PDF PAGE 1 ===
+                                                    Infrared Emitter
+                                                                                       Product No: MTSM5010-199-IR
+
+
+
+                                                                 Description
+ Peak Emission Wavelength: 1050nm
+                                                                                                  - Size 1206: 3.2 (L) x 1.6 (W) x 1.2 (H) mm
+                                                                                                  - Circuit substrate: glass laminated epoxy
+                                                                                                  - Devices are RoHS conform
+                                                                                                  - Lead free solderable, soldering pads: gold plated
+                                                                                                  - Taped in 8 mm blister tape, cathode to transporting
+                                                                            perforation
+                                                                                                  - All devices are sorted into radiant intensity classes
+                                                                                                  - High radiation intensity types
+                                                                                                  - Taping: face-up (TU) or face-down (TD) possible
+
+
+ Absolute Maximum Ratings (Ta=25ºC)
+
+  ITEMS                    SYMBOL         RATINGS        UNIT
+
+
+  Forward DC Current                              If               50          mA
+  Peak Forward Current *                  Ifp             100         mA
+  Reverse Voltage                    Vr              5            V
+  Reverse Current                                  Ir              100           uA
+  Operating Temperature           Top             -40 to +85       ºC
+  Storage Temperature                  Tst              -55 to +85       ºC
+  Thermal Resistance                 RthJA           450           K/W
+
+
+                                                 * tp<_ 100 us, T=1:10
+
+  Electrical & Optical Characteristics (Ta = 25ºC)
+
+  ITEMS                    SYMBOL          CONDITION       MIN           TYP          MAX            UNIT
+
+  Forward Voltage                     Vf              If=50mA           --                1.22              1.50          V
+  Peak Wavelength                 λp             If=50mA        1035            1050            1065         nm
+  Radiant Flux                 Φe             If=50mA          3.5                 --                  --        mW
+  Radiant Intensity                         Ie              If=50mA          1.12               2.0                 --             mW/sr
+  Spectral Bandwidth                 Δλ0.5           If=50mA           --              60                  --           nm
+
+
+
+
+
+                                                                                                                                   2024-01-16
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       1
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 2 ===
+                                                    Infrared Emitter
+                                                                                      Product No: MTSM5010-199-IR
+
+
+
+Package Dimensions
+
+
+
+
+
+        (Cathode)
+                                                             - Unit: mm
+                                                             - Tolerance +/- 0.1
+
+
+
+
+
+         Recommended Soldering Pattern
+
+
+
+
+
+                                                                                                                                  2024-01-16
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       2
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 3 ===
+                                                    Infrared Emitter
+
+                                                                                       Product No: MTSM5010-199-IR
+
+
+
+
+
+                      Maximal                                                                            View angle
+                       forward
+                         current (DC)
+                          characteristic
+
+
+
+
+
+                        Spectral Response
+
+
+
+
+
+                                                                                                                                  2024-01-16
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       3
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 4 ===
+                                                    Infrared Emitter
+                                                                                       Product No: MTSM5010-199-IR
+
+
+
+
+
+              Forward Current vs Forward Voltage                                         Intensity vs Forward Current
+
+
+
+
+
+The information contained herein is subject to change without notice.
+                                                                                                                                  2024-01-16
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       4
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 5 ===
+                                                    Infrared Emitter
+                                                                                       Product No: MTSM5010-199-IR
+
+
+
+
+
+       IR reflow
+       soldering
+        profile
+
+
+
+
+
+       IR reflow
+       soldering
+        profile for lead
+       free soldering
+
+
+
+
+
+    Manual soldering:
+    max power of iron 25 W / 3 s / 300°C
+
+
+
+
+
+The information contained herein is subject to change without notice.
+                                                                                                                                  2024-01-16
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       5
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com

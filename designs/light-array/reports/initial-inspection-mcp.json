@@ -1,0 +1,27 @@
+[
+  {
+    "name": "connect_to_kicad",
+    "arguments": {},
+    "result": {
+      "message": "Successfully connected to KiCad!",
+      "connected": true,
+      "boardInfo": {
+        "path": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array\\hardware\\gas-array.kicad_pcb",
+        "width": 40,
+        "height": 14,
+        "layerCount": 4,
+        "componentCount": 46,
+        "netCount": 14,
+        "trackCount": 372
+      }
+    }
+  },
+  {
+    "name": "disconnect_from_kicad",
+    "arguments": {},
+    "result": {
+      "message": "Disconnected from KiCad",
+      "connected": false
+    }
+  }
+]

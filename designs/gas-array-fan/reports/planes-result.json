@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "total": 0
+  },
+  "violations": [],
+  "stale": false,
+  "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\planes-drc.json",
+  "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\gas-array.kicad_pcb",
+  "schematicParityChecked": true,
+  "stdout": "Found 0 violations\r\nFound 0 unconnected items\r\nFound 0 schematic parity issues\r\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/gas-array-fan/reports/planes-drc.json\r\n"
+}

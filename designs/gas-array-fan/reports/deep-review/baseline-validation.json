@@ -1,0 +1,36 @@
+{
+  "source_sha256": {
+    "gas-array.kicad_pcb": "fa7c608c2e64ba2ad07d710fe0fa927baef00f63a44e3683f75238d2207f95ab",
+    "gas-array.kicad_sch": "7a730ced03164e96eabcc0bfa48c55e150416b43c046af5c6c2c360df41c4685",
+    "gas-array.kicad_pro": "72411f7b080480729a99e8b8f32aa612e31cb46d654d18e04e3b090dcedfcc6a"
+  },
+  "source_unchanged": true,
+  "erc": {
+    "passed": true,
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "total": 0
+    },
+    "violations": [],
+    "stale": false,
+    "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\baseline-erc.json",
+    "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\baseline\\hardware\\gas-array.kicad_sch",
+    "schematicParityChecked": false,
+    "stdout": "Found 0 violations\r\nSaved ERC Report to C:/Users/Arcade/kicad-mcp-server/designs/gas-array-fan/reports/deep-review/baseline-erc.json\r\n"
+  },
+  "drc": {
+    "passed": true,
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "total": 0
+    },
+    "violations": [],
+    "stale": false,
+    "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\baseline-drc.json",
+    "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\baseline\\hardware\\gas-array.kicad_pcb",
+    "schematicParityChecked": true,
+    "stdout": "Found 0 violations\r\nFound 0 unconnected items\r\nFound 0 schematic parity issues\r\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/gas-array-fan/reports/deep-review/baseline-drc.json\r\n"
+  }
+}

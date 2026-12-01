@@ -1,0 +1,89 @@
+KICAD PROJECT HANDOFF - 30 NOVEMBER 2026 - REV C
+
+Workspace: C:\Users\Arcade\kicad-mcp-server
+Current project: designs\gas-array-fan\hardware\gas-array.kicad_pro
+Adjacent PCB/schematic/project files are saved and authoritative.
+
+Rev C supersedes Rev B, including the previously emailed Rev B ZIPs.
+Historical unchanged Rev B ZIPs now live in gas-array-fan\superseded-rev-b.
+Rev C has not been emailed. Do not use an old attachment for fabrication.
+Rev A without fan remains in designs\gas-array. Other design directories,
+including light-array, are outside this work and must not be overwritten.
+
+READ FIRST (relative to designs\gas-array-fan)
+  DEEP-REVIEW.txt / DEEP-REVIEW.pdf - findings, fixes, primary references
+  MANUFACTURING.txt / MANUFACTURING.pdf - order details and acceptance tests
+  README.md - wiring, addresses, firmware, export workflow
+  reports\validation-summary.json / package-verification.json
+  reports\deep-review\deep-audit.json / pin-matrix.csv
+
+CURRENT DELIVERABLES
+  gas-array-rev-c-manufacturing.zip - complete editable project, libraries,
+    BOM, placements, Gerbers/drills, schematic, assembly drawings, firmware,
+    report/evidence, STEP/STL, supplier guidance and SHA256 manifest.
+  gas-array-rev-c-fabrication.zip - bare-PCB factory upload.
+  fabrication\gas-array-assembly.stl - updated populated-board visualization.
+  fabrication\gas-array.step - preferred mechanical CAD assembly.
+  fabrication\purchasing-bom.csv - 25 exact MPNs / 53 placed components.
+
+REV C CORRECTIONS
+Rerouted drilled vias away from component solder lands; 178 via-only keepouts.
+C9/C10: 4.7uF 0603. C9/C10/C14: Murata GRM188R61C475KE11D, 16V,
+in-production lifecycle B, with DC-bias models checked at 0/25/50C.
+C20/C21: 22uF10V0805. R2/R3: 100k/39.2k1% for leakage/TCR margin.
+SGP4x 3D model corrected to x=-90 degrees: port upward, pin1 top-left.
+Shared model has cosmetic SGP40 lettering; specified part remains SGP41-D-R4.
+Ground stitches near converter/capacitor at (15.8,5.6) and (22.25,6.0)mm.
+D1/L1/J3 use project-local symbols with correct footprint filters.
+Saved copper pours and refill/check on fabrication exports; all categories
+of DRC enabled, no ignored checks or individual exclusions.
+
+VERIFICATION
+KiCad10.0.8: ERC0, DRC0, unrouted0, schematic-parity0. Fresh archive
+extraction also passes native ERC/DRC and SHA256 checks.
+Independent export audit400 checks; separate pin/spec audit409 checks,
+185 logical pins / 187 physical electrical pads. These checks overlap.
+MCP108 tests passed; TypeScript lint passed; sensor host9 cases +3CRC,
+fan driver13 host cases. PDFs, four copper plots and actual 3D renders inspected.
+66 footprints, 584 trace segments, 52 vias, 4 copper pours +178 rule areas.
+STEP valid; STL finite/consistent winding, separate solids, not watertight.
+
+PHYSICAL VALIDATION IS STILL PENDING
+No assembled board, fan, ESP32 or gas response was measured. See the explicit
+acceptance procedure before production approval: supply and <=50mV Bosch VDD
+ripple, fan startup, PFM/no-load/transient output, cable ringing/voltage drop,
+total Qwiic current <=1A, fault recovery, sensor IDs/data, local temperature,
+airflow and gas calibration. Intended local sensor range0-50C, noncondensing.
+
+DESIGN FACTS
+40x14mm, four copper layers, 1mmPCB; four1.8mmNPTH holes/M1.6 heads<=3mm.
+Three collinear BME688s, SGP41, ENS160, BME690 and Qwiic in/out.
+Host7-bit addresses: BME68876/77/36; BME69037; SGP4159; ENS16052;
+TCA953641. LTC4316 XOR40 maps native76/77 to36/37 on its downstream bus.
+J3 square1=RED5V+, round2=BLACKGND. Fan0.2A nameplate, ON/OFF only.
+Qwiic stays3.3V; one source with1A available for this board, ESP32 budget
+separate. Short28AWG rated cable. No downstream loads without measured budget.
+No watchdog/tach/PWM. I2C loss can preserve the last fan state. Fan(i2c)
+commands OFF. U10 must be TPS2553DBVR-1 latch-off variant.
+
+REPRODUCTION / WORKSPACE
+KiCad: C:\Users\Arcade\AppData\Local\Programs\KiCad\10.0
+MCP now has60 tools. fill_pcb_zones persists fills; export_gerber uses
+--check-zones. DRC refill alone is not a guarantee of saved fabrication pours.
+Existing integration regression covers stale-fill invalidation and saved fills.
+Set GAS_ARRAY_DIR=designs/gas-array-fan and GAS_ARRAY_FAN=1 for export scripts.
+Construction/routing/revision preparation scripts MODIFY or REPLACE CAD. Do not
+replay them on the released board. Current saved CAD is authoritative.
+After edits regenerate exports, audits, model checks, PDFs and package checks.
+Do not save an old native editor window over current files or restore a backup.
+Source/test/design changes are saved but uncommitted. Do not reset, clean or
+bulk commit unrelated work. No factory order or new email has been sent.
+
+SHA256 - CURRENT REV C
+hardware/gas-array.kicad_pcb: a935477d7ea6345abf96a5e63be890c5b732d6f49999fa0f8712b43d5536726c
+hardware/gas-array.kicad_sch: b1974358c58cae46e4b8f5c900816cb3bea7042c2176fcfae05c8f6479e972ba
+hardware/gas-array.kicad_pro: 6f9c59f7b3fec572b90e7c7594073859aed0c494f3e9c9f58eaefe3b2616eb19
+fabrication/gas-array-assembly.stl: 9a31f6cc3a65b6785bc1279722948195d24afe46ef61b4c8b10447c02c362f4e
+fabrication/gas-array.step: 2fc79bdd818916eb1b93d35b54ee543f181741fc17c53d4ac0aba031c483b71a
+gas-array-rev-c-manufacturing.zip: a68bcfd07d65cc8dd36f2287d3fbbf8f405ca95e2ffabb3d4cd87881d2fc6cb6
+gas-array-rev-c-fabrication.zip: 3b8543fecfc8e3dfc14efd35638cd34ced376bf68af039f9793151440d8abb8c

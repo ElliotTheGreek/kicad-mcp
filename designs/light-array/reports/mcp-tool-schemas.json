@@ -1,0 +1,1767 @@
+{
+  "tools": [
+    {
+      "name": "get_server_status",
+      "description": "Get the current status of the KiCad MCP server, connection state, and configured integrations",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "connect_to_kicad",
+      "description": "Connect to a running KiCad instance via IPC API. KiCad 9+ must be running with IPC API enabled.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "socketPath": {
+            "type": "string",
+            "description": "Optional: Custom IPC socket path (auto-detected if not provided)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "disconnect_from_kicad",
+      "description": "Disconnect from the KiCad IPC API",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_components",
+      "description": "Search for electronic components using the Nexar/Octopart API. Returns parts with specifications, pricing, and availability.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query (e.g., \"3.3V voltage regulator\", \"100nF capacitor 0805\", \"STM32F4\")"
+          },
+          "manufacturer": {
+            "type": "string",
+            "description": "Filter by manufacturer name (optional)"
+          },
+          "inStock": {
+            "type": "boolean",
+            "description": "Only show parts that are in stock",
+            "default": true
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of results (1-20)",
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_by_mpn",
+      "description": "Search for a component by exact Manufacturer Part Number (MPN). Returns detailed specifications and availability.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mpn": {
+            "type": "string",
+            "description": "Manufacturer Part Number (e.g., \"LM7805CT\", \"STM32F103C8T6\", \"TPS73633DBV\")"
+          }
+        },
+        "required": [
+          "mpn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_component_details",
+      "description": "Get detailed information about a component including full specifications, all sellers, and pricing tiers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "partId": {
+            "type": "string",
+            "description": "Part ID from a previous search result"
+          }
+        },
+        "required": [
+          "partId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_projects",
+      "description": "List KiCad projects in a directory",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory path to search for projects (defaults to user documents)"
+          },
+          "recursive": {
+            "type": "boolean",
+            "description": "Search subdirectories recursively",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_project",
+      "description": "Create a new KiCad project with schematic and PCB files",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Project name"
+          },
+          "path": {
+            "type": "string",
+            "description": "Directory path where to create the project"
+          }
+        },
+        "required": [
+          "name",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "auto_route_board",
+      "description": "Start local, account-free Freerouting. Returns a job ID immediately; poll get_routing_status. Saved boards may be imported and DRC checked on completion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "dsnPath": {
+            "type": "string"
+          },
+          "maxPasses": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10
+          },
+          "fanout": {
+            "type": "boolean",
+            "default": true
+          },
+          "optimize": {
+            "type": "boolean",
+            "default": true
+          },
+          "importResult": {
+            "type": "boolean",
+            "description": "Import into the saved pcbPath on completion; defaults true for saved boards. Use import_ses for a live editor."
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 3600000
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_routing_status",
+      "description": "Read status, logs, output path and validation of a local routing job",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cancel_auto_route",
+      "description": "Cancel an active local router process, retaining existing board files",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "export_dsn",
+      "description": "Export real Specctra DSN from a saved PCB or the live KiCad editor",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "outputPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "outputPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "import_ses",
+      "description": "Import Specctra routes into a saved PCB or the live editor, preserving a backup",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "sesPath": {
+            "type": "string"
+          },
+          "outputPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sesPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_circuit_patterns",
+      "description": "List available circuit pattern templates for schematic generation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Filter by category (power, protection, analog, digital)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generate_schematic_from_description",
+      "description": "Generate a KiCad schematic from a natural language circuit description. Analyzes the description, finds matching patterns, and creates a .kicad_sch file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Natural language description of the circuit (e.g., \"LED driver for 350mA with 12V input\", \"5V to 3.3V voltage regulator with 500mA output\")"
+          },
+          "outputPath": {
+            "type": "string",
+            "description": "Path where to save the generated .kicad_sch file"
+          },
+          "parameters": {
+            "type": "object",
+            "description": "Optional parameter overrides (e.g., { inputVoltage: 12, ledCurrent: 20 })"
+          }
+        },
+        "required": [
+          "description",
+          "outputPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generate_schematic_from_pattern",
+      "description": "Generate a schematic from a specific circuit pattern template with custom parameters",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "patternId": {
+            "type": "string",
+            "description": "Pattern ID from list_circuit_patterns (e.g., \"led_driver_resistor\", \"linear_regulator_78xx\")"
+          },
+          "parameters": {
+            "type": "object",
+            "description": "Parameter values for the pattern (e.g., { supplyVoltage: 12, ledCurrent: 20, ledVf: 2.1 })"
+          },
+          "outputPath": {
+            "type": "string",
+            "description": "Path where to save the generated .kicad_sch file"
+          }
+        },
+        "required": [
+          "patternId",
+          "outputPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "parse_circuit_description",
+      "description": "Analyze a natural language circuit description without generating a schematic. Returns detected components, specifications, and matching patterns.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Natural language description of the circuit"
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "place_component",
+      "description": "Place or move a component to a specific position on the PCB",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Component reference designator (e.g., \"R1\", \"U1\", \"C5\")"
+          },
+          "x": {
+            "type": "number",
+            "description": "X position in mm"
+          },
+          "y": {
+            "type": "number",
+            "description": "Y position in mm"
+          },
+          "rotation": {
+            "type": "number",
+            "description": "Rotation angle in degrees (0, 90, 180, 270)",
+            "default": 0
+          },
+          "layer": {
+            "type": "string",
+            "description": "Layer to place on (\"F.Cu\" for front, \"B.Cu\" for back)",
+            "default": "F.Cu"
+          }
+        },
+        "required": [
+          "reference",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rotate_component",
+      "description": "Rotate a component by a specified angle",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Component reference designator"
+          },
+          "angle": {
+            "type": "number",
+            "description": "Rotation angle in degrees (positive = counterclockwise)"
+          }
+        },
+        "required": [
+          "reference",
+          "angle"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_components",
+      "description": "Get all components on the current PCB with their positions and properties",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Optional filter by reference prefix (e.g., \"R\" for resistors, \"U\" for ICs)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_board_info",
+      "description": "Get information about the current PCB (dimensions, layers, component count)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_nets",
+      "description": "Get all nets on the PCB with their connections",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Optional filter by net name pattern"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "auto_place_components",
+      "description": "Automatically arrange components on the PCB in a grid or clustered layout",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "grid",
+              "clustered",
+              "functional"
+            ],
+            "description": "Placement strategy: \"grid\", \"clustered\", or \"functional\"",
+            "default": "grid"
+          },
+          "startX": {
+            "type": "number",
+            "description": "Starting X position in mm",
+            "default": 10
+          },
+          "startY": {
+            "type": "number",
+            "description": "Starting Y position in mm",
+            "default": 10
+          },
+          "spacing": {
+            "type": "number",
+            "description": "Spacing between components in mm",
+            "default": 10
+          },
+          "maxWidth": {
+            "type": "number",
+            "description": "Maximum board width before wrapping to next row",
+            "default": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "align_components",
+      "description": "Align multiple components horizontally or vertically",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of component references to align (e.g., [\"R1\", \"R2\", \"R3\"])"
+          },
+          "axis": {
+            "type": "string",
+            "description": "\"horizontal\" or \"vertical\""
+          },
+          "position": {
+            "type": "number",
+            "description": "Position to align to (Y for horizontal, X for vertical) in mm"
+          },
+          "spacing": {
+            "type": "number",
+            "description": "Spacing between components in mm (optional)"
+          }
+        },
+        "required": [
+          "references",
+          "axis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "run_drc",
+      "description": "Run Design Rule Check on the current PCB using kicad-cli",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string",
+            "description": "Path to the .kicad_pcb file"
+          },
+          "reportPath": {
+            "type": "string",
+            "description": "Path to save the DRC report (JSON format)"
+          }
+        },
+        "required": [
+          "pcbPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "export_gerber",
+      "description": "Export Gerber fabrication files from the PCB using kicad-cli",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string",
+            "description": "Path to the .kicad_pcb file"
+          },
+          "outputDir": {
+            "type": "string",
+            "description": "Output directory for Gerber files"
+          }
+        },
+        "required": [
+          "pcbPath",
+          "outputDir"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "export_bom",
+      "description": "Export Bill of Materials from the schematic using kicad-cli",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schPath": {
+            "type": "string",
+            "description": "Path to the .kicad_sch file"
+          },
+          "outputPath": {
+            "type": "string",
+            "description": "Output file path (CSV format)"
+          }
+        },
+        "required": [
+          "schPath",
+          "outputPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_start_session",
+      "description": "Start a new circuit building session. All subsequent circuit_* commands will operate on this session until a new one is created.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name for the circuit session (e.g., \"AS7265x_SpectralSensor\")"
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional description of the circuit"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_list_sessions",
+      "description": "List all active circuit building sessions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_switch_session",
+      "description": "Switch to a different circuit building session by ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Session ID to switch to"
+          }
+        },
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_define_symbol",
+      "description": "Define a custom symbol with explicit pin definitions. Use this for ICs, sensors, or any component not in standard KiCad libraries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Symbol name (e.g., \"AS72651\", \"MyCustomIC\")"
+          },
+          "pins": {
+            "type": "array",
+            "description": "Array of pin definitions",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Pin number (as on footprint)"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Pin name (functional name)"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "input",
+                    "output",
+                    "bidirectional",
+                    "tri_state",
+                    "passive",
+                    "power_in",
+                    "power_out",
+                    "open_collector",
+                    "open_emitter",
+                    "no_connect",
+                    "unspecified"
+                  ],
+                  "description": "Electrical type of the pin"
+                }
+              },
+              "required": [
+                "number",
+                "name",
+                "type"
+              ]
+            }
+          },
+          "footprint": {
+            "type": "string",
+            "description": "Default footprint (e.g., \"Package_LGA:LGA-20_4.5x4.7mm\")"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the symbol"
+          },
+          "referencePrefix": {
+            "type": "string",
+            "description": "Reference prefix (default: \"U\")"
+          }
+        },
+        "required": [
+          "name",
+          "pins"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_add_component",
+      "description": "Add a component instance to the circuit. Can use a custom symbol (defined with circuit_define_symbol) or a standard library symbol.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Reference designator (e.g., \"U1\", \"R1\", \"C1\"). If omitted, auto-generated."
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Symbol name - either a custom symbol name or a library type like \"resistor\", \"capacitor\", \"led\", \"diode\", \"transistor_npn\", \"mosfet_n\", \"opamp\", \"regulator_78xx\", etc."
+          },
+          "value": {
+            "type": "string",
+            "description": "Component value (e.g., \"10k\", \"100nF\", \"AS72651\")"
+          },
+          "footprint": {
+            "type": "string",
+            "description": "Footprint override (optional)"
+          },
+          "exclude_from_bom": {
+            "type": "boolean",
+            "description": "Exclude mechanical items, test pads and solder jumpers from the assembly BOM"
+          }
+        },
+        "required": [
+          "symbol",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_list_components",
+      "description": "List all components in the current circuit session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_remove_component",
+      "description": "Remove a component from the circuit (also removes its connections)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Component reference to remove (e.g., \"U1\")"
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_connect",
+      "description": "Connect two pins together. Use \"Component.Pin\" format (e.g., \"U1.VCC\", \"R1.1\", \"U2.SDA\").",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Source pin reference (e.g., \"U1.SLV1_RESN\", \"R1.1\")"
+          },
+          "to": {
+            "type": "string",
+            "description": "Destination pin reference (e.g., \"U2.RESN\", \"C1.1\")"
+          },
+          "net_name": {
+            "type": "string",
+            "description": "Optional net name for this connection (e.g., \"I2C_SDA\")"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_create_net",
+      "description": "Create a named net connecting multiple pins (e.g., power rails). More efficient than multiple circuit_connect calls for shared nets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Net name (e.g., \"VCC_3V3\", \"GND\", \"I2C_SDA\")"
+          },
+          "pins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of pin references to connect (e.g., [\"U1.VDD1\", \"U2.VDD\", \"C1.1\"])"
+          },
+          "is_power": {
+            "type": "boolean",
+            "description": "Whether this is a power net (adds power symbols)"
+          },
+          "voltage": {
+            "type": "number",
+            "description": "Voltage level for power nets (e.g., 3.3, 5, 12)"
+          }
+        },
+        "required": [
+          "name",
+          "pins"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_list_nets",
+      "description": "List all nets (connections) in the current circuit",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_place_component",
+      "description": "Place a component at specific schematic coordinates",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Component reference (e.g., \"U1\")"
+          },
+          "x": {
+            "type": "number",
+            "description": "X coordinate in mm"
+          },
+          "y": {
+            "type": "number",
+            "description": "Y coordinate in mm"
+          },
+          "rotation": {
+            "type": "number",
+            "description": "Rotation in degrees (0, 90, 180, 270)"
+          },
+          "mirror": {
+            "type": "boolean",
+            "description": "Mirror horizontally"
+          }
+        },
+        "required": [
+          "reference",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_auto_layout",
+      "description": "Automatically layout all components in the circuit. Useful before generating the schematic.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "grid",
+              "flow",
+              "hierarchical"
+            ],
+            "description": "Layout style: grid (rows/columns), flow (left-to-right with wrap), hierarchical (groups connected components)"
+          },
+          "spacing": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Component spacing in mm (default: 25.4)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_validate",
+      "description": "Validate the circuit for errors (unconnected pins, missing symbols, etc.)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_generate_schematic",
+      "description": "Generate a KiCad schematic (.kicad_sch) file from the current session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "description": "Output file path (e.g., \"./my_circuit.kicad_sch\")"
+          },
+          "title": {
+            "type": "string",
+            "description": "Schematic title (defaults to session name)"
+          },
+          "auto_layout": {
+            "type": "boolean",
+            "description": "Auto-layout unplaced components (default: true)"
+          },
+          "paper_size": {
+            "enum": [
+              "A4",
+              "A3",
+              "A2",
+              "A1",
+              "A0"
+            ],
+            "description": "Schematic sheet size (default A4)"
+          },
+          "label_stubs": {
+            "type": "boolean",
+            "description": "Use short outward wires and orient net labels away from symbol bodies"
+          }
+        },
+        "required": [
+          "output_path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_get_summary",
+      "description": "Get a summary of the current circuit session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "circuit_delete_session",
+      "description": "Delete a circuit building session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Session ID to delete (optional - deletes current session if not specified)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "run_erc",
+      "description": "Run KiCad electrical rule checking on a saved schematic. Returns all violations and explicit passed status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schPath": {
+            "type": "string"
+          },
+          "reportPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "schPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "export_netlist",
+      "description": "Export actual KiCad electrical connectivity as an XML netlist for inspection and PCB generation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schPath": {
+            "type": "string"
+          },
+          "outputPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "schPath",
+          "outputPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "inspect_pcb",
+      "description": "Inspect saved board footprints, exact pad positions, nets and tracks with KiCad.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pcbPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "build_pcb",
+      "description": "Build a real PCB from KiCad schematic connectivity and installed footprints. Rejects missing/mismatched pads. Creates an unrouted board for layout and routing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schPath": {
+            "type": "string"
+          },
+          "outputPath": {
+            "type": "string"
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 2000
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 2000
+          },
+          "layers": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 32,
+            "multipleOf": 2
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": false
+          },
+          "footprints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "placements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reference": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "layer": {
+                  "enum": [
+                    "F.Cu",
+                    "B.Cu"
+                  ]
+                }
+              },
+              "required": [
+                "reference",
+                "x",
+                "y"
+              ]
+            }
+          }
+        },
+        "required": [
+          "schPath",
+          "outputPath",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_tracks",
+      "description": "Add explicit copper segments to a saved PCB by net name. Run run_drc after routing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "outputPath": {
+            "type": "string"
+          },
+          "segments": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "net": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "start": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ]
+                },
+                "end": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ]
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "layer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "net",
+                "start",
+                "end"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pcbPath",
+          "segments"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "open_project",
+      "description": "Select an existing project for resources and file operations, disconnecting any live bridge. Use connect_to_kicad to control an open PCB editor.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "save_board",
+      "description": "Save the current live KiCad board to disk",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setup_board",
+      "description": "Set rectangular outline and copper layer count on a saved PCB or the live editor. Existing outlines are replaced; layer removal is refused.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 2000
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 2000
+          },
+          "layers": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 32,
+            "multipleOf": 2
+          },
+          "originX": {
+            "type": "number",
+            "minimum": -2000,
+            "maximum": 2000
+          },
+          "originY": {
+            "type": "number",
+            "minimum": -2000,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "install_component_library",
+      "description": "Install supplied KiCad symbols, footprints and optional STEP/WRL models, and register library tables. No external CAD provider account is required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbolPath": {
+            "type": "string"
+          },
+          "footprintPath": {
+            "type": "string"
+          },
+          "modelPaths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "libraryName": {
+            "type": "string"
+          },
+          "destinationDir": {
+            "type": "string"
+          },
+          "overwrite": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "adjust_from_description",
+      "description": "Apply supported live PCB commands: rotate R1 90 degrees; move C1 to 50, 30; align R1 R2 horizontally; spread capacitors near U1.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_pcb_items",
+      "description": "Remove explicitly identified tracks, vias, zones or board graphics by UUID from a saved PCB. Footprints are not removable with this action. Unknown IDs reject the whole request; rerun DRC.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "uuids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F-]{36}$"
+            }
+          }
+        },
+        "required": [
+          "pcbPath",
+          "uuids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_pcb_3d_models",
+      "description": "Replace a footprint 3D model list on a saved PCB. Model files must exist at absolute paths or project-relative ${KIPRJMOD} paths. Does not alter copper or pads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "models": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "z": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "rotation": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "z": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "scale": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "z": {
+                      "type": "number",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                }
+              },
+              "required": [
+                "filename"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pcbPath",
+          "reference",
+          "models"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "configure_pcb",
+      "description": "Set saved PCB thickness and explicit fabrication rules/default netclass. Preserves unrelated project settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "thickness": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "clearance": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "trackWidth": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "viaDiameter": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "viaDrill": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "edgeClearance": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "holeClearance": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "silkClearance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "silkTextHeight": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "silkTextThickness": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "pcbPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_pcb_layout",
+      "description": "Edit saved-board placements and silkscreen visibility/positions. Does not reroute copper; rerun DRC after placement changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "hideValues": {
+            "type": "boolean"
+          },
+          "hideReferences": {
+            "type": "boolean"
+          },
+          "placements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reference": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "layer": {
+                  "enum": [
+                    "F.Cu",
+                    "B.Cu"
+                  ]
+                },
+                "showReference": {
+                  "type": "boolean"
+                },
+                "referenceX": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "referenceY": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "referenceSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "referenceAngle": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "reference"
+              ]
+            }
+          },
+          "texts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "size": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "thickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "layer": {
+                  "enum": [
+                    "F.SilkS",
+                    "B.SilkS",
+                    "F.Fab",
+                    "B.Fab"
+                  ]
+                },
+                "angle": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "text",
+                "x",
+                "y"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pcbPath"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_vias",
+      "description": "Add through vias to an existing named net on a saved PCB; validate clearances with run_drc.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "vias": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "net": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "diameter": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "drill": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "net",
+                "x",
+                "y"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pcbPath",
+          "vias"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_copper_zones",
+      "description": "Add and fill named copper zones on enabled layers of a saved PCB. Existing zones are retained unless replaced by matching names. Run DRC after filling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pcbPath": {
+            "type": "string"
+          },
+          "zones": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "net": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "layer": {
+                  "type": "string"
+                },
+                "polygon": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number",
+                        "minimum": -2000,
+                        "maximum": 2000
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": -2000,
+                        "maximum": 2000
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                },
+                "clearance": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "minThickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "thermalGap": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "thermalSpokeWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "connection": {
+                  "enum": [
+                    "solid",
+                    "thermal"
+                  ]
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "replace": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "net",
+                "layer",
+                "polygon"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pcbPath",
+          "zones"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

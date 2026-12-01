@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-30",
+  "status": "Concept review; not an optical prescription, validated mechanical CAD, or manufacturing release",
+  "user_requirements": ["Compact UV/VIS/NIR/SWIR spectroscopy", "Onboard UV/visible/IR excitation", "Autofocused microscopic image linked to every spectral reading", "Consider fibers only if direct geometry is inadequate", "Do not alter the open gas-array KiCad project"],
+  "recommendation": "Prototype a direct camera path with interchangeable close-up optics and motorized Z focus. Keep a fiber-assisted spectroscopy interface as an alternative. Determine optical sampling overlap before cutting a central PCB aperture.",
+  "camera": {
+    "candidate_platform": "Raspberry Pi HQ / IMX477 with interchangeable optics and externally motorized focus; final lens not selected",
+    "alternative": "Camera Module 3 has built-in autofocus but its stock close-focus range does not constitute microscopy",
+    "stock_module3_focus_range": "Standard about 100 mm to infinity; Wide about 50 mm to infinity",
+    "image_role": "Visible texture/morphology companion image. A normal silicon camera does not provide images in the 1200-1650 nm excitation bands.",
+    "initial_target_not_guaranteed": "4-8 mm horizontal sample field for material texture; interchangeable higher-magnification cartridge if finer detail is required",
+    "focus_strategy": "Coarse positioning plus fine motorized Z motion of the camera/lens assembly, image contrast optimization under white illumination, focus quality check and lock during each spectral acquisition",
+    "proof_of_feasibility": "OpenFlexure implements motorized microscopy and image-based autofocus; its existing geometry is not a drop-in implementation of this head"
+  },
+  "direct_geometry": {
+    "provisional_board_envelope_mm": [45,45],
+    "provisional_central_aperture_diameter_mm": 18,
+    "triad_half_angle_degrees": 20.5,
+    "example_detector_offset_mm": 12,
+    "minimum_distance_to_see_axis_mm": 32.1,
+    "minimum_distance_to_see_far_edge_of_8mm_field_mm": 42.8,
+    "calculation": "h >= (radial sensor offset + sample field radius) / tan(20.5 degrees); this only checks geometric acceptance, not equal weighting, illumination, vignetting, filter angle shifts, or achieved optical resolution",
+    "concept_sample_to_board_distance_mm": 50,
+    "limitations": ["The PCB aperture must clear the full lens and optical cone over focus travel", "Detector field footprints differ; a central image does not imply all sensors sample exactly those pixels", "Baffles, diffusers where required, and spatial-response calibration are necessary", "A large common sampling patch is easier than a truly identical microscopic sampling spot", "Fiber coupling or a relay may be preferable if the required stand-off or board size is excessive"]
+  },
+  "fiber_option": {
+    "role": "Move spectral detector packages and LED packages away from the sample; place small polished optical ends close together around a direct-view camera lens",
+    "candidate_fiber": "Broadband multimode silica, Avantes UVIR or CeramOptec Optran UVWFS; select attenuation, NA, core size, length and coating from supplier data",
+    "examples": [
+      {"manufacturer":"Avantes", "part":"FCR-7UVIR200-2-1.5x100", "spectral_range_nm":[200,2500], "tip_diameter_mm":1.5, "tip_length_mm":100, "illumination_fibers":6, "receive_fibers":1, "core_um":200, "NA":0.22, "long_term_bend_radius_mm":120, "note":"Spectroscopy probe only, no imaging camera; this 6+1 configuration does not directly connect our full multi-detector array"},
+      {"manufacturer":"CeramOptec", "family":"Optran UVWFS", "spectral_range_nm":[200,2000], "type":"Broadband low-OH all-silica fiber"}
+    ],
+    "custom_fanout": "Separate receive paths to the three Triad packages, AS7343, LTR390 and InGaAs; VCNL4040's integrated emitter and receivers require separate optical handling and revalidation of its proximity function. Excitation fibers individually couple to the external LEDs. No assumption of a lossless one-to-many splitter.",
+    "loss_budget": ["LED-to-fiber coupling area and numerical aperture", "Fiber wavelength-dependent attenuation", "Bends and connectors", "Sample reflectance and return collection solid angle", "Fanout allocation", "Fiber-to-detector coupling and angular distribution"],
+    "image_fiber": "An ordinary multimode fiber or unordered bundle does not preserve a microscopic image. A coherent imaging bundle or optical relay is required and imposes additional spatial sampling/throughput constraints.",
+    "cost_evidence": {"item":"Ocean Optics QR400-7-VIS-NIR listed by Edmund Optics", "usd_quantity_one":1160, "note":"Observed catalog price for one commercial probe, not a quote for our custom harness. Demonstrates that precision terminated assemblies can exceed the entire $250 board budget."}
+  },
+  "capture_protocol": [
+    "Close sample shroud and verify stable sample placement",
+    "Use white excitation to acquire focus on the selected sample region; reject or flag failed focus",
+    "Lock focus, exposure and white balance; save the focused visible image",
+    "Switch white light off and acquire a dark measurement",
+    "For each excitation channel, set calibrated current, allow settling, acquire spectral sensors and save timestamps",
+    "Link every reading to the image and sample ID; if a distinct image is required for each LED reading, acquire white-light images between steps with other LEDs off and check focus/motion",
+    "Optional same-excitation images only where the camera is sensitive; record dark/unsupported images as such, never as SWIR images",
+    "Repeat visible image at end to check motion; save gain, integration time, LED channel/current, focus position/score, calibration ID and time offsets"
+  ],
+  "required_prototype_checks": ["USAF/resolution target and field calibration", "Focus repeatability and failure detection on low-contrast surfaces", "Spatial spectral response map against camera ROI", "White/dark calibration per illumination and coupling path", "SWIR signal-to-noise on representative materials", "Stray-light and direct emitter-to-detector leakage", "Fluorescence separation filters if that mode is required", "Thermal drift and mechanical repeatability"],
+  "render": {"file":"autofocus-and-fiber-concepts-v1.png", "method":"Built-in image_gen tool", "prompt":"render-prompt.txt", "note":"Illustrative concept; component counts, shape, size and ray geometry are not CAD validation"},
+  "pcb_state": "Original separate 38x30 mm board has preliminary placement and short TIA tracks only. Autorouting did not start. Two thermal vias await ground planes. The earlier schematic ERC passed before the analog-supply monitor correction. No manufacturing release; original open gas project not modified.",
+  "sources": [
+    "https://www.raspberrypi.com/documentation/accessories/camera.html",
+    "https://www.raspberrypi.com/documentation/accessories/camera-module-3.html",
+    "https://openflexure.org/projects/microscope/",
+    "https://openflexure-microscope-software.readthedocs.io/en/stable/webapp/pane_navigate.html",
+    "https://cdn.sparkfun.com/assets/c/2/9/0/a/AS7265x_Datasheet.pdf",
+    "https://www.avantes.com/products/fiber-optics/reflection-probes/reflection-probes-with-small-tips/",
+    "https://www.avantes.com/support/theoretical-background/introduction-to-fiber-optics/",
+    "https://www.ceramoptec.com/products/optical-fibers/",
+    "https://www.edmundoptics.com/f/fiber-optic-image-conduits/11464/",
+    "https://www.edmundoptics.com/p/solarization-resistant-reflectionbackscatter-probe-silicone-coated-steel-monocoil/56985/"
+  ]
+}

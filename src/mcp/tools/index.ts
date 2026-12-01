@@ -4,7 +4,10 @@
 
 import { ToolExecutionContext, ToolExecutionResult } from '../../types/mcp.js';
 import { logger } from '../../utils/logger.js';
-import { getConfig, isNexarConfigured } from '../../config.js';
+import { getConfig, getKiCadCliPath, isNexarConfigured } from '../../config.js';
+import { existsSync } from 'node:fs';
+import { Ajv, type ValidateFunction } from 'ajv';
+import { runKiCadCli, runRuleCheck } from '../../integrations/kicad/cli.js';
 
 // Import tool implementations
 import {
@@ -48,6 +51,9 @@ import {
 } from '../../utils/kicad-validator.js';
 
 // Import circuit builder tools
+import { registerLocalWorkflow } from './local-workflow.js';
+import { registerFabricationTools } from './fabrication.js';
+import { localRouterPath } from '../../integrations/freerouting/local.js';
 import { circuitBuilderTools } from './circuit-builder.js';
 
 export interface ToolDefinition {
@@ -57,6 +63,7 @@ export interface ToolDefinition {
     type: 'object';
     properties: Record<string, unknown>;
     required?: string[];
+    additionalProperties?: boolean;
   };
 }
 
@@ -68,20 +75,23 @@ export type ToolHandler = (
 interface RegisteredTool {
   definition: ToolDefinition;
   handler: ToolHandler;
+  validate: ValidateFunction;
 }
 
 export class ToolRegistry {
   private tools: Map<string, RegisteredTool> = new Map();
+  private ajv = new Ajv({ strict: false, allErrors: true });
 
   /**
    * Register a tool
    */
   register(definition: ToolDefinition, handler: ToolHandler): void {
+    definition = { ...definition, inputSchema: { additionalProperties: false, ...definition.inputSchema } };
     if (this.tools.has(definition.name)) {
       logger.warn(`Tool already registered: ${definition.name}, overwriting`);
     }
 
-    this.tools.set(definition.name, { definition, handler });
+    this.tools.set(definition.name, { definition, handler, validate: this.ajv.compile(definition.inputSchema) });
     logger.debug(`Tool registered: ${definition.name}`);
   }
 
@@ -112,6 +122,9 @@ export class ToolRegistry {
     const startTime = Date.now();
 
     try {
+      if (!tool.validate(args)) {
+        return { success: false, error: `Invalid arguments: ${this.ajv.errorsText(tool.validate.errors)}` };
+      }
       const result = await tool.handler(args, context);
       result.duration = Date.now() - startTime;
       return result;
@@ -174,8 +187,8 @@ toolRegistry.register(
         sessionId: context.sessionId || null,
         integrations: {
           nexar: isNexarConfigured(config),
-          freerouting: !!config.freerouting.apiKey,
-          kicadCli: true, // Always available if KiCad is installed
+          freerouting: existsSync(localRouterPath()),
+          kicadCli: existsSync(getKiCadCliPath(config)),
         },
         capabilities: [
           'component-search',
@@ -214,13 +227,13 @@ toolRegistry.register(
       },
     },
   },
-  async (_args, _context) => {
+  async (args, _context) => {
     try {
       const client = getKiCadClient();
 
       logger.info('Attempting to connect to KiCad...');
 
-      const connected = await client.connect();
+      const connected = await client.connect(args.socketPath as string | undefined);
 
       if (connected) {
         // Update server state
@@ -228,7 +241,8 @@ toolRegistry.register(
         server.updateState({ kicadConnected: true });
 
         // Try to get board info
-        const boardInfo = await client.getBoardInfo();
+        const boardInfo = await client.getBoardInfo().catch(() => null);
+        if (boardInfo?.path) server.updateState({ currentProjectPath: boardInfo.path });
 
         return {
           success: true,
@@ -249,7 +263,7 @@ toolRegistry.register(
       return {
         success: false,
         error: `Connection failed: ${error instanceof Error ? error.message : String(error)}`,
-        hint: 'Ensure KiCad 9+ is running with IPC API enabled. Also verify Python 3.9-3.12 is installed (not 3.13+).',
+        hint: 'Ensure KiCad 9+ is running with IPC API enabled. Verify python/.venv contains kicad-python.',
         troubleshooting: [
           '1. Open KiCad 9+',
           '2. Go to Edit → Preferences → Common → API',
@@ -304,47 +318,6 @@ toolRegistry.register(searchComponentsTool, searchComponentsHandler);
 toolRegistry.register(searchByMpnTool, searchByMpnHandler);
 toolRegistry.register(getComponentDetailsTool, getComponentDetailsHandler);
 
-toolRegistry.register(
-  {
-    name: 'install_component_library',
-    description: 'Download and install a component (symbol, footprint, 3D model) into KiCad libraries from SnapEDA or UltraLibrarian',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        partId: {
-          type: 'string',
-          description: 'Part ID from search results',
-        },
-        mpn: {
-          type: 'string',
-          description: 'Manufacturer Part Number (alternative to partId)',
-        },
-        libraryName: {
-          type: 'string',
-          description: 'Name for the local library (defaults to "User_Components")',
-        },
-      },
-    },
-  },
-  async (args, _context) => {
-    // CAD model download requires SnapEDA/UltraLibrarian API integration
-    return {
-      success: true,
-      data: {
-        message: 'CAD model download requires SnapEDA or UltraLibrarian integration',
-        hint: 'For now, download symbols/footprints manually from:',
-        sources: [
-          'https://www.snapeda.com - Search for your part',
-          'https://www.ultralibrarian.com - Alternative source',
-          'https://componentsearchengine.com - SamacSys library',
-        ],
-        partId: args.partId,
-        mpn: args.mpn,
-        libraryName: args.libraryName || 'User_Components',
-      },
-    };
-  }
-);
 
 // =============================================================================
 // Register Project Management Tools
@@ -400,8 +373,9 @@ toolRegistry.register(
               await scanDir(fullPath, depth + 1);
             }
           }
-        } catch {
-          // Skip directories we can't access
+        } catch (error) {
+          if (depth === 0) throw error;
+          // Skip inaccessible subdirectories.
         }
       }
 
@@ -451,6 +425,10 @@ toolRegistry.register(
     const name = args.name as string;
     const basePath = args.path as string;
 
+    if (!/^[A-Za-z0-9][A-Za-z0-9 _-]*$/.test(name) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(name)) {
+      return { success: false, error: 'Project name must be a safe directory name (letters, digits, spaces, underscores or hyphens).' };
+    }
+
     try {
       const fs = await import('fs/promises');
       const path = await import('path');
@@ -461,7 +439,8 @@ toolRegistry.register(
       const pcbFile = path.join(projectDir, `${name}.kicad_pcb`);
 
       // Create project directory
-      await fs.mkdir(projectDir, { recursive: true });
+      await fs.mkdir(basePath, { recursive: true });
+      await fs.mkdir(projectDir); // Refuse to overwrite an existing project.
 
       // Create minimal project file
       const projectContent = JSON.stringify({
@@ -499,7 +478,6 @@ toolRegistry.register(
 
       // Create empty PCB with validated content
       // IMPORTANT: Layer names must be quoted! NO 'center' justify allowed!
-      const pcbUUID = generateUUID();
       const pcbContent = `(kicad_pcb (version 20231014) (generator "kicad-mcp-server")
   (general
     (thickness 1.6)
@@ -575,7 +553,6 @@ toolRegistry.register(
     )
   )
   (net 0 "")
-  (uuid "${pcbUUID}")
 )`;
       await fs.writeFile(pcbFile, pcbContent);
 
@@ -925,52 +902,6 @@ toolRegistry.register(getNetsTool, getNetsHandler);
 toolRegistry.register(autoPlaceComponentsTool, autoPlaceComponentsHandler);
 toolRegistry.register(alignComponentsTool, alignComponentsHandler);
 
-toolRegistry.register(
-  {
-    name: 'setup_board',
-    description: 'Configure PCB board parameters (size, layers, design rules)',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        width: {
-          type: 'number',
-          description: 'Board width in mm',
-        },
-        height: {
-          type: 'number',
-          description: 'Board height in mm',
-        },
-        layers: {
-          type: 'number',
-          description: 'Number of copper layers (2, 4, 6, etc.)',
-          default: 2,
-        },
-      },
-      required: ['width', 'height'],
-    },
-  },
-  async (args, context) => {
-    if (!context.kicadConnected) {
-      return {
-        success: false,
-        error: 'KiCad not connected. Please open a project first.',
-      };
-    }
-
-    return {
-      success: true,
-      data: {
-        message: 'Board setup requires KiCad IPC connection',
-        hint: 'Set board dimensions in KiCad: File > Board Setup',
-        requested: {
-          width: args.width,
-          height: args.height,
-          layers: args.layers || 2,
-        },
-      },
-    };
-  }
-);
 
 // =============================================================================
 // Register Validation Tools
@@ -1003,7 +934,7 @@ toolRegistry.register(
     const pcbPath = normalizePath(rawPcbPath);
     const reportPath = rawReportPath
       ? normalizePath(rawReportPath)
-      : pcbPath.replace('.kicad_pcb', '_drc.json');
+      : undefined;
 
     // Validate PCB file exists
     const validation = await validateFilePath(pcbPath, '.kicad_pcb');
@@ -1016,45 +947,9 @@ toolRegistry.register(
     }
 
     try {
-      const { exec } = await import('child_process');
-      const { promisify } = await import('util');
-      const execAsync = promisify(exec);
-
-      const config = getConfig();
-      const kicadCli = config.kicad.appPath
-        ? `"${normalizePath(config.kicad.appPath)}\\kicad-cli"`
-        : 'kicad-cli';
-
-      const cmd = `${kicadCli} pcb drc --output "${reportPath}" --format json "${pcbPath}"`;
-
-      const { stdout } = await execAsync(cmd, { timeout: 60000 });
-
-      // Read the report
-      const fs = await import('fs/promises');
-      const reportContent = await fs.readFile(reportPath, 'utf-8');
-      const report = JSON.parse(reportContent);
-
-      return {
-        success: true,
-        data: {
-          message: 'DRC completed',
-          pcbPath,
-          reportPath,
-          summary: {
-            errors: report.errors?.length || 0,
-            warnings: report.warnings?.length || 0,
-            total: (report.errors?.length || 0) + (report.warnings?.length || 0),
-          },
-          violations: report.errors?.slice(0, 10) || [],
-          stdout,
-        },
-      };
+      return { success: true, data: await runRuleCheck('pcb', pcbPath, reportPath) };
     } catch (error) {
-      return {
-        success: false,
-        error: `DRC failed: ${error instanceof Error ? error.message : String(error)}`,
-        hint: 'Make sure kicad-cli is installed and in your PATH. On Windows, add C:\\Program Files\\KiCad\\9.0\\bin to your PATH.',
-      };
+      return { success: false, error: `DRC failed: ${error instanceof Error ? error.message : String(error)}` };
     }
   }
 );
@@ -1101,32 +996,11 @@ toolRegistry.register(
     }
 
     try {
-      const { exec } = await import('child_process');
-      const { promisify } = await import('util');
       const fs = await import('fs/promises');
-      const execAsync = promisify(exec);
-
-      // Create output directory
       const dirResult = await ensureDirectory(outputDir);
-      if (!dirResult.success) {
-        return {
-          success: false,
-          error: dirResult.error,
-        };
-      }
-
-      const config = getConfig();
-      const kicadCli = config.kicad.appPath
-        ? `"${normalizePath(config.kicad.appPath)}\\kicad-cli"`
-        : 'kicad-cli';
-
-      const cmd = `${kicadCli} pcb export gerbers --output "${outputDir}" "${pcbPath}"`;
-
-      await execAsync(cmd, { timeout: 120000 });
-
-      // Also export drill files
-      const drillCmd = `${kicadCli} pcb export drill --output "${outputDir}" "${pcbPath}"`;
-      await execAsync(drillCmd, { timeout: 60000 });
+      if (!dirResult.success) return { success: false, error: dirResult.error };
+      await runKiCadCli(['pcb', 'export', 'gerbers', '--check-zones', '--output', outputDir + '/', pcbPath]);
+      await runKiCadCli(['pcb', 'export', 'drill', '--output', outputDir + '/', pcbPath]);
 
       // List generated files
       const files = await fs.readdir(outputDir);
@@ -1188,18 +1062,10 @@ toolRegistry.register(
     }
 
     try {
-      const { exec } = await import('child_process');
-      const { promisify } = await import('util');
-      const execAsync = promisify(exec);
-
-      const config = getConfig();
-      const kicadCli = config.kicad.appPath
-        ? `"${normalizePath(config.kicad.appPath)}\\kicad-cli"`
-        : 'kicad-cli';
-
-      const cmd = `${kicadCli} sch export bom --output "${outputPath}" "${schPath}"`;
-
-      await execAsync(cmd, { timeout: 60000 });
+      const path = await import('node:path');
+      if (path.resolve(outputPath) === path.resolve(schPath)) throw new Error('BOM output must differ from source schematic');
+      await ensureDirectory(path.dirname(outputPath));
+      await runKiCadCli(['sch', 'export', 'bom', '--output', outputPath, schPath]);
 
       // Read the BOM
       const fs = await import('fs/promises');
@@ -1227,64 +1093,9 @@ toolRegistry.register(
 );
 
 // =============================================================================
-// Register Natural Language Adjustment Tool (placeholder)
+// Additional local workflows
 // =============================================================================
 
-toolRegistry.register(
-  {
-    name: 'adjust_from_description',
-    description: 'Parse and apply layout adjustments from natural language description',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        description: {
-          type: 'string',
-          description: 'Natural language adjustment (e.g., "spread out the capacitors near U1", "rotate R1 90 degrees")',
-        },
-      },
-      required: ['description'],
-    },
-  },
-  async (args, _context) => {
-    const description = args.description as string;
-
-    // Parse common adjustment patterns
-    const patterns = {
-      rotate: /rotate\s+(\w+)\s+(\d+)\s*(?:degrees?)?/i,
-      move: /move\s+(\w+)\s+(?:to\s+)?(\d+(?:\.\d+)?)\s*,?\s*(\d+(?:\.\d+)?)/i,
-      spread: /spread\s+(?:out\s+)?(?:the\s+)?(\w+s?)\s+(?:near\s+)?(\w+)?/i,
-      align: /align\s+(.+?)\s+(horizontally|vertically|left|right|top|bottom)/i,
-    };
-
-    let parsedCommand = null;
-
-    for (const [type, pattern] of Object.entries(patterns)) {
-      const match = description.match(pattern);
-      if (match) {
-        parsedCommand = {
-          type,
-          matches: match.slice(1),
-          raw: description,
-        };
-        break;
-      }
-    }
-
-    return {
-      success: true,
-      data: {
-        message: parsedCommand
-          ? `Understood: ${parsedCommand.type} operation`
-          : 'Could not parse adjustment. Please be more specific.',
-        description,
-        parsedCommand,
-        hint: parsedCommand
-          ? 'Apply this adjustment in KiCad manually for now'
-          : 'Try: "rotate R1 90 degrees", "move C1 to 50, 30", "spread capacitors near U1"',
-      },
-    };
-  }
-);
 
 // =============================================================================
 // Register Circuit Builder Tools (Semantic Circuit Definition API)
@@ -1293,5 +1104,25 @@ toolRegistry.register(
 for (const tool of circuitBuilderTools) {
   toolRegistry.register(tool.definition, tool.handler);
 }
+
+
+toolRegistry.register({
+  name: 'run_erc', description: 'Run KiCad electrical rule checking on a saved schematic. Returns all violations and explicit passed status.',
+  inputSchema: { type: 'object', properties: { schPath: { type: 'string' }, reportPath: { type: 'string' } }, required: ['schPath'] },
+}, async args => ({ success: true, data: await runRuleCheck('sch', args.schPath as string, args.reportPath as string | undefined) }));
+
+toolRegistry.register({
+  name: 'export_netlist', description: 'Export actual KiCad electrical connectivity as an XML netlist for inspection and PCB generation.',
+  inputSchema: { type: 'object', properties: { schPath: { type: 'string' }, outputPath: { type: 'string' } }, required: ['schPath', 'outputPath'] },
+}, async args => {
+  const path = await import('node:path');
+  if (path.resolve(args.outputPath as string) === path.resolve(args.schPath as string)) throw new Error('Netlist output must differ from source schematic');
+  await ensureDirectory(path.dirname(args.outputPath as string));
+  await runKiCadCli(['sch', 'export', 'netlist', '--format', 'kicadxml', '--output', args.outputPath as string, args.schPath as string]);
+  return { success: true, data: { outputPath: args.outputPath } };
+});
+
+registerLocalWorkflow(toolRegistry);
+registerFabricationTools(toolRegistry);
 
 logger.info(`Tool registry initialized with ${toolRegistry.count} tools`);

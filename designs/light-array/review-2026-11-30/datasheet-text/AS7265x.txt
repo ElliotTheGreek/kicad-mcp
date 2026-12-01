@@ -1,0 +1,3869 @@
+
+=== AS7265x PDF PAGE 1 ===
+            AS7265x
+                        Smart 18-Channel VIS to NIR Spectral_
+                          ID 3-Sensor Chipset with Electronic
+                           Shutter
+
+
+General Description              The AS7265x chipset consists of three sensor devices AS72651
+                                        with master capability, AS72652 and AS72653. The multispec-
+                                                     tral sensors can be used for spectral identification in a range
+                                     from visible to NIR. Every of the three sensor devices has 6 in-
+                                    dependent on-device optical filters whose spectral response is
+                                        defined in a range from 410nm to 940nm with FWHM of 20nm.
+                                    The AS72651, combined with the AS72652 (spectral response
+                                     from 560nm to 940nm) and the AS72653 (spectral response
+                                     from 410nm to 535nm) form an AS7265x 18-channel
+                                            multi-spectral sensor chip-set. Using the AS7265x chipset
+                                           requires the use of firmware. It must be loaded into a serial flash
+                                              via a UART interface. The list of ams tested serial flash memories
+                                      can be found in Figure 56. The components AS72651, AS72652
+                                   and AS72653 are pre-calibrated with a specific light source. The
+                                         information about the conditions of the performed calibration
+                                                   (for example light source, gain, integration time) can be found
+                                               in the table of optical characteristics of the respective compo-
+                                           nent. Any operation other than these conditions might require
+                                        a new calibration in the application.
+
+                                     Each AS7265x device has two integrated LED drivers with
+                                   programmable current and can be timed for electronic shutter
+                                             applications.
+
+                                    The device family integrates Gaussian filters into standard
+                             CMOS silicon via nano-optic deposited interference filter tech-
+                                      nology in LGA packages that also provide built-in apertures to
+                                           control the light entering the sensor array.
+
+                                         Ordering Information and Content Guide appear at end of
+                                           datasheet.
+
+
+                            Key Benefits & Features
+
+                                    The benefits and features of AS7265x, Smart 18-Channel VIS to
+                                       NIR Spectral_ID 3-Sensor Chipset with Electronic Shutter are
+                                                listed below:
+
+
+
+
+
+ams Datasheet                                                                            Page 1
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 2 ===
+                                                                       AS7265x − General Description
+
+
+Figure 1:
+AS7265x Chip-Set Benefits and Features
+
+
+                 Benefits                                 Features
+
+                                                                        • 3 chip set including master device delivering 18
+                                                                  visible and NIR channels from 410nm to 940nm
+                                                   each with 20nm FWHM
+   • Compact 18-channel spectrometry chip-set
+     solution                                                        • UART or I²C slave digital Interface
+
+                                                                        • Visible filter set realized by silicon interference
+                                                                            filters
+
+                                                                        • 16-bit ADC with digital access
+
+   • No additional signal conditioning required              • Programmable LED drivers
+
+                                                                        • 2.7V to 3.6V with I²C interface
+
+                                                                        • 20-pin LGA package 4.5mm x 4.7mm x 2.5mm
+   • Small, robust package, with built-in aperture
+                                                        -40°C to 85°C temperature range
+
+
+                               Applications
+
+                                    The AS7265x applications include:
+
+                                                              • Product/Brand authentication
+
+                                                              • Anti-counterfeiting
+
+                                                              • Portable spectroscopy
+
+                                                              • Product safety/adulteration detection
+
+                                                              • Horticultural and specialty lighting
+
+                                                              • Material analysis
+
+
+
+
+
+Page 2                                                                      ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 3 ===
+AS7265x − General Description
+
+
+                              Block Diagram
+
+                                    The functional blocks of this device are shown below:
+
+
+Figure 2:
+AS7265x Chip-Set Block Diagram
+
+
+
+
+
+                                                                                VDD1     VDD2
+
+                                            AS72651
+
+                                                                                   Communication             Spectral_ID       VDD   LED Drivers
+                                                                      VDD                    Sensor
+                                                                                                                                       LED_IND
+                                                          I2C_ENB
+                                   Micro            RX / SCL_S        UART or                                     CurrentControl                  LED_DRV
+                                       Controller                                                     TX / SDA_S           I2C Slave         R   S   T
+                                    Unit (MCU)
+                                                                      INT                   U  V W
+
+                                                                       VDD                                             Firmware Interface
+
+                                                    SDA_M
+                                                     SCL_M           I2C Master                °C           VDD
+                                                                                                                               MISO
+                                                                               OSC               SPI                    MOSI          Serial Flash
+                                                    SLV1_RESN                                                                                         16MHz             Master                 SCK        Memory                                                    SLV2_RESN
+                                                    RESN                                                            CSN
+
+
+                                                                                 GND
+
+
+
+
+
+                                   VDD1     VDD2                                                                       VDD1     VDD2
+
+            AS72652                                                      AS72653
+
+
+                                                      Spectral_ID                                                                                                           Spectral_ID
+                                                 Sensor                                                                                                   Sensor
+                         Communication                                 LED Drivers                                                 Communication                                 LED Drivers
+
+                      VDD                               VDD                                                     VDD                               VDD
+
+                                                                                     LED_IND                                                                                      LED_IND
+                              G                                 H                                                                                          I                                                                                                         A  B                                                                                                                         C
+                                                                           Current                                                                                                                                                                                                 Current         SCL_S           I2C Slave                                                                                                  SCL_S           I2C Slave
+                                                                                                                                                                                                       Control                  LED_DRV                                                           J                                        K    L                                                                                                   D                                                                                                                                E                                                                                                                                             F         SDA_S                                                                              Control                  LED_DRV         SDA_S
+
+
+
+
+                                                  °C                                                                                                   °C
+
+         RESN                           16MHzOSC                                                RESN                           16MHzOSC
+
+
+
+
+
+                                        GND                                                                         GND
+
+
+
+
+
+Note(s):
+
+1. Refer to the Application Diagram in Figure 60.
+
+
+
+
+
+ams Datasheet                                                                            Page 3
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 4 ===
+                                                                         AS7265x − Pin Assignments
+
+
+Pin Assignments                  The device pin assignments are described below.
+
+                                       Figure 3:
+                                       Pin Diagram of AS7265x (Top View)
+
+
+
+
+
+                                                                                     20                              16
+
+
+
+
+                                                                       1                                                         15
+
+
+
+
+
+                                                                       5                                                         11
+
+
+
+
+
+                                                                                     6                              10
+
+
+
+
+Figure 4:
+AS72651 Pin Description
+
+
+  Pin No.   Pin Name         Pin Type                      Description
+
+     1       SLV1_RESN    Digital Input and Output      Reset pin for Slave 1 e.g. AS72652, active low
+
+                                                         Reset pin, active low (with internal pull-up to
+     2         RESN       Digital Input
+                                                VDD)
+
+     3         SCK        Digital Output                 SPI serial clock
+
+     4        MOSI       Digital Input and Output       SPI MOSI
+
+     5        MISO       Digital Input and Output       SPI MISO
+
+     6         CSN        Digital Output               Chip select for external flash
+
+     7        NC                                Not functional, no connect
+
+     8        I2C_ENB     Digital Input                   Selects UART (low) or I²C (high) operation
+
+                                                                     I²C master clock for communication with
+     9        SCL_M      Digital Output
+                                                 AS72652 and AS72653
+
+                                                                     I²C master data for communication with AS72652
+     10       SDA_M      Digital Input and Output
+                                                and AS72653
+
+
+
+
+
+Page 4                                                                      ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 5 ===
+AS7265x − Pin Assignments
+
+
+  Pin No.   Pin Name         Pin Type                      Description
+
+                                               RX (UART) or SCL_S (I²C slave) depending on
+     11      RX / SCL_S    Digital Input and Output
+                                                   I2C_ENB setting
+
+                                                TX (UART) or SDA_S (I²C slave) depending on
+     12      TX / SDA_S    Digital Input and Output
+                                                   I2C_ENB setting
+
+     13          INT        Digital Output               INT is active low
+
+     14       VDD2      Voltage Supply               Voltage supply
+
+     15      LED_DRV    Analog Output             LED driver output for driver LED, current sink
+
+     16       GND      Supply                   Ground
+
+     17       VDD1      Voltage Supply               Voltage supply
+
+     18       LED_IND    Analog Output             LED driver output for indicator LED, current sink
+
+     19        NC                                Not functional, no connect
+
+     20      SLV2_RESN    Digital Output                Reset pin for slave 2 e.g. AS72653, active low
+
+
+
+Note(s):
+
+1. Pin out is valid for firmware versions from 11 and later.
+
+Figure 5:
+AS72652 and AS72653 Pin Description
+
+
+  Pin No.   Pin Name         Pin Type                      Description
+
+     1        NC                                Not functional, no connect
+
+                                                         Reset pin, active low (with internal pull-up to
+     2         RESN       Digital Input
+                                                VDD)
+
+     3        NC                                Not functional, no connect
+
+     4        NC                                Not functional, no connect
+
+     5        NC                                Not functional, no connect
+
+     6        NC                                Not functional, no connect
+
+     7        NC                                Not functional, no connect
+
+     8        NC                                Not functional, no connect
+
+                                                                     I²C slave clock for communication with master
+     9         SCL_S      Digital Input and Output
+                                                 AS72651
+
+                                                                     I²C slave data for communication with master
+     10        SDA_S      Digital Input and Output
+                                                 AS72651
+
+
+
+
+
+ams Datasheet                                                                            Page 5
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 6 ===
+                                                                         AS7265x − Pin Assignments
+
+
+  Pin No.   Pin Name         Pin Type                      Description
+
+     11        NC                                Not functional, no connect
+
+     12        NC                                Not functional, no connect
+
+     13          INT        Digital Output               INT is active low
+
+     14       VDD2      Voltage Supply               Voltage supply
+
+     15      LED_DRV    Analog Output             LED driver output for driver LED, current sink
+
+     16       GND      Supply                   Ground
+
+     17       VDD1      Voltage Supply               Voltage supply
+
+     18       LED_IND    Analog Output             LED driver output for indicator LED, current sink
+
+     19        NC                                Not functional, no connect
+
+     20        NC                                Not functional, no connect
+
+
+
+
+
+Page 6                                                                      ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 7 ===
+AS7265x − Absolute Maximum Ratings
+
+
+Absolute Maximum Ratings        Stresses beyond those listed under Absolute Maximum Ratings
+                                            of AS7265x may cause permanent damage to the device. These
+                                           are stress ratings only. Functional operation of the device at
+                                        these or any other conditions beyond those indicated under
+                                                Electrical Characteristics is not implied. Exposure to absolute
+                               maximum rating conditions for extended periods may affect
+                                        device reliability. The device is not designed for high energy UV
+                                                (ultraviolet) environments, including upward looking outdoor
+                                             applications, which could affect long term optical performance.
+
+
+Figure 6:
+Absolute Maximum Ratings of AS7265x
+
+
+   Symbol         Parameter        Min    Max     Unit       Comments
+
+                                              Electrical Parameters
+
+   VDD1_MAX     Supply Voltage VDD1             -0.3       5        V      Pin VDD1 to GND
+
+   VDD2_MAX     Supply Voltage VDD2             -0.3       5        V      Pin VDD2 to GND
+
+     VDD_IO      Input/Output Pin Voltage        -0.3    VDD+0.3     V     Input/Output Pin to GND
+
+                 Input Current (latch-up
+        ISCR                                 ± 100       mA    JESD78D                immunity)
+
+                                           Electrostatic Discharge
+
+    ESDHBM       Electrostatic Discharge HBM        ±1000         V     JS-001-2014
+
+    ESDCDM       Electrostatic Discharge CDM        ±500          V     JESD22-C101F
+
+                          Temperature Ranges and Storage Conditions
+
+      TSTRG       Storage Temperature Range     -40       85         °C
+
+                                                                        IPC/JEDEC J-STD-020. The
+                                                                               reflow peak soldering
+                                                                        temperature (body
+                                                                           temperature) is specified
+     TBODY      Package Body Temperature              260        °C     according IPC/JEDEC
+                                                                          J-STD-020 “Moisture/Reflow
+                                                                                         Sensitivity Classification for
+                                                                       Non-hermetic Solid State
+                                                                             Surface Mount Devices”
+
+                   Relative Humidity
+     RHNC                                  5        85     %                 (non-condensing)
+
+                                                                           Represents a 168 hour max.
+     MSL       Moisture Sensitivity Level            3
+                                                                                        floor lifetime
+
+
+
+
+
+ams Datasheet                                                                            Page 7
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 8 ===
+                                                                    AS7265x − Electrical Characteristics
+
+
+Electrical Characteristics              All limits are guaranteed with VDD = VDD1 = VDD2 = 3.3V,
+                                    TAMB = 25°C. The parameters with min and max values are
+                                      guaranteed with production tests or SQC (Statistical Quality
+                                           Control) methods.
+
+                               VDD1 and VDD2 should be sourced from the same power supply
+                                         output.
+
+
+Figure 7:
+Electrical Characteristics of AS7265x
+
+
+ Symbol       Parameter           Conditions       Min    Typ   Max    Unit
+
+                                  General Operating Conditions
+
+   VDD1     Voltage Operating
+                                UART Interface              2.97       3.3        3.6      V
+   /VDD2    Supply
+
+   VDD1     Voltage Operating
+                                                I²C Interface                  2.7        3.3        3.6      V
+   /VDD2    Supply
+
+    TAMB     Operating Temperature                                 -40      25       85        °C
+
+     IVDD      Operating Current                                                  5     mA
+
+                                           Internal RC Oscillator
+
+                Internal RC Oscillator
+    FOSC                                                             15.7      16       16.3    MHz             Frequency
+
+    tJITTER (1)     Internal Clock Jitter       @25°C                                             1.2       ns
+
+                                    Temperature Sensor
+
+              Absolute Accuracy of the
+   DTEMP      Internal Temperature                                        -8.5                  8.5        °C
+            Measurement
+
+                                              Indicator LED
+
+      IIND     LED Current                                      1                8     mA
+
+     IACC      Accuracy of Current                                    -30               30     %
+
+              Voltage Range of
+    VLED                             Vds of current sink            0.3           VDD      V             Connected LED
+
+                                    LED_DRV
+
+     ILED1     LED Current                                           12.5              100    mA
+
+     IACC      Accuracy of Current                                    -10               10     %
+
+              Voltage Range of
+    VLED                             Vds of current sink            0.3           VDD      V             Connected LED
+
+
+
+
+
+Page 8                                                                      ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 9 ===
+AS7265x − Electrical Characteristics
+
+
+ Symbol       Parameter           Conditions       Min    Typ   Max    Unit
+
+                                         Digital Inputs and Outputs
+
+       IIH, IIL     Logic Input Current       Vin=0V or VDD                -1                1      μA
+
+                                                                          0.7*
+     VIH     CMOS Logic High Input                                    VDD      V                                                VDD
+
+                                                                                               0.3*
+      VIL     CMOS Logic Low Input                              0                       V                                                              VDD
+
+                                                                       VDD-
+    VOH    CMOS Logic High Output  I=1mA                                          V                                                                                                0.4
+
+    VOL    CMOS Logic Low Output   I=1mA                                             0.4      V
+
+     tRISE (1)     Current Rise Time         C(Pad)=30pF                                5        ns
+
+    tFALL(1)     Current Fall Time          C(Pad)=30pF                                5        ns
+
+
+
+Note(s):
+
+1. Guaranteed by design, not tested in production.
+
+
+
+
+
+ams Datasheet                                                                            Page 9
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 10 ===
+                                                                    AS7265x − Electrical Characteristics
+
+
+                             Timing Characteristics
+
+Figure 8:
+AS7265x I²C Slave Timing Characteristics
+
+
+  Symbol           Parameter             Conditions     Min   Typ  Max   Unit
+
+                                                   I²C Interface
+
+     fSCLK     SCL Clock Frequency                                    0            400    kHz
+
+             Bus Free Time Between a STOP and
+     tBUF                                                                        1.3                     μs             START
+
+     tHS:STA     Hold Time (Repeated) START                                    0.6                     μs
+
+    tLOW    LOW Period of SCL Clock                                        1.3                     μs
+
+     tHIGH     HIGH Period of SCL Clock                                        0.6                     μs
+
+     tSU:STA     Setup Time for a Repeated START                                0.6                     μs
+
+    tHS:DAT     Data Hold Time                                        0               0.9      μs
+
+    tSU:DAT     Data Setup Time                                      100                     ns
+
+       tR        Rise Time of Both SDA and SCL                            20            300     ns
+
+       tF         Fall Time of Both SDA and SCL                            20            300     ns
+
+    tSU:STO     Setup Time for STOP Condition                                  0.6                     μs
+
+                                        CB - total
+     CB       Capacitive Load for Each Bus Line     capacitance of one                   400     pF
+                                             bus line in pF
+
+      CI/O       I/O Capacitance (SDA, SCL)                                             10     pF
+
+
+
+
+
+Page 10                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 11 ===
+AS7265x − Electrical Characteristics
+
+
+Figure 9:
+I²C Slave Timing Diagram
+
+
+
+
+
+                                                                     tLOW                                                  tR                tF
+
+
+        SCL
+                                                                                              tHIGH            P        S                                                                                      S                       P
+                                  tHD:STA                                   tHD:DAT                              tSU:DAT                tSU:STA                              tSU:STO
+
+                                    VIH
+      SDA
+                      tBUF              VIL
+
+            Stop     Start
+
+
+
+
+
+Figure 10:
+AS72651 SPI Timing Characteristics
+
+
+  Symbol      Parameter           Conditions        Min    Typ   Max     Unit
+
+                                            SPI Interface
+
+      fSCK      Clock Frequency                                    0              16     MHz
+
+    tSCK_H     Clock High Time                                   40                         ns
+
+    tSCK_L     Clock Low Time                                    40                         ns
+
+   tSCK_RISE   SCK Rise Time                                      5                         ns
+
+   tSCK_FALL   SCK Fall Time                                      5                         ns
+
+                                 Time between CSN high-low
+    tCSN_S    CSN Setup Time         transition to first SCK high       50                         ns
+                                          transition
+
+                                 Time between last SCK
+    tCSN_H    CSN Hold Time           falling edge and CSN           100                        ns
+                                    low-high transition
+
+   tCSN_DIS   CSN Disable Time                                  100                        ns
+
+    tDO_S     Data-Out Setup Time                                5                         ns
+
+    tDO_H     Data-Out Hold Time                                 5                         ns
+
+     tDI_V      Data-In Valid                                      10                         ns
+
+
+
+
+
+ams Datasheet                                                                           Page 11
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 12 ===
+                                                                    AS7265x − Electrical Characteristics
+
+
+Figure 11:
+SPI Master Write Timing Diagram
+
+
+
+
+
+                                                                                                                                                                            tCSN_DIS
+
+
+         CSN
+
+                                                                        tSCK_RISE         tSCK_FALL                                                       tCSN_H
+                                   tCSN_S
+
+
+         SCK
+
+
+
+                                  tDO_S          tDO_H
+
+         MOSI           MSB                                                         LSB
+
+
+
+                    HI-Z                                                                                                            HI-Z
+         MISO
+
+
+
+
+
+Figure 12:
+SPI Master Read Timing Diagram
+
+
+
+
+
+        CSN_xx
+
+
+                                                 tSCK_H          tSCK_L
+
+
+         SCK
+
+
+                                                                       tDI_V
+
+                                                                     Dont care
+         MOSI
+
+
+
+
+         MISO                MSB                                                        LSB
+
+
+
+
+
+Page 12                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 13 ===
+AS7265x − Typical Operating Characteristics
+
+
+Typical Operating
+Characteristics
+                                Optical Characteristics
+
+                                                   All optical characteristics are optimized for diffused light. When
+                                        using a point light source or collimated light on the sensor, the
+                                        sensor opening must be covered by a lambertian diffuser with
+                                       achromatic characteristics. Diffusor of Tsujiden like D121UP
+                                     have been successfully tested at ams. If in the application
+                                           diffused light, e.g. used by a reflective surface, no additional
+                                              diffuser is required.
+
+
+Figure 13:
+AS7265x LGA Average Field of View
+
+
+
+
+                                                                 Diffused Light
+
+                                                       A=0.75mm
+
+                                                        βββ == 20.5°2020 55°
+
+
+
+
+
+                                                                                 Lens
+                           H=2.5mm                 Sensornsor    α = 12°
+
+                                                                                   DIE
+                                           LGA Package Substrate
+
+
+
+
+Figure 14:
+AS7265x 18-Channel Spectral Responsivity
+
+
+                                   18 Channel Spectral Response
+                                   AS72651 + AS72652 + AS72653
+                              1                                                                            410nm A
+                                                                                                        435nm B
+                                   0.9                                                                            460nm C
+                                                                                                        485nm D                                   0.8
+                                                                                                        510nm E
+                                   0.7                                                                            535nm F
+                                                                                                        560nm G
+                                   0.6                                                                            585nm H
+                                                                                                        610nm R                                                                                                                Responsivity  0.5
+                                                                                                        645nm  I
+                                   0.4                                                                            680nm S
+                                                                                                        705nm J                                                                                             Normalized  0.3                                                                            730nm                                                                 T
+                                                                                                        760nm U
+                                   0.2
+                                                                                                        810nm V
+                                                                                                        860nm                                   0.1                                W
+                                                                                                        900nm K
+                              0                                                                            940nm L
+                                                 350 372 394 416 438 460 482 504 526 548 570 592 614 636 658 680 702 724 746 768 790 812 834 856 878 900 922 944 966 988
+
+                                                 Wavelength (λ, nm)
+
+
+
+
+
+ams Datasheet                                                                           Page 13
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 14 ===
+                                                             AS7265x − Typical Operating Characteristics
+
+
+Figure 15:
+AS72651 Spectral Responsivity
+
+
+
+                             AS72651, 6-Channel Spectral Response
+
+
+                                1.2
+                                                            R         S      T  U     V   W
+                                                                610      680   730 760   810    860
+                            1
+
+
+
+                                0.8
+
+
+
+                                0.6                                                                                                    Responsivity
+
+
+                                0.4
+                                                                                    Normalized  0.2
+
+
+                            0
+                                              350 370 390 410 430 450 470 490 510 530 550 570 590 610 630 650 670 690 710 730 750 770 790 810 830 850 870 890 910 930 950 970 990
+
+                                              Wavelength (λ, nm)
+
+
+
+
+
+Figure 16:
+Optical Characteristics of AS72651 (Pass Band) (1)
+
+
+                                      Channel
+ Symbol   Parameter   Test Conditions             Min    Typ   Max     Unit
+                                         (nm)
+
+                                                                                              counts/
+     R      Channel R        Incandescent(2),(4)        610                      35(3),(4)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+     S      Channel S        Incandescent(2),(4)        680                      35(3),(4)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+     T      Channel T        Incandescent(2),(4)        730                      35(3),(4)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+    U      Channel U        Incandescent(2),(4)        760                      35(3),(4)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+    V      Channel V        Incandescent(2),(4)        810                      35(3),(4)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+   W      Channel W       Incandescent(2),(4)        860                      35(3),(4)                                                                                    (μW/cm2)
+
+                Full Width Half
+  FWHM                                                            20           nm
+          Max
+
+            Wavelength
+   Wacc                                                 +10               -10     nm
+             Accuracy
+
+
+
+
+
+Page 14                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 15 ===
+AS7265x − Typical Operating Characteristics
+
+
+                                      Channel
+ Symbol   Parameter   Test Conditions             Min    Typ   Max     Unit
+                                         (nm)
+
+                           GAIN=64,
+            Dark Channel
+    dark                   TAMB=25°C                                         5      counts
+            Counts
+                             tint=165ms
+
+            Average Field
+   AFOV                                                                ±20.5            deg
+              of View
+
+
+
+Note(s):
+
+1. Calibration and measurements are made using diffused light.
+2. Each channel is tested with GAIN = 16x, Integration Time (INT_T) = 166ms and VDD = VDD1 = VDD2 = 3.3V, TAMB=25°C.
+3. The accuracy of the channel counts/μW/cm2 is ±12%.
+4. The light source is an incandescent light with an irradiance of ~1500μW/cm2 (300-1000nm).
+
+Figure 17:
+AS72652 Spectral Responsivity
+
+
+
+                           AS72652, 6-Channel Spectral Response
+                               (w/AS72651 as Controller)
+
+                       1.2
+                                         G  H               I            J                         K      L
+                                                  560 585     645     705                        900   940
+                     1
+
+
+
+                       0.8
+                                                                        Responsivity 0.6
+
+
+
+                       0.4                                                            Normalized
+                       0.2
+
+
+
+                     0
+                                   350 368 386 404 422 440 458 476 494 512 530 548 566 584 602 620 638 656 674 692 710 728 746 764 782 800 818 836 854 872 890 908 926 944 962 980 998
+                                             Wavelength (λ, nm)
+
+
+
+
+
+ams Datasheet                                                                           Page 15
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 16 ===
+                                                             AS7265x − Typical Operating Characteristics
+
+
+Figure 18:
+Optical Characteristics of AS72652 (Pass Band) (1)
+
+
+                                      Channel
+ Symbol  Parameter     Conditions                Min    Typ   Max     Unit
+                                         (nm)
+
+                                                                                              counts/
+    G      Channel G     3300K White LED(2)         560                     35(3)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+    H      Channel H     3300K White LED(2)         585                     35(3)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+           I      Channel I     3300K White LED(2)         645                     35(3)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+       J      Channel J     3300K White LED(2)         705                     35(3)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+    K      Channel K      Incandescent(2)           900                     35(3)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+     L      Channel L    940nm LED(2)             940                     35(3)                                                                                    (μW/cm2)
+
+                Full Width
+  FWHM                                                            20           nm
+              Half Max
+
+            Wavelength
+   Wacc                                                           -10             +10     nm
+             Accuracy
+
+            Dark
+                         GAIN=64, TAMB=25°C
+    dark     Channel                                                          5      counts
+                                         tint = 165ms            Counts
+
+            Average
+   AFOV                                                                 ±20.5            deg
+               Field of View
+
+
+
+Note(s):
+
+1. Calibration and measurements are made using diffused light.
+2. Each channel is tested with GAIN = 16x, Integration Time (INT_T) = 166ms and VDD = VDD1 = VDD2 = 3.3V, TAMB=25°C.
+3. The accuracy of the channel counts/μW/cm2 is ±12%.
+
+
+
+
+
+Page 16                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 17 ===
+AS7265x − Typical Operating Characteristics
+
+
+Figure 19:
+AS72653 Spectral Responsivity
+
+
+
+                           AS72653, 6-Channel Spectral Response
+                               (w/AS72651 as controller)
+
+                       1.2
+                              A   B   C   D   E   F
+                                 410 435 460 485 510 535
+                    1
+
+
+                       0.8                                                                       Responsivity 0.6
+
+
+                       0.4
+                                                           Normalized 0.2
+
+
+                    0
+                                  350 368 386 404 422 440 458 476 494 512 530 548 566 584 602 620 638 656 674 692 710 728 746 764 782 800 818 836 854 872 890 908 926 944 962 980 998
+
+                                                  Wavelength (λ, nm)
+
+
+
+
+
+ams Datasheet                                                                           Page 17
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 18 ===
+                                                             AS7265x − Typical Operating Characteristics
+
+
+Figure 20:
+Optical Characteristics of AS72653 (Pass Band)(1)
+
+
+                                        Channel
+ Symbol   Parameter      Conditions               Min   Typ   Max     Unit
+                                           (nm)
+
+                                                                                              counts/
+    A        Channel A                             410                 35(3)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+     B        Channel B                             435                 35(3)                                                                                    (μW/cm2)
+
+                                            LED:(2)                                                  counts/    C        Channel C                             460                 35(3)                             395nm                                            (μW/cm2)
+                             415nm
+                             428nm                                                  counts/
+    D       Channel D                             485                 35(3)                              5600K white                                          (μW/cm2)
+
+                                                                                              counts/
+     E        Channel E                             510                 35(3)                                                                                    (μW/cm2)
+
+                                                                                              counts/
+     F        Channel F                             535                 35(3)                                                                                    (μW/cm2)
+
+                   Full Width
+  FWHM                                                            20           nm
+                 Half Max
+
+             Wavelength
+   Wacc                                                             -10           +10     nm
+               Accuracy
+
+             Dark Channel    GAIN=64, TAMB=25°C
+    dark                                                                     5       counts
+               Counts                 tint = 165ms
+
+             Average Field
+   AFOV                                                                ±20.5             deg
+                  of View
+
+
+
+Note(s):
+
+1. Calibration and measurements are made using diffused light.
+2. Each channel is tested with GAIN = 16x, Integration Time (INT_T) = 166ms and VDD = VDD1 = VDD2 = 3.3V, TAMB=25°C.
+3. The accuracy of the channel counts/μW/cm2 is ±12%.
+
+
+
+
+
+Page 18                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 19 ===
+AS7265x − Detailed Description
+
+
+Detailed Description
+
+
+                           AS7265x 18-Channel Spectral_ID Detector
+                            Overview
+
+                                     Each of the three AS7265x Spectral_ID devices are next-gener-
+                                           ation digital 6-channel spectral sensor devices. Each of the 6
+                                       channels has a Gaussian filter characteristic with a full width
+                                               half maximum (FWHM) bandwidth of 20nm. The filters use an
+                                           interference topology design providing high stability in terms
+                                            of drift in time and temperature. The drifts are so small that it
+                                                          is undetectable in the measurement. The temperature drift of
+                                        the device is largely determined by the drift of the sensor and
+                                        the electronics. To compensate for the temperature drift in the
+                                            application, every device of the AS7265x chipset includes an
+                                          integrated temperature sensor.
+
+                                                    Filter accuracy will be affected by the angle of incidence which
+                                                      itself is limited by integrated aperture and internal micro-lens
+                                              structure. The aperture-limited average field of view is ±20.5°
+                                           to deliver specified accuracy. All optical characteristics are
+                                       optimized for using diffused light.
+
+                                      Each device contains an analog-to-digital converter (16-bit res-
+                                          olution ADC) which integrates the current from each channel’s
+                                       photodiode. Upon completion of the conversion cycle, the in-
+                                         tegrated result is transferred to the corresponding data regis-
+                                                    ters. The transfers are double-buffered to ensure data integrity
+                                                           is maintained.
+
+                                    The external MCU interface control via I²C registers or AT com-
+                                    mands, transparently controls the AS72652 and/or AS72653.
+
+                                A serial flash is a required operating companion for this device
+                                   and enables factory calibration/normalization of the filters.
+                                     Supported device types are noted in
+                                       Ordering & Contact Information at the end of this document.
+                                       Required operating code can be downloaded at
+                                     download.ams.com.
+
+
+                            Channel Data Conversion of the AS7265x
+                              Devices
+
+                                                   All three of these 6 channel devices use conversion implement-
+                                   ed via two photodiode banks in each device. Refer to
+                                          Figure 21and Figure 22. Bank 1 consists of register data from 4
+                                             of the 6 photodiodes, with 2 registers zeroed and Bank 2 con-
+                                                    sists of data from a different set of 4 of the 6 photodiodes, with
+                                      2 different registers zeroed. Spectral conversion requires the
+                                           integration time (IT in ms) set to complete. If both photodiode
+                                     banks are required to complete the conversion, the 2nd bank
+                                           requires an additional IT ms. Minimum IT for a single bank con-
+                                          version is 2.8 ms. If data is required from all 6 photodiodes then
+                                        the device must perform 2 full conversions (2 x Integration
+                                           Time).
+
+
+
+
+ams Datasheet                                                                           Page 19
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 20 ===
+                                                                      AS7265x − Detailed Description
+
+
+                                            This spectral data conversion process operates continuously,
+                               new data is available after each IT ms period.
+
+                                    The conversion process is controlled with BANK Mode settings
+                                               in the AS72651 as follows:
+
+                             BANK Mode 0 Registers:
+
+                                   AS72651 data will be in S, T, U & V registers (R & W will be zero)
+
+                                   AS72652 data will be in G, H, K & I registers (J & L will be zero)
+
+                                   AS72653 data will be in A, B, E & C registers (D & F will be zero)
+
+                             BANK Mode 1 Registers:
+
+                                   AS72651 data will be in R, T, U & W registers (S & V will be zero)
+
+                                   AS72652 data will be in G, H, J & L registers (I & K will be zero)
+
+                                   AS72653 data will be in F, A, B & D registers (C & E will be zero)
+
+                             BANK Mode 2 Registers:
+
+                                   AS72651 data will be in S, T, U, V, R & W registers
+
+                                   AS72652 data will be in G, H, K, I, J & L registers
+
+                                   AS72653 data will be in A, B, C, D, E & F registers
+
+                                          For BANK Mode 2, care should be taken to assure prompt inter-
+                                         rupt servicing so integration values from both banks are all de-
+                                            rived from the same spectral conversion cycle.
+
+
+Figure 21:
+AS7265x Photo Diode Arrays
+
+
+
+
+        AS72651 Photo Diode Array    AS72652 Photo Diode Array    AS72653 Photo Diode Array
+
+
+
+           T     U      S        G     H               I         A     B     C
+
+
+
+
+         R      V    W           J      K       L         D      E       F
+
+
+
+
+
+Page 20                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 21 ===
+AS7265x − Detailed Description
+
+
+Figure 22:
+Bank Mode and Data Conversion
+
+
+
+
+         BANK Mode 0
+
+          One Conversion             S, T, U, V, I, G, H, K, C, A, B, E
+
+                Integration Time
+
+
+         BANK Mode 1
+
+          One Conversion            R, T, U, W, L, G, H, J, F, A, B, D
+                Integration Time
+
+
+         BANK Mode 2
+
+               1st Conversion             S, T, U, V, I, G, H, K, C, A, B, E
+
+                                2nd Conversion            R, T, U, W, L, G, H, J, F, A, B, D
+
+                Integration Time          Integration Time
+
+
+
+
+
+                          RC Oscillator
+
+                                    The timing generation circuit consists of on-chip 16MHz, tem-
+                                         perature compensated oscillators, which provide the individual
+                                      master clocks of the AS7625x devices
+
+
+                             Temperature Sensor
+
+                                    The AS7265x internal temperature sensors are constantly mea-
+                                          suring on-chip temperature to enable temperature compensa-
+                                            tion procedures, and can be read via I²C registers or AT com-
+                                 mands in the AS72651.
+
+
+
+
+
+ams Datasheet                                                                           Page 21
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 22 ===
+                                                                      AS7265x − Detailed Description
+
+
+                              Reset
+
+                                            Pulling down the RESN pin for longer than 100ms resets the
+                                   AS72651 which proceed to reset the AS72562 and the same
+                                  RESN signal shown below can be used directly to reset the
+                                      AS72653.
+
+
+                                       Figure 23:
+                                      Reset Circuit
+
+
+
+
+
+                                                                                                                   VDD
+
+                                                                                                    Spectral_ID           RESN
+                                                                                              Engine
+
+
+                                                                                        Reset
+                                                                                             Push > 100ms
+                                                                         AS72651
+
+
+
+
+
+                           AS7265x LED_IND Controls
+
+                                       There are LED_IND pins on all AS7265x devices. An LED con-
+                                      nected to LED_IND can be used as a general power indicator
+                                   and will automatically be used to indicate a Flash firmware up-
+                                       date is occurring.
+
+                                    The LED_IND can then be setup as needed. Each AS7265x LED_
+                                    IND source can be turned on/off via AT commands or I²C register
+                                              control, and LED_IND sink current is programmable to 1mA,
+                                  2mA, 4mA or 8mA. This LED_IND control can also be used in
+                                           applications just like the LED_DRV control (described below), if
+                                        the lower current sink of the LED_IND control is appropriate.
+
+
+                                 Electronic Shutter with AS7265x LED_DRV
+                                Driver Control
+
+                                       There are LED_DRV pins on all AS7265x devices. The LED_DRV
+                                         pin can be used to control external LED sources as needed for
+                                        sensor applications. LED_DRV can sink a programmable current
+                                            of 12.5mA, 25mA, 50mA or 100mA. The control can be turned
+                                          on/off via I²C registers or AT commands, and as such it provides
+                                        the AS7265x device with an electronic shutter.
+
+
+                                 Interrupt Operation
+
+                                            Interrupt operation is only needed for AS72651 as it transpar-
+                                            ently controls data collection from the AS72652 (if used) or
+                                   AS72653 (if used).
+
+
+
+
+
+Page 22                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 23 ===
+AS7265x − Detailed Description
+
+
+                                                                     If BANK is set in the AS72651 to Mode 0 or Mode 1, data is ready
+                                               after the 1st integration time. If BANK is set to Mode 2, data is
+                                       ready after two integration times.
+
+                                          For interrupt operation using I²C registers, if interrupts are en-
+                                       abled and data is ready, the INT pin is set low and DATA_RDY is
+                                             set to 1. Reading the raw or calibration data releases (returns
+                                          high) the interrupt. For multi-byte sensor data (2 or 4 bytes),
+                                               after the 1st byte is read the remaining bytes are shadow pro-
+                                         tected in case an integration cycle completes just after the 1st
+                                        byte is read. The sensors continue to gather information at the
+                                             rate of the integration time, hence if the sensor registers are not
+                                        read when the interrupt line goes low, it will stay low and the
+                                        next cycle’s sensor data will be available in the registers at the
+                                   end of the next integration cycle.
+
+                                          For interrupt operation using AT Commands, if interrupts are
+                                      enabled and data is ready the INT pin is set low and is released
+                                            (returns high) after any sensor data is read.
+
+
+                             Required Flash Memory
+
+                                                Serial flash is a required operating companion for this device,
+                                   and enables the I²C and UART interfaces, as well as enabling
+                                            calibrated data results. Supported device types are noted in
+                                       Ordering & Contact Information at the end of this document.
+                                       Required operating code can be downloaded at
+                                     download.ams.com.
+
+
+                                    I²C Slave Interface
+
+                                                                    If selected by the I2C_ENB pin setting, interface and control can
+                                   be accomplished through an I²C compatible slave interface to
+                                        a set of registers that provide access to device control functions
+                                   and output data. These registers on the AS72651 are, in reality,
+                                    implemented as virtual registers in software. The actual I²C slave
+                                     hardware registers number only three and are described in the
+                                           table below. The steps necessary to access the virtual registers
+                                        defined in the following are explained in pseudocode for exter-
+                                           nal I²C master writes and reads below.
+
+                                         I²C Feature List
+
+                                                              • Fast mode (400kHz).
+
+                                                              • 7+1-bit addressing mode.
+
+                                                              • Write format: Byte.
+
+                                                              • Read format: Byte.
+
+                                                              • SDA input delay and SCL spike filtering by integrated
+                                         RC-components.
+
+
+
+
+
+ams Datasheet                                                                           Page 23
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 24 ===
+                                                                      AS7265x − Detailed Description
+
+
+Figure 24:
+I²C Slave Device Address and Physical Registers
+
+
+        Entity              Description                       Note
+
+                                                       Byte = 1001001x (device address = 49 hex)
+  Device Slave Address    8-bit slave address                   • x= 1 for Master Read (byte = 93 hex)
+                                                                            • x= 0 for Master Write (byte = 92 hex)
+
+                                                            Register Address = 0x00
+                                                                    Bit 1: TX_VALID
+                                                                            • 0 - New data may be written to WRITE register
+                               I²C slave interface STATUS
+    STATUS Register                                                  • 1 -WRITE register occupied. Do NOT write.
+                               register. Read-only.
+                                                                    Bit 0: RX_VALID
+                                                                            • 0 -No data is ready to be read in READ register.
+                                                                            • 1 -Data byte available in READ register.
+
+                                                            Register Address = 0x01
+                              I²C slave interface WRITE            • 8-Bits of data written by the I²C Master
+    WRITE Register
+                               register. Write-only.               intended for receipt by the I²C slave. Used for
+                                                     both virtual register addresses and write data.
+
+                               I²C slave interface               Register Address = 0x02
+    READ Register
+                    READ register. Read-only.           • 8-Bits of data to be read by the I²C Master.
+
+
+                                    I²C Virtual Register Write Access
+
+                                                 I²C Virtual Resister Byte Write, detailed below, shows the
+                                   pseudocode necessary to write virtual registers on the
+                                      AS72651. Note that, because the actual registers of interest are
+                                             realized as virtual registers, a means of indicating whether there
+                                                           is a pending read or write operation of a given virtual register
+                                                           is needed. To convey this information, the most significant bit
+                                             of the virtual register address is used as a marker. If it is 1, then
+                                        a write is pending, otherwise the slave is expecting a virtual
+                                        read operation. The pseudocode illustrates the proper tech-
+                                      nique for polling of the I²C slave status register to ensure the
+                                            slave is ready for each transaction.
+
+
+
+
+
+Page 24                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 25 ===
+AS7265x − Detailed Description
+
+
+                                         I²C Virtual Register Byte Write
+
+                                    Pseudocode
+
+Poll I²C slave STATUS register;
+
+If TX_VALID bit is 0, a write can be performed on the interface;
+
+Send a virtual register address and set the MSB of the register address to 1 to indicate the pending write;
+
+Poll I²C slave STATUS register;
+
+If TX_VALID bit is 0, the virtual register address for the write has been received and the data may now be written;
+
+Write the data.
+
+                                   Sample Code:
+
+#define I2C_AS72XX_SLAVE_STATUS_REG   0x00
+
+#define I2C_AS72XX_SLAVE_WRITE_REG    0x01
+
+#define I2C_AS72XX_SLAVE_READ_REG     0x02
+
+#define I2C_AS72XX_SLAVE_TX_VALID      0x02
+
+#define I2C_AS72XX_SLAVE_RX_VALID      0x01
+
+
+
+void i2cm_AS72xx_write(uint8_t virtualReg, uint8_t d)
+
+{
+
+          volatile uint8_tstatus;
+
+
+
+        while (1)
+
+              {
+
+                      // Read slave I²C status to see if the write buffer is ready.
+
+                  status = i2cm_read(I2C_AS72XX_SLAVE_STATUS_REG);
+
+
+
+                             if ((status & I2C_AS72XX_SLAVE_TX_VALID) == 0)
+
+                                  // No inbound TX pending at slave. Okay to write now.
+
+                         break ;
+
+              }
+
+           // Send the virtual register address (enabling bit 7 to indicate a write).
+
+        i2cm_write(I2C_AS72XX_SLAVE_WRITE_REG, (virtualReg | 0x80)) ;
+
+
+
+        while (1)
+
+              {
+
+                      // Read the slave I²C status to see if the write buffer is ready.
+
+                  status = i2cm_read(I2C_AS72XX_SLAVE_STATUS_REG) ;
+
+
+
+                             if ((status & I2C_AS72XX_SLAVE_TX_VALID) == 0)
+
+                                  // No inbound TX pending at slave. Okay to write data now.
+
+                         break ;
+
+              }
+
+           // Send the data to complete the operation.
+
+        i2cm_write(I2C_AS72XX_SLAVE_WRITE_REG, d) ;
+
+}
+
+I²C Virtual Register Read access
+
+
+ams Datasheet                                                                           Page 25
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 26 ===
+                                                                      AS7265x − Detailed Description
+
+
+                                                 I²C Virtual Register Byte Read, detailed below, shows the
+                                   pseudocode necessary to read virtual registers on the AS72651.
+                                    Note that in this case, reading a virtual register, the register
+                                        address is not modified.
+
+                                         I²C Virtual Register Byte Read
+
+                                    Pseudocode
+
+Poll I²C slave STATUS register;
+
+If TX_VALID bit is 0, the virtual register address for the read may be written;
+
+Send a virtual register address;
+
+Poll I²C slave STATUS register;
+
+If RX_VALID bit is 1, the read data is ready;
+
+Read the data.
+
+                                   Sample Code
+
+uint8_t i2cm_AS72xx_read(uint8_t virtualReg)
+
+{
+
+          volatile uint8_t status, d;
+
+
+
+        while (1)
+
+              {
+
+                      // Read slave I²C status to see if the read buffer is ready.
+
+                  status = i2cm_read(I2C_AS72XX_SLAVE_STATUS_REG) ;
+
+
+
+                             if ((status & I2C_AS72XX_SLAVE_TX_VALID) == 0)
+
+                                  // No inbound TX pending at slave. Okay to write now.
+
+                           break;
+
+              }
+
+           // Send the virtual register address (disabling bit 7 to indicate a read).
+
+        i2cm_write(I2C_AS72XX_SLAVE_WRITE_REG, virtualReg);
+
+
+
+        while (1)
+
+              {
+
+                       // Read the slave I²C status to see if our read data is available.
+
+                  status = i2cm_read(I2C_AS72XX_SLAVE_STATUS_REG);
+
+
+
+                             if ((status & I2C_AS72XX_SLAVE_RX_VALID)!= 0)
+
+                                  // Read data is ready.
+
+                           break;
+
+              }
+
+           // Read the data to complete the operation.
+
+       d = i2cm_read(I2C_AS72XX_SLAVE_READ_REG) ;
+
+         return d;s
+
+}
+
+                                    The details of the i2cm_read() and i2cm_write() functions in
+                                         previous figures are dependent upon the nature and implemen-
+                                            tation of the external I²C master device.
+
+Page 26                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 27 ===
+AS7265x − Detailed Description
+
+
+                               4-Byte Floating-Point (FP) Registers
+
+                                          Several 4 byte registers (hex) are used by the AS72651. Here is
+                                    an example of how these registers are used to represent floating
+                                         point data (based on the IEEE 754 standard).
+
+
+Figure 25:
+Example of the IEEE 754 Standard
+
+
+
+
+                  byte 3                byte 2                byte 1                byte 0
+             3E (hex)            20 (hex)            00 (hex)            00 (hex)
+
+
+         0 0 1 1 1 1 1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+         31             2423             1615              8 7               0
+
+          sign  exponent (8 bits)                               fraction (23 bits)
+
+
+         0 0 1 1 1 1 1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  = 0.15625
+         31 30              23 22                                                0
+
+
+
+
+                                    The floating point (FP) value assumed by 32 bit binary32 data
+                                        with a biased exponent e (the 8 bit unsigned integer) and a 23
+                                             bit fraction is (for the above example):
+
+
+                                                                                     23            
+                                                                                                  – i                              (EQ1)   FPvalue = ( – 1 )sign ⋅                                                                                                                                                     ⋅ 2                                                                                                                                                                                     ⋅ 2 ( e – 127 )                                                               1 +  b23 – i
+                                                                                        i – 1           
+
+
+                                                                                  23            
+                                                                                              – i     ( 124 – 127 )                                          FPvalue = ( – 1 )0 ⋅                                                                                                                                               ⋅ 2                                                                                                                                                                                ⋅ 2                                                            1 +  b23 – i
+                                                                                     i – 1           
+
+
+
+
+                                                                               – 2    – 3
+                                          FPvalue = 1 ⋅ ( 1 + 2   ) ⋅ 2  = 0.15625
+
+
+
+
+
+ams Datasheet                                                                           Page 27
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 28 ===
+                                                                      AS7265x − Detailed Description
+
+
+                                    I²C Virtual Register Set
+
+                                    The figure below provides a summary of the AS72651 I²C regis-
+                                               ter set for the AS72651 which serves as the master interface of
+                                        the 3 device AS7265x set. Figures after that provide additional
+                                              register details. All register data is hex, and all multi-byte enti-
+                                                  ties are Big Endian (most significant byte is situated at the low-
+                                             est register address).
+
+                                          Multiple byte registers (2 byte integer, or, 4 byte floating point)
+                                   must be read in the order of ascending register addresses (low
+                                           to high) and if capable of being written to, must also be written
+                                               in the order ascending register addresses.
+
+
+Figure 26:
+AS72651 I²C Master Device Virtual Register Set Overview
+
+
+ Addr     Name     <D7>  <D6>   <D5>   <D4>  <D3>  <D2>  <D1>  <D0>
+
+  0x00                                HW Version H
+        HW Version
+  0x01                                HW Version L
+
+  0x02                                    FW Version H
+          FW Version
+  0x03                                    FW Version L
+
+  0x04      Configuration     SRST          INT         GAIN   BANK     DATA_RDY      FRST
+
+  0x05     Integration Time                                  Integration Time
+
+  0x06      Temperature                                 Temperature
+
+                                                            ENA-                  ENABL
+              LED       READ_          LED_
+  0x07                                                    BLELED      LED_INT      E LED_
+             Configuration     ERR          DRV
+                                                      _DRV                       INT
+
+  0x08   RAW value R, G, A                       RAW value H
+
+  0x09   RAW value R, G, A                       RAW value L
+
+  0x0A   RAW value S, H, B                       RAW value H
+
+  0x0B   RAW value S, H, B                       RAW value L
+
+  0x0C   RAW value T, I, C                        RAW value H
+
+  0x0D   RAW value T, I, C                        RAW value L
+
+  0x0E   RAW value U, J, D                       RAW value H
+
+  0x0F   RAW value U, J, D                       RAW value L
+
+  0x10   RAW value V, K, E                       RAW value H
+
+  0x11   RAW value V, K, E                        RAW value L
+
+  0x12   RAW value W, L, F                       RAW value H
+
+  0x13   RAW value W, L, F                       RAW value L
+
+
+
+
+Page 28                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 29 ===
+AS7265x − Detailed Description
+
+
+ Addr     Name     <D7>  <D6>   <D5>   <D4>  <D3>  <D2>  <D1>  <D0>
+
+            Calibrated value
+  0x14                                           CAL CHAN0_0
+            channel R, G, A
+
+            Calibrated value
+  0x15                                           CAL CHAN0_1
+            channel R, G, A
+
+            Calibrated value
+  0x16                                           CAL CHAN0_2
+            channel R, G, A
+
+            Calibrated value
+  0x17                                           CAL CHAN0_3
+            channel R, G, A
+
+            Calibrated value
+  0x18                                           CAL CHAN0_0
+            channel S, H, B
+
+            Calibrated value
+  0x19                                           CAL CHAN0_1
+            channel S, H, B
+
+            Calibrated value
+  0x1A                                           CAL CHAN0_2
+            channel S, H, B
+
+            Calibrated value
+  0x1B                                           CAL CHAN0_3
+            channel S, H, B
+
+            Calibrated value
+  0x1C                                           CAL CHAN0_0
+            channel T, I, C
+
+            Calibrated value
+  0x1D                                           CAL CHAN0_1
+            channel T, I, C
+
+            Calibrated value
+  0x1E                                           CAL CHAN0_2
+            channel T, I, C
+
+            Calibrated value
+  0x1F                                           CAL CHAN0_3
+            channel T, I, C
+
+            Calibrated value
+  0x20                                           CAL CHAN0_0
+            channel U, J, D
+
+            Calibrated value
+  0x21                                           CAL CHAN0_1
+            channel U, J, D
+
+            Calibrated value
+  0x22                                           CAL CHAN0_2
+            channel U, J, D
+
+            Calibrated value
+  0x23                                           CAL CHAN0_3
+            channel U, J, D
+
+            Calibrated value
+  0x24                                           CAL CHAN0_0
+            channel V, K, E
+
+            Calibrated value
+  0x25                                           CAL CHAN0_1
+            channel V, K, E
+
+            Calibrated value
+  0x26                                           CAL CHAN0_2
+            channel V, K, E
+
+
+
+
+
+ams Datasheet                                                                           Page 29
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 30 ===
+                                                                      AS7265x − Detailed Description
+
+
+ Addr     Name     <D7>  <D6>   <D5>   <D4>  <D3>  <D2>  <D1>  <D0>
+
+            Calibrated value
+  0x27                                           CAL CHAN0_3
+            channel V, K, E
+
+            Calibrated value
+  0x28                                           CAL CHAN0_0
+            channel W, L, F
+
+            Calibrated value
+  0x29                                           CAL CHAN0_1
+            channel W, L, F
+
+            Calibrated value
+  0x2A                                           CAL CHAN0_2
+            channel W, L, F
+
+            Calibrated value
+  0x2B                                           CAL CHAN0_3
+            channel W, L, F
+
+                                           BYTES_
+                                                           SWITC                 CHKSU
+  0x48     FW control     START   STOP   TRANSF   LOCK          BANK1  ERROR
+                                                 H               M
+                                        ERRED
+
+  0x49    FW byte count                        FW_BYTE_COUNT_H
+
+  0x4A    FW byte count                         FW_BYTE_COUNT_L
+
+  0x4B     FW payload                     HW version H
+
+                                          Second      First
+  0x4F       DEV SEL                                                          SELECT DATA
+                                                   Slave     Slave
+
+  0x50      COEF DATA                              COEF_DATA_0
+
+  0x51      COEF DATA                              COEF_DATA_1
+
+  0x52      COEF DATA                              COEF_DATA_2
+
+  0x53      COEF DATA                              COEF_DATA_3
+
+  0x54      COEF READ                             COEF_READ
+
+  0x55     COEF WRITE                              COEF_WRITE
+
+
+
+
+
+Page 30                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 31 ===
+AS7265x − Detailed Description
+
+
+                               Detailed Register Descriptions
+
+Figure 27:
+HW Version Registers
+
+
+     Addr: 0x00,0x01                  HW Version
+
+     Bit        Bit Name     Default   Access                Bit Description
+
+     15:8    HW version H      0x40        R       Device type
+
+      7:0     HW version L      0x41        R    HW version
+
+
+Figure 28:
+FW Version Registers
+
+
+     Addr: 0x02,0x03                   FW Version
+
+     Bit        Bit Name     Default   Access                Bit Description
+
+     15:8     FW version H       0        R/W      Set register 0x02, 0x03 to 0x01 to 0x03 to get
+                                                    each firmware positions high byte
+                                                          0x01: MAJOR version [15..8]
+      7:0     FW version L        0        R/W      0x02: PATCH version [15..8]
+                                                          0x03: BUILD version [15..8]
+
+
+Figure 29:
+Configuration Register
+
+
+       Addr: 0x04                               Configuration
+
+     Bit        Bit Name     Default   Access                Bit Description
+
+      7:0          SRST           0      W      [W] software reset [R] gain error
+
+     6             INT           0        R/W     Enable interrupt pin
+
+                                                     Gain configuration: b00=1x; b01=3.7x; b10=16x;
+      5:4          GAIN          01       R/W
+                                                 b11=64x
+
+                                                 Measurement mode:
+                                            b00=Mode 0: 4 channels
+      3:2         BANK          10       R/W    b01=Mode 1: 4 channels
+                                            b10=Mode 2: All 6 channels
+                                            b11=Mode 3: One-Shot operation of mode 2
+
+     1        DATA_RDY        0         R      Data ready to read
+
+     0           FRST           0      W       Factory reset
+
+
+
+
+
+ams Datasheet                                                                           Page 31
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 32 ===
+                                                                      AS7265x − Detailed Description
+
+
+                                    The maximum sensitivity value depends on the integration
+                                            time. For every 2.78ms of integration time, the maximum
+                                                sensitivity value increases by 1024 counts. This means that to
+                                   be able to reach the full sensitivity scale, the sensitivity has to
+                                   be at least 64*2.78ms.
+
+
+Figure 30:
+Integration Time Register
+
+
+     Addr: 0x05                                Integration Time
+
+  Bit      Bit Name     Default   Access                  Bit Description
+
+                                                         Integration time = <value> * 2.8ms (applies to all
+                                                         channels); value: 1-255;Return 0 - read error
+
+                                                                 Maximum
+                                                               Integration   Integration
+                                                Value                       ADC
+                                                               Cycles       Time
+                                                                                   Value
+
+                                                0x00      1            2.78ms       1023
+
+         INTEGRATION_                           0x01      2            5.56ms       2047   7:0                       20        R/W
+             TIME
+                                                                                                                      ...                    ...                            ...                            ...
+
+                                                0x11     18         50ms        18431
+
+                                                0x40     65          181ms       65535
+
+                                                                                                                      ...                    ...                            ...                            ...
+
+                                                  0xFF      256         711ms       65535
+
+
+Figure 31:
+Temperature Register
+
+
+     Addr: 0x06                             Temperature
+
+   Bit      Bit Name     Default     Access                 Bit Description
+
+                                                      Temperature of the device in °C
+                                                  Read value from every device in dependency of
+    7:0      Temperature              -            R          register DEV_SEL
+                                                 From -127 to 127
+                                                        Return -128: Means error
+
+
+
+
+
+Page 32                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 33 ===
+AS7265x − Detailed Description
+
+
+Figure 32:
+LED Configuration Register
+
+
+       Addr: 0x07                     LED Configuration
+
+     Bit        Bit Name     Default   Access                Bit Description
+
+     7        READ_ERR        0         R        Error while reading status
+
+                                              LED_DRV current limit: b00=12.5mA; b01=25mA;
+      5:4        LED_DRV        00       R/W     b10=50mA; b11=100mA
+                                                      Device depends on register DEV_SEL
+
+             ENABLE LED_                           Enable LED DRV
+     3                          0        R/W
+               DRV                               Device depends on register DEV_SEL
+
+                                                         Current limit: b00=1mA; b01=2mA; b10=4mA;
+      2:1         LED_INT         01       R/W    b11=8mA
+                                                      Device depends on register DEV_SEL
+
+             ENABLE LED_                           Enable LED IND
+     0                          0        R/W
+                    INT                                Device depends on register DEV_SEL
+
+
+Figure 33:
+RAW Value Channel R,G,A Register
+
+
+    Addr: 0x08,0x09              RAW Value Channel R,G,A
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+     15:8     RAW value H             -           R
+                                                     Channel R or J or D depends on register DEV_SEL
+      7:0      Raw value L             -           R
+
+
+Figure 34:
+RAW Value Channel S,H,B Register
+
+
+    Addr: 0x0A,0x0B              RAW Value Channel S,H,B
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+     15:8     RAW value H             -           R
+                                                     Channel S or I or C depends on register DEV_SEL
+      7:0      Raw value L             -           R
+
+
+
+
+
+ams Datasheet                                                                           Page 33
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 34 ===
+                                                                      AS7265x − Detailed Description
+
+
+Figure 35:
+RAW Value Channel T,I,C Register
+
+
+    Addr: 0x0C/0x0D               RAW Value Channel T,I,C
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+     15:8     RAW value H             -           R                                                     Channel T or G or A depends on register DEV_
+                                                      SEL      7:0      Raw value L             -           R
+
+
+Figure 36:
+RAW Value Channel U,J,D Register
+
+
+    Addr: 0x0E,0x0F              RAW Value Channel U,J,D
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+     15:8     RAW value H             -           R
+                                                     Channel U or H or B depends on register DEV_
+                                                      SEL
+      7:0      Raw value L             -           R
+
+
+Figure 37:
+RAW Value Channel V,K,E Register
+
+
+   Addr: 0x10,0x011              RAW Value Channel V,K,E
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+     15:8     RAW value H             -           R
+                                                     Channel V or K or E depends on register DEV_SEL
+      7:0      Raw value L             -           R
+
+
+Figure 38:
+RAW Value Channel W,L,F Register
+
+
+   Addr: 0x12,0x013              RAW Value Channel W,L,F
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+     15:8     RAW value H             -           R
+                                                     Channel W or L or F depends on register DEV_
+                                                      SEL
+      7:0      Raw value L             -           R
+
+
+
+
+
+Page 34                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 35 ===
+AS7265x − Detailed Description
+
+
+Figure 39:
+Calibrated Value Channel R,G,A Register
+
+
+         Addr:
+                                        Calibrated Value Channel R,G,A
+ 0x17,0x016,0x15,0x014
+
+     Bit       Bit Name     Default    Access                Bit Description
+
+    31:24     CAL CHAN0_3       FF          R
+
+    23:16     CAL CHAN0_2       FF          R                                                      Channel R or J or D depends on register DEV_
+                                                       SEL
+     15:8     CAL CHAN0_1       FF          R
+
+      7:0      CAL CHAN0_0       FF          R
+
+
+Figure 40:
+Calibrated Value Channel S, H, B Register
+
+
+         Addr:
+                                         Calibrated Value Channel S,H,B
+ 0x1B,0x01A,0x19,0x018
+
+     Bit        Bit Name     Default    Access                Bit Description
+
+     31:24     CAL CHAN1_3       FF          R
+
+     23:16     CAL CHAN1_2       FF          R                                                      Channel S or I or C depends on register DEV_
+                                                       SEL
+     15:8     CAL CHAN1_1       FF          R
+
+      7:0      CAL CHAN1_0       FF          R
+
+
+Figure 41:
+Calibrated Value Channel T, I, C Register
+
+
+         Addr:
+                                          Calibrated Value Channel T,I,C
+ 0x1F,0x01E,0x1D,0x01C
+
+     Bit        Bit Name     Default    Access                Bit Description
+
+     31:24     CAL CHAN2_3       FF          R
+
+     23:16     CAL CHAN2_2       FF          R
+                                                      Channel T or G or A depends on register DEV_
+                                                       SEL
+     15:8     CAL CHAN2_1       FF          R
+
+      7:0      CAL CHAN2_0       FF          R
+
+
+
+
+
+ams Datasheet                                                                           Page 35
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 36 ===
+                                                                      AS7265x − Detailed Description
+
+
+Figure 42:
+Calibrated Value Channel U, J, D Register
+
+
+         Addr:
+                                         Calibrated Value Channel U,J,D
+  0x23,0x022,0x21,0x20
+
+     Bit       Bit Name     Default    Access                Bit Description
+
+    31:24     CAL CHAN3_3       FF          R
+
+    23:16     CAL CHAN3_2       FF          R                                                      Channel U or H or B depends on register DEV_
+                                                       SEL
+     15:8     CAL CHAN3_1       FF          R
+
+      7:0      CAL CHAN3_0       FF          R
+
+
+Figure 43:
+Calibrated Value Channel V, K, E Register
+
+
+         Addr:
+                                         Calibrated Value Channel V,K,E
+  0x27,0x026,0x25,0x24
+
+     Bit       Bit Name     Default    Access                Bit Description
+
+    31:24     CAL CHAN4_3       FF          R
+
+    23:16     CAL CHAN4_2       FF          R                                                      Channel V or K or E depends on register DEV_
+                                                       SEL
+     15:8     CAL CHAN4_1       FF          R
+
+      7:0      CAL CHAN4_0       FF          R
+
+
+Figure 44:
+Calibrated Value Channel W, L, F Register
+
+
+         Addr:
+                                         Calibrated Value Channel W,L,F
+ 0x2B,0x02A,0x29,0x28
+
+     Bit       Bit Name     Default    Access                Bit Description
+
+    31:24     CAL CHAN5_3       FF          R
+
+    23:16     CAL CHAN5_2       FF          R
+                                                      Channel W or L or F depends on register DEV_
+                                                       SEL
+     15:8     CAL CHAN5_1       FF          R
+
+      7:0      CAL CHAN5_0       FF          R
+
+
+
+
+
+Page 36                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 37 ===
+AS7265x − Detailed Description
+
+
+Figure 45:
+FW Control Register
+
+
+       Addr: 0x48                     FW Control
+
+     Bit       Bit Name     Default    Access                Bit Description
+
+     7          START                   R/W       Set bit once to configure the device update
+
+     6          STOP              W       Reset firmware update state machine
+
+                BYTES_
+     5                                    R          All 56kbytes are transferred
+            TRANSFERRED
+
+     4         LOCK                   R/W      Lock this firmware for the next start
+
+     3         SWITCH             W       Switch between both firmware
+
+     2         BANK1                     R        Set if bank 1 is active, else bank 2
+
+     1         ERROR                     R         Error occurred while firmware update
+
+     0       CHKSUM                     R      Checksum of other bank is valid
+
+
+Figure 46:
+FW Byte Count Register
+
+
+    Addr: 0x49,0x4A                  FW Byte Count
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+             FW_BYTE_
+     15:8                       0           R
+            COUNT_H
+                                                         Byte counter of transferred image
+             FW_BYTE_
+      7:0                                  R
+             COUNT_L
+
+
+Figure 47:
+FW Payload Register
+
+
+      Addr:0x4B                    FW Payload
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+      7:0    HW version H       0         R/W       Transfer of firmware byte
+
+
+
+
+
+ams Datasheet                                                                           Page 37
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 38 ===
+                                                                      AS7265x − Detailed Description
+
+
+Figure 48:
+DEV SEL Register
+
+
+      Addr: 0x4F                        DEV SEL
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+             SECOND
+     5                         0           R       Second slave Available
+                SLAVE
+
+     5        FIRST SLAVE        0           R          First slave available
+
+                                                           0x00: Select master data
+      1:0      SELECT DATA       00         R/W       0x01: Select first slave data
+                                                           0x02: Select second slave data
+
+
+Figure 49:
+COEF DATA Register
+
+
+         Addr:
+                                   COEF DATA
+  0x53,0x52,0x51,0x50
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+            COEF_DATA_
+    31:24                              R/W
+                  3
+
+            COEF_DATA_
+    23:16                              R/W
+                  2
+                                                     Data heap to read and write calibration data
+            COEF_DATA_
+     15:8                               R/W
+                  1
+
+            COEF_DATA_
+      7:0                               R/W
+                  0
+
+
+Figure 50:
+COEF READ Register
+
+
+      Addr:0x54                       COEF READ
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+                                                           Set sub addresses to read different calibration
+      7:0      COEF_READ                 R/W
+                                                        data from COEF_DATA register
+
+
+
+
+
+Page 38                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 39 ===
+AS7265x − Detailed Description
+
+
+Figure 51:
+COEF WRITE Register
+
+
+      Addr:0x55                       COEF WRITE
+
+     Bit       Bit Name    Default    Access                Bit Description
+
+                                                           Set sub addresses to write different calibration
+      7:0      COEF_WRITE                R/W      data from COEF_DATA register to persistent
+                                            memory
+
+
+                          AS72651 I2C Firmware (FW) Update Procedure
+
+                                                              • In the FW Update Control register set the Start_XFR bit to
+                                                         1.
+
+                                                              • Write 56k of data to the FW Download register starting
+                                            with the first byte in the ams file, then proceed the end of
+                                             the ams 56k file with consecutive writes.
+
+                                                              •  If desired read the FW Byte Count registers to see which
+                                            byte is expected to be written next into the FW Download
+                                                      register.
+
+                                                              • When the download file is completely written, confirm the
+                                               action by using the FW Update Control register bit XFR_
+                                          56k (should =1 if 56k has been downloaded).
+
+                                                              • In the FW Update Control register, set the Toggle bit to 1
+                                         which will reboot the AS72651 with the new FW after
+                                            checking the new FW for correct CRC. If the CRC is incorrect
+                                             the toggle bit will not change and the new FW will not be
+                                              used.
+
+Figure 52:
+Firmware Byte Count High Byte
+
+
+   Addr: 0x60/0xE0                          Control_Setup
+
+   Bit       Bit Name     Default  Access                  Bit Description
+
+    7         Start_XFR         0       R/W     Set to 1 to start firmware update
+
+    6          Kill_XFR         0       R/W     Set to 1 to stop firmware update.
+
+    5        XFR_56K         0         R       Set to 1 when 56k bytes have been downloaded.
+
+    4         Reserved                              Reserved, do not use.
+
+    3          Toggle          0       R/W     Set to 1 to toggle firmware image partition.
+
+    2:0        Reserved                              Reserved, do not use.
+
+
+
+
+
+ams Datasheet                                                                           Page 39
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 40 ===
+                                                                      AS7265x − Detailed Description
+
+
+Figure 53:
+Firmware Byte Count, High Byte Register
+
+
+   Addr: 0x61/0xE1                  Firmware Byte Count, High Byte
+
+   Bit      Bit Name    Default   Access                  Bit Description
+
+                                                  Firmware byte address to be downloaded next, High
+    7:0     FWBC_HIGH                 R
+                                                     Byte
+
+
+Figure 54:
+Firmware Byte Count, Low Byte Register
+
+
+   Addr: 0x62/0xE2                  Firmware Byte Count, Low Byte
+
+   Bit       Bit Name     Default  Access                  Bit Description
+
+                                                 Firmware byte address to be downloaded next, Low
+    7:0     FWBC_LOW                 R
+                                                    Byte
+
+
+Figure 55:
+Firmware Download Register
+
+
+   Addr: 0x63/0xE3                       Firmware Download
+
+   Bit      Bit Name    Default   Access                  Bit Description
+
+    7:0      FWLOAD                 R/W      Firmware byte to be downloaded
+
+
+
+
+
+Page 40                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 41 ===
+AS7265x − Detailed Description
+
+
+                         UART Command Interface
+
+                                                                    If selected by the I2C_ENB pin setting, the UART module imple-
+                                   ments the TX and RX signals as defined in the RS-232 / V.24
+                                        standard communication protocol. Serial flash EPROM is a re-
+                                        quired operating companion device to enable the UART com-
+                               mand interface.
+
+
+                                       Figure 56:
+                                        Flash Memory Overview
+
+
+                                          Serial Flash            Manufacturer
+
+                                           AT25SF041xx              Adesto Technologies
+
+                                          AT25DF041xx              Adesto Technologies
+
+                                        MX25L4006ExxI-12G                Macronix
+
+                                          SST25PF040C              Microchip Technology
+
+                                      W25X40CLSNIG           Winbond Electronics
+
+                                      LE25U40CMD          ON Semiconductor
+
+
+
+                                                    Note(s):
+
+                                                                1. Where xx= alternative packages.
+
+                            UART Feature List
+
+                                                              • Full duplex operation (independent serial receive and
+                                               transmit registers).
+
+                                                              • Factory set to 115.2k Baud
+
+                                                              • Supports serial frames with 8 Data Bits, no Parity and 1
+                                           Stop Bit.
+
+                                 Operation
+
+
+                                     Transmission
+
+                                                                    If data is available in the transmit FIFO, it will be moved into the
+                                      output shift register and the data will be transmitted at the
+                                        configured Baud Rate, starting with a Start Bit (logic zero) and
+                                        followed by a Stop Bit (logic one).
+
+
+                                     Reception
+
+                                        At any time, with the receiver being idle, if a falling edge of a
+                                                start bit is detected on the input, a byte will be received and
+                                         stored in the receive FIFO. The following Stop Bit will be checked
+                                           to be logic one.
+
+
+
+
+
+ams Datasheet                                                                           Page 41
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 42 ===
+                                                                      AS7265x − Detailed Description
+
+
+Figure 57:
+UART Protocol
+
+
+
+
+                                                                         Data Bits
+
+               TX               D0     D1     D2     D3     D4     D5     D6     D7                     D0
+
+                                  Start Bit                                                                        Stop Bit   Next Start
+                                                                 Tbit=1/Baude Rate
+                          Always Low                                                                    Always High
+
+
+
+             RX               D0     D1     D2     D3     D4     D5     D6     D7                      D0
+
+                                  Start Bit detected
+
+                                          After Tbit/2: Sampling of Start Bit
+                                          After Tbit: Sampling of Data
+                                                                                                           Sample Points
+
+
+
+
+
+                               AT Command Interface
+
+                                    The microprocessor interface to control the AS72651 Spectral_
+                                          ID sensor(s) is via AT Commands across the UART interface. The
+                                   AS72651 provides a text-based serial command interface bor-
+                                   rowed from the “AT Command” model used in early Hayes mo-
+                                     dems.
+
+                                          For example:
+
+
+                                     Read DATA value:              ATDATA →    <data>OK
+
+                                           Set the gain of the sensor to 1x:  ATGAIN=0→   OK
+
+
+
+                                    The AT Command Interface, shown below provides access to
+                                        the Spectral_ID engine’s control and configuration functions.
+
+
+                                       Figure 58:
+                                  AT Command Interface Block Diagram
+
+
+
+
+
+                                                                        RX
+                                                                    AT Commands             AT          Spectral_ID
+                                           MCU                        Command
+                                                                             TX         Interface       Engine
+
+                                                                                          ATAT CommandCommand InterfaceInterface
+                                                                                                 AS72651
+
+
+
+
+
+Page 42                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 43 ===
+AS7265x − Detailed Description
+
+
+                                               In the AT Commands figure below, numeric values may be spec-
+                                                  ified with no leading prefix, in which case they will be interpret-
+                                   ed as decimals, or with a leading “0x” to indicate that they are
+                                      hexadecimal numbers. The commands are loosely grouped into
+                                           functional areas. Texts appearing between angle brackets
+                                            (‘<‘and ‘>‘) are commands or response arguments. A carriage
+                                          return character, a linefeed character, or both may terminate
+                                commands and responses. Note that any command that en-
+                                        counters an error will generate the “ERROR” response shown,
+                                                for example, in the NOP command at the top of the first table,
+                                      but has been omitted elsewhere in the interest of readability
+                                   and clarity.
+
+                                          Note(s): The Figure 59 shows the complete list of all AS7265x
+                                    AT commands.
+
+
+Figure 59:
+AS7265x AT Commands
+
+
+  Commands     Direction      Description    Format    Value Range     Default
+
+                                               Status
+
+        AT              R            NOP                     -                       -                        -
+
+                                    Return the current
+                                                              <MAJOR.PATCH.
+    ATVERSW           R         software version        DEC                                              -
+                                                             BUILD>
+                               number
+
+                                     Returns the system
+                                  hardware as a HEX
+                                      value of the form               <0xPRDT>
+    ATVERHW           R        PRDTx where          HEX    PR = 40               0x4041
+                                     P=PartID and                 DT = 15
+                                    R=ChipRevision and
+                             DT= DeviceType
+
+                                 Read the current                Send three tempera-
+     ATTEMP            R         device temperature     DEC     ture values (Format:            -
+                                           in degrees Celsius                   A, B, C)
+
+                                                      < R, S, T, U, V, W, G, H,
+                                 Read all six raw vales
+     ATDATA            R                           DEC          I, J, K, L, A, B, C, D, E,            -
+                                     per device(<65535)
+                                                           F>
+
+                                 Read all six calibrated
+                                       values per device.             < R, S, T, U, V, W, G, H,
+     ATCDATA           R         Returns comma-        DEC          I, J, K, L, A, B, C, D, E,            -
+                                     separated 32-bit                F>
+                                          floating point values.
+
+
+
+
+
+ams Datasheet                                                                           Page 43
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 44 ===
+                                                                      AS7265x − Detailed Description
+
+
+  Commands     Direction      Description    Format    Value Range     Default
+
+                                              Control
+
+                                      Set sensor
+                                        integration time.
+    ATINTTIME         R/W                          DEC     1-255                  20
+                                        Integration time =
+                                   <value> * ~2.8ms.
+
+                                      Set sensor gain: 0=1x
+     ATGAIN          R/W         gain, 1=3.7x, 2=16x,     DEC     0-3                    1
+                                 3=64x
+
+                                                               0 - Disable
+                                      Enable/Disable
+     ATINTRP          R/W                          DEC    1 - Enable Interrupt       0
+                                         interrupt pin
+                                                                       pin functionality
+
+                                                                                         0: Captures bank0 (1
+                                                                            integration period)
+                                                                                         1: Captures bank1 (1
+                                                                            integration period)
+                                                                                         2: Captures bank0+
+                                      Set measurement
+    ATTCSMD         R/W                          DEC     bank1(2 integration       2
+                            mode
+                                                                          period)
+                                                                        3:Captures bank0+
+                                                              bank1 in one shot
+                                                     mode (2 integration
+                                                                          period)
+
+                                      Set the sampling
+                                           interval as an integer
+                                       multiple of the
+                                        integration time. The
+                                   <value> is an integer
+                                between [1...255].
+                            A sampling
+                                        interval=1 implies a
+     ATINTRVL         R/W       sampling rate of 1x      DEC    1…255                 1
+                                     the current
+                                        integration time.
+                            A sampling
+                                      interval=255 implies
+                                   a slow sampling rate
+                                         of 255 times the
+                                       current integration
+                                    time
+
+
+
+
+
+Page 44                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 45 ===
+AS7265x − Detailed Description
+
+
+  Commands     Direction      Description    Format    Value Range     Default
+
+                                                           BURST NUMBER:
+                                                               0 - Burst mode is
+                                  Sends a number of                 deactivated
+                                         calibrated data                   1-254 - Number of
+                                    without separate                   burst transfers
+                                      requests second                 255 - Send unlimited
+                                   parameter for the                   bursts (stops with
+     ATBURST         R/W        burst mode is          DEC    ATBURST=0)             0
+                                        optionally format:
+                                    Send: ATBURST=10,0            BURST MODE:
+                                       or ATBURST=10                 0 - Raw values
+                                     Read: ATBURST ≥                     (default, like
+                                       10,0 OK                        ATDATA)
+                                                               1 - Calibrated values
+                                                                                             (like ATCDATA)
+
+                                     Enables or disables              0 - LED off
+     ATLED0          R/W                          DEC                           1
+                                     the indication LED               1 - LED on
+
+                                     Enables or disables              0 - LED off
+     ATLED1          R/W                          DEC                           0
+                                     the driver LED                  1 - LED on
+
+                                     Enables or disables
+                                                               0 - LED off
+     ATLED2          R/W        the indication LED for    DEC                           1
+                                                               1 - LED on
+                                                      first I2C slave
+
+                                     Enables or disables
+                                                               0 - LED off
+     ATLED3          R/W        the driver LED for first    DEC                           0
+                                                               1 - LED on
+                                          I2C slave
+
+                                     Enables or disables
+                                                               0 - LED off
+     ATLED4          R/W        the indication LED for    DEC                           1
+                                                               1 - LED on
+                                  second I2C slave
+
+                                     Enables or disables
+                                                               0 - LED off
+     ATLED5          R/W        the driver LED for       DEC                           0
+                                                               1 - LED on
+                                  second I2C slave
+
+                                                                                                      [1...0] LED_IND:
+                                                           b00=1mA;
+                                                           b01=2mA;
+                                       Sets LED_IND and              b10=4mA; b11=8mA
+     ATLEDC          R/W      LED_DRV current       HEX       [5...4] LED_DRV:         0x00
+                                               (for master only)                 b00=12.5mA;
+                                                           b01=25mA;
+                                                           b10=50mA;
+                                                        b11=100mA
+
+
+
+
+
+ams Datasheet                                                                           Page 45
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 46 ===
+                                                                      AS7265x − Detailed Description
+
+
+  Commands     Direction      Description    Format    Value Range     Default
+
+                                                                                                      [1...0] LED_IND:
+                                                           b00=1mA;
+                                                           b01=2mA;
+                                       Sets LED_IND and              b10=4mA; b11=8mA
+     ATLEDD          R/W      LED_DRV current for     HEX       [5...4] LED_DRV:         0x00
+                                                      first I2C slave                    b00=12.5mA;
+                                                           b01=25mA;
+                                                           b10=50mA;
+                                                        b11=100mA
+
+                                                                                                      [1...0] LED_IND:
+                                                           b00=1mA;
+                                                           b01=2mA;
+                                       Sets LED_IND and              b10=4mA; b11=8mA
+     ATLEDE          R/W      LED_DRV current for     HEX       [5...4] LED_DRV:         0x00
+                                  second I2C slave                 b00=12.5mA;
+                                                           b01=25mA;
+                                                           b10=50mA;
+                                                        b11=100mA
+
+                                       Factory Reset. Stored
+                                       values are reset to
+      ATFRST       W          ‘Factory’ defaults.                -                       -                        -
+                                     Afterwards a software
+                                         reset is started.
+
+      ATSRST       W         Software reset                    -                       -                        -
+
+                                           Calibration Values
+
+                                    Read/Write scalar for
+                                                                               p2ram
+      ATSCLx          R/W        the raw values         DEC
+                                                                                                value
+                                             (x=0...17)
+
+                                     Firmware Update
+
+                                           Starts firmware
+                                  update process and
+     ATFWU       W                                                    -                       -                        -
+                                          transfer the bin file
+                                checksum
+
+                               Download new
+                                       firmware.
+                            Up to 7 bytes of FW
+                                 image at a time (14
+                                                        HEX STRING
+                                  hex bytes with no
+     ATFW        W                                                    -       (without 0x), max. 7            -
+                                      leading or trailing 0x).
+                                                                       bytes
+                                   Repeat command till
+                                                     all 56kBytes of
+                                     firmware are
+                                downloaded
+
+
+
+
+
+Page 46                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 47 ===
+AS7265x − Detailed Description
+
+
+  Commands     Direction      Description    Format    Value Range     Default
+
+                                         Tests the checksum
+                               on the non-active FW
+                                          partition and, if
+                                           correct, switches
+                                         active partition. This
+                                                      is a toggle and used
+                                       to toggle between
+                                     the 2 FW partitions.
+     ATFWS       W         Note: The first 5 bytes          -                       -                        -
+                                           in page 0 are not
+                                     touched. It is only a
+                                   temporary switch
+                                and must be used to
+                                   check the new
+                                     firmware whether the
+                                 communication
+                                      works!
+
+                                         This command locks
+                                     the current firmware
+                                       to starts on power
+     ATFWL        W                                                    -                       -                        -
+                                            cycles. It rewrites the
+                                                      first five bytes in
+                                    page0!
+
+                                                                               Bit0 - Checksum of
+                                                                        non-active firmware
+                                                    OK
+                                                                               Bit1 - Error occurred
+                                                                               Bit2 - Bank 1 active
+                                         This command gives
+                                                                               Bit3 - Not used
+                                      information about
+     ATFWC            R                                                     -       Bit4 - Current                     -
+                                     the current firmware
+                                                                     firmware is locked
+                                          state
+                                                                               Bit5 - 56kBytes
+                                                                             transferred
+                                                                               Bit6 - Not used
+                                                                               Bit7 - Firmware
+                                                                 update active
+
+                                   Only for backward
+                                        compatibility to
+                                    support old firmware,
+                                  update mechanism.
+                                   Always returns with
+     ATFWA       W        OK. Because of flash            -                       -                        -
+                                         devices, it is not
+                                       possible to increment
+                                     the address
+                                        separately (page
+                                      erase necessary!)
+
+
+
+
+
+ams Datasheet                                                                           Page 47
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 48 ===
+                                                                    AS7265x − Application Information
+
+
+Application Information
+
+
+
+Figure 60:
+Typical AS7265x 18-Channel Application Circuit
+
+
+
+
+
+                                                                                                                                                          3V3
+
+                                                               U3
+                                                                                                                                                                  7            +5V                              3V3                                                                                                                                                        R17
+                                                                                                                         NC
+                                                                                         17                                                                                                                                                                                  10k
+                                                                              VDD1
+                                                                                                                                                                  6                                                                                                                     CSN_EE
+                                                                                                                             CSN                        C7                                  C8                                                                                         14                                         RESN TP9                                                                                                                                           NOTE
+                                                                              VDD2                                         1u0                           100nF                                                                                                                                                                  5                                                                                                                                     SPI_MISO                                                                                                                                                        R18
+                                                                                                                                        MISO                                                                                                                                                               R18                                                                                                                                                                                                                 placed                                                                                                                                                                                                                                                                                                                - UART                                                                                                                                                                                                                                                                              (default)                D9                                               R10
+                                                                                       2                                                                                                                                                    0R                                                RESN
+                                                                           RESN                LED
+                                                                                                                                                                  4                                                                                                                                                               R18                                                                                                                                                                                                                              not                                                                                                                                                                                                                     placed                                                                                                                                                                                                                                                                                                                     -                                                                                                                                                                                                                                              I²C                                                                                                                                    SPI_MOSI
+                                                                                                                                        MOSI                                                       10k
+                                                                                         16                        GND
+                                                                     GND
+                                                                                                                                                                  3                                                                                                                                  SPI_SCK              R11                                                                                                                         GND                                                                                                                                                                             3V3
+                                                                                                                                SCK
+              200R                                                         AS72651                                                                                                                                                                  8                                                                                                                                     I2C_ENA                                            GND
+                                                                                                                                                   I2C_ENB
+                                                                                         15                                                          LED_651
+                                                                                LED_DRV
+                                                                                                                                                   TP11  TP12                                                                                                                                                                R13                                                                                                                                                                     R14                                                                                                                                                                           R15                                                                                                                                                                                R16
+                                                D11
+                                                                                         18                                                                                                                                                                        19                                                        LED_IND                                                                                                                            SLV2_RESN                                                                                                                                             SLV1_RESN                                                                                                                                                                                           10k                                                                                                                                                                                                 10k                                                                                                                                                                                                       2k2                                                                                                                                                                                                              2k2
+                                                                                        LED_IND                                                                                                                         NC                                  3V3
+                                     GRN
+                                                                                                                                      SLV2_RESN    20      SLV2_RESN
+                                                  --->  COMM_RX       11   RX/SCL_S                                            SLV1_RESN    1       SLV1_RESN
+                                                  <---  COMM_TX       12   TX/SDA_S                                            SDA_M    10     SDA                                              TP13   SDA
+                                              TP10   INT               13    INT                                                   SCL_M    9      SCL                                               TP14   SCL
+                                                   INT                    AS72651
+
+
+
+                                                               U4
+                                                                                                                                                                 7                        +5V                                       3V3
+                                                                                                                         NC
+                                                                                         17
+                                                                             VDD1
+                                                                                                                                                                 6
+                                                                                                                         NC
+                                   C10                                              C11                                                                                         14                                                                                                                                              Sensorinterface                                                                             VDD2
+                                                   1u0                                                                                                                                                                 5                              D12                                      100nF                                                                                                                         NC                                                                                                     ESP Board                                                                                      2                            LED                                                  SLV1_RESN
+                                                                           RESN
+                                                                                                                                                        3V3                                                                                                                                                                                                           J3                                                                                                                                                                 4
+                                                                                                                         NC
+                                                                                                                                                              SQT4RATHF                                                                                         16                               GND
+                                                                     GND                                                                                                                                                                                                                                  1                                                                                                                                                                 3                          R19
+                                                                                                                         NC                                                                                                                                                                                                                                  2                           200R                                                         AS72652                                                                                                                                                                                                                                  3                                                                                                                                      SDA                                                                                                                                                                 8                                             GND
+                                                                                                                         NC                                                                                                                                                                                                                                  4                                                                                                                                              SCL                                                                                         15                                                      LED_652
+                                                                               LED_DRV
+                                                                                         18    LED_IND                                             NC    19                   GND           D6 D7 D8
+                                                                                                                         NC    20
+                                                                                         11   NC                                                NC    1
+                                                                                         12   NC                                                   SDA_S    10       SDA                       GND
+                                                                                         13    INT                                                     SCL_S    9        SCL
+
+                                                                       AS72652
+
+
+                                                                                                                          Programming header
+                                                               U5                                                                                                       for FLASH
+                                                                                                                                                                 7                          +5V                                         3V3
+                                                                                                                         NC
+                                                                                                                                                                9                                                                                        17                                                                                                                                                                    3V3                                                                             VDD1
+                                                                                                                                                                 6
+                                                                                                                                                                                                                                                      8                                                                                                                         NC
+                                    C12                                               C13                                                                                        14
+                                                                                                                                                                                                                                                      7                                                                                                                                      CSN_EE                                                                             VDD2
+                                                     1u0                                                                                                                                                                 5                               D13                                        100nF
+                                                                                                                                                                                                                                                      6                                                                                                                                                        SPI_MISO                                                                                                                         NC
+                                                                                      2                             LED                                                SLV2_RESN                                                                                                                                                                                                           J2                                                                                                                                                    SPI_SCK                                                                                                                                                                                                                                                      5                                                                          RESN
+                                                                                                                                                                 4                                                                                                                                                       SPI_MOSI                                                                                                                                                                                                                                                      4                                                                                                                                                                                                                                                                                FH34S-8S-0.5SH(50)                                                                                                                         NC
+                                                                                        16                                GND                                                                                                                               RESN                                                                                                                                                                                                                                                      3                                                                     GND
+                                                                                                                                                                 3                           R23
+                                                                                                                                                                                                                                                      2                                                                                                                         NC
+                             200R
+                                                                                                                                                                                                                                                      1                                                         AS72653                                                                                                                                                                 8                                            GND
+                                                                                                                         NC
+                                                                                        15                                                    LED_653                                                                               LED_DRV                                                                                                                                                                                                                                                                                                                               10
+                                                                                        18    LED_IND                                             NC    19                               GND
+                                                                                                                         NC    20
+                                                                                        11   NC                                                NC    1
+                                                                                        12   NC                                                   SDA_S    10         SDA
+                                                                                        13    INT                                                     SCL_S    9          SCL
+
+                                                                      AS72653
+
+
+
+
+                      FLASH     3V3  C9
+                                             GND                                    Alternative programming
+                                                        1u0                                   header for FLASH (NEW)
+                           8
+                                     U6
+                                                                                                                         7427927161                         RESN                   CSN_EE            1                                           CS                                                                    600R/250mA                                                                                   VCC                                                                                                                         L1
+                                                                                                 VDD_PROG                                                 5                     SPI_MOSI
+                                                             DI                                                                                                                J4                                                 6                     SPI_SCK                                               CLK                                                                                                                      Q1                                                                                     SPI_MISO                                                 2                                                AT25SF041                     SPI_MISO                                                                                                                                 1                                                                                                                                   2                                        DO                                                                                   SPI_SCK                                                                                                              SPI_MOSI
+                                                                                                                                 3                                                                                                                                   4                                                                                                                        C17      DTC113ZUA
+                                                                           CSN_EE                                                 3                                                                                                                                 5                                                                                                                                   6      GND                                                                                                                                     100nF                                      WP
+                                                 7   HOLD   GND                                                   TC2030-NL                GND         GND
+
+
+                           4
+
+
+
+                                    GND
+
+
+
+
+
+Note(s):
+
+1. For each AS7265x device, orientation of the device aperture to any light source(s) will determine spectral content to be measured.
+  For example with the proper orientation, sensors on the AS72651 can be used to measure light from the LEDs on the AS72652 and/or
+  AS76253.
+
+2. The AS72651 is required while the AS72652 and AS72653 are both optional for a total solution of 6, 12 or 18 channels.
+
+
+
+
+Page 48                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 49 ===
+AS7265x − Package Drawings & Markings
+
+
+Package Drawings & Markings
+
+
+
+Figure 61:
+Package Drawing
+
+
+
+
+
+                               RoHS
+
+                                      Green
+
+
+
+
+
+Note(s):
+
+1. All dimensions are in millimeters.
+
+2. XXXXX = tracecode.
+
+3. Unless otherwise specified tolerances are: Angular (±.5°), Two Place Decimal (±.1), Three Place Decimal (±.05).
+
+4. Contact finish is Au.
+
+5. This package contains no lead (Pb).
+
+6. This drawing is subject to change without notice.
+
+
+
+
+
+ams Datasheet                                                                           Page 49
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 50 ===
+                                                                         AS7265x − PCB Pad Layout
+
+
+PCB Pad Layout                   Suggested PCB pad layout guidelines for the LGA device are
+                                     shown. Flash Gold is recommended as a surface finish for the
+                                        landing pads.
+
+
+                                       Figure 62:
+                               Recommended PCB Pad Layout (Top View)
+
+
+
+
+
+                                                                                      0.65                0.40
+                                                         Unit: mm
+
+
+
+                                                                                                                       0.55
+
+                                                       1
+
+
+                                                                                                                       3.85
+
+
+
+                                                       5
+
+
+
+
+                                                                                               4.05
+
+
+
+
+
+                                                    Note(s):
+
+                                                                1. Unless otherwise specified, all dimensions are in millimeters.
+
+                                                                2. Add 0.05mm all around the nominal lead width and length for the PCB pad
+                                                    land pattern.
+
+                                                                3. This drawing is subject to change without notice.
+
+
+
+
+
+Page 50                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 51 ===
+AS7265x − PCB Pad Layout
+
+
+                                               In order to prevent interference, avoid trace routing
+                                       feedthroughs with exposure directly under the AS7265x
+                                            devices. An example routing is illustrated in the Figure 63.
+
+
+                                       Figure 63:
+                                         Typical Layout Routing
+
+
+
+
+
+ams Datasheet                                                                           Page 51
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 52 ===
+                                                                         AS7265x − Mechanical Data
+
+
+Mechanical Data
+
+
+
+Figure 64:
+Tape & Reel Information
+
+
+
+
+
+Note(s):
+
+1. All dimensions in millimeters unless of otherwise stated.
+
+2. Measured from centreline of sprocket hole to centreline of pocket.
+
+3. Cumulative tolerance of 10 sprocket holes is ±0.20.
+
+4. Measured from centreline of sprocket hole to centreline of pocket.
+
+5. Other material available.
+
+
+
+
+
+Page 52                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 53 ===
+AS7265x − Soldering & Storage Information
+
+
+Soldering & Storage
+Information
+                               Soldering Information
+
+                                    The module has been tested and has demonstrated an ability
+                                           to be reflow soldered to a PCB substrate. The solder reflow pro-
+                                                         file describes the expected maximum heat exposure of compo-
+                                       nents during the solder reflow process of product on a PCB.
+                                      Temperature is measured on top of component. The compo-
+                                       nents should be limited to a maximum of three passes through
+                                                this solder reflow profile.
+
+
+Figure 65:
+Solder Reflow Profile
+
+
+                Parameter                     Reference           Device
+
+ Average temperature gradient in preheating                                                  2.5°C/s
+
+ Soak time                                                        tSOAK              2 to 3 minutes
+
+ Time above 217°C(T1)                                                       t1               Max 60s
+
+ Time above 230°C(T2)                                                       t2               Max 50s
+
+ Time above Tpeak - 10°C(T3)                                                 t3               Max 10s
+
+ Peak temperature in reflow                                         Tpeak                 260°C
+
+ Temperature gradient in cooling                                           Max -5°C/s
+
+
+Figure 66:
+Solder Reflow Profile Graph
+
+
+
+
+
+ams Datasheet                                                                           Page 53
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 54 ===
+                                                             AS7265x − Soldering & Storage Information
+
+
+                                Manufacturing Process Considerations
+
+                                    The AS72651,AS72652 and AS72653 packages are compatible
+                                        with standard reflow no-clean and cleaning processes
+                                          including aqueous, solvent or ultrasonic techniques. However,
+                                           as an open-aperture device, precautions must be taken to avoid
+                                            particulate or solvent contamination as a result of any
+                                      manufacturing processes, including pick and place, reflow,
+                                           cleaning, integration assembly and/or testing. Temporary
+                                        covering of the aperture is allowed. To avoid degradation of
+                                        accuracy or performance in the end product, care should be
+                                       taken that any temporary covering and associated
+                                           sealants/debris are thoroughly removed prior to any optical
+                                            testing or final packaging.
+
+
+                              Storage Information
+
+                                  Moisture Sensitivity
+
+                                           Optical characteristics of the device can be adversely affected
+                                       during the soldering process by the release and vaporization of
+                                       moisture that has been previously absorbed into the package.
+                                      To ensure the package contains the smallest amount of
+                                     absorbed moisture possible, each device is baked prior to being
+                                        dry packed for shipping.
+
+                                        Devices are dry packed in a sealed aluminized envelope called
+                                        a moisture-barrier bag with silica gel to protect them from
+                                     ambient moisture during shipping, handling, and storage
+                                        before use.
+
+                                          Shelf Life
+
+                                    The calculated shelf life of the device in an unopened moisture
+                                              barrier bag is 12 months from the date code on the bag when
+                                         stored under the following conditions:
+
+                                                              • Shelf Life: 12 months
+
+                                                              • Ambient Temperature: <40°C
+
+                                                              • Relative Humidity: <90%
+
+                                     Rebaking of the devices will be required if the devices exceed
+                                        the 12 month shelf life or the Humidity Indicator Card shows
+                                           that the devices were exposed to conditions beyond the
+                                         allowable moisture region.
+
+
+
+
+
+Page 54                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 55 ===
+AS7265x − Soldering & Storage Information
+
+
+                                         Floor Life
+
+                                    The module has been assigned a moisture sensitivity level of
+                                MSL 3. As a result, the floor life of devices removed from the
+                                       moisture barrier bag is 168 hours from the time the bag was
+                                     opened, provided that the devices are stored under the
+                                          following conditions:
+
+                                           Floor Life: 168 hours
+
+                                    Ambient Temperature: <30°C
+
+                                            Relative Humidity: <60%
+
+                                                                    If the floor life or the temperature/humidity conditions have
+                                   been exceeded, the devices must be rebaked prior to solder
+                                          reflow or dry packing.
+
+                                Rebaking Instructions
+
+                              When the shelf life or floor life limits have been exceeded,
+                                       rebake at 50°C for 12 hours.
+
+
+
+
+
+ams Datasheet                                                                           Page 55
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 56 ===
+                                                             AS7265x − Ordering & Contact Information
+
+
+Ordering & Contact Information
+
+
+
+Figure 67:
+Ordering Information
+
+
+   Ordering                                                                         Delivery
+               Package   Marking          Description          Delivery Form
+    Code                                                                        Quantity
+
+                                           Smart 6-Channel NIR Spectral_ID
+                                              Sensor with Electronic Shutter
+  AS72651-BLGT     20-pin LGA    AS7265                                     Tape & Reel      2000 pcs/reel
+                                        and 18-Channel AS7265x Master
+                                                   Capability
+
+                                           Smart 6-Channel NIR Spectral_ID
+  AS72652-BLGT     20-pin LGA    AS7266                                     Tape & Reel      2000 pcs/reel
+                                              Sensor with Electronic Shutter
+
+                                           Smart 6-Channel Spectral_ID
+  AS72653-BLGT     20-pin LGA    AS7267                                     Tape & Reel      2000 pcs/reel
+                                              Sensor with Electronic Shutter
+
+
+
+Note(s):
+
+1. The AS72651 is required for operation of either the AS72652 or AS72653.
+
+2. A companion flash memory is required for functionality and should be ordered from the flash memory supplier or their authorized
+  channels. See approved flash memory manufacturers in Figure 56. For latest update of the flash memory list contact regional FAE
+  support.
+
+3. AS72651 flash memory software is available from ams.
+
+
+                                    Buy our products or get free samples online at:
+                                    www.ams.com/Products
+
+                                          Technical Support is available at:
+                                      www.ams.com/Technical-Support
+
+                                         Provide feedback about this document at:
+                                   www.ams.com/Document-Feedback
+
+                                          For further information and requests, e-mail us at:
+                                    ams_sales@ams.com
+
+                                          For sales offices, distributors and representatives, please visit:
+                                    www.ams.com/Contact
+
+
+                                    Headquarters
+                                 ams AG
+                                       Tobelbader Strasse 30
+                                    8141 Premstaetten
+                                              Austria, Europe
+
+
+                                                     Tel: +43 (0) 3136 500 0
+
+                                         Website: www.ams.com
+
+
+
+
+
+Page 56                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 57 ===
+AS7265x − RoHS Compliant & ams Green Statement
+
+
+RoHS Compliant & ams Green    RoHS: The term RoHS compliant means that ams AG products
+                                                   fully comply with current RoHS directives. Our semiconductor
+Statement                                       products do not contain any chemicals for all 6 substance
+                                            categories, including the requirement that lead not exceed
+                                     0.1% by weight in homogeneous materials. Where designed to
+                                   be soldered at high temperatures, RoHS compliant products are
+                                            suitable for use in specified lead-free processes.
+
+                               ams Green (RoHS compliant and no Sb/Br): ams Green
+                                          defines that in addition to RoHS compliance, our products are
+                                             free of Bromine (Br) and Antimony (Sb) based flame retardants
+                                                (Br or Sb do not exceed 0.1% by weight in homogeneous
+                                              material).
+
+                                    Important Information: The information provided in this
+                                       statement represents ams AG knowledge and belief as of the
+                                       date that it is provided. ams AG bases its knowledge and belief
+                                  on information provided by third parties, and makes no
+                                         representation or warranty as to the accuracy of such
+                                          information. Efforts are underway to better integrate
+                                         information from third parties. ams AG has taken and continues
+                                           to take reasonable steps to provide representative and accurate
+                                         information but may not have conducted destructive testing or
+                                       chemical analysis on incoming materials and chemicals. ams AG
+                                   and ams AG suppliers consider certain information to be
+                                             proprietary, and thus CAS numbers and other limited
+                                         information may not be available for release.
+
+
+
+
+
+ams Datasheet                                                                           Page 57
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 58 ===
+                                                                   AS7265x − Copyrights & Disclaimer
+
+
+Copyrights & Disclaimer           Copyright ams AG, Tobelbader Strasse 30, 8141 Premstaetten,
+                                           Austria-Europe. Trademarks Registered. All rights reserved. The
+                                           material herein may not be reproduced, adapted, merged,
+                                             translated, stored, or used without the prior written consent of
+                                        the copyright owner.
+
+                                        Devices sold by ams AG are covered by the warranty and patent
+                                         indemnification provisions appearing in its General Terms of
+                                           Trade. ams AG makes no warranty, express, statutory, implied,
+                                           or by description regarding the information set forth herein.
+                                 ams AG reserves the right to change specifications and prices
+                                              at any time and without notice. Therefore, prior to designing
+                                                this product into a system, it is necessary to check with ams AG
+                                                for current information. This product is intended for use in
+                                      commercial applications. Applications requiring extended
+                                      temperature range, unusual environmental requirements, or
+                                       high reliability applications, such as military, medical
+                                            life-support or life-sustaining equipment are specifically not
+                                 recommended without additional processing by ams AG for
+                                     each application. This product is provided by ams AG “AS IS”
+                                   and any express or implied warranties, including, but not
+                                           limited to the implied warranties of merchantability and fitness
+                                                for a particular purpose are disclaimed.
+
+                                 ams AG shall not be liable to recipient or any third party for any
+                                     damages, including but not limited to personal injury, property
+                                    damage, loss of profits, loss of use, interruption of business or
+                                                indirect, special, incidental or consequential damages, of any
+                                             kind, in connection with or arising out of the furnishing,
+                                     performance or use of the technical data herein. No obligation
+                                           or liability to recipient or any third party shall arise or flow out
+                                             of ams AG rendering of technical or other services.
+
+
+
+
+
+Page 58                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 59 ===
+AS7265x − Document Status
+
+
+Document Status
+
+
+
+  Document Status    Product Status                      Definition
+
+                                                 Information in this datasheet is based on product ideas in
+                                               the planning phase of development. All specifications are
+      Product Preview       Pre-Development
+                                               design goals without any warranty and are subject to
+                                          change without notice
+
+                                                 Information in this datasheet is based on products in the
+                                                   design, validation or qualification phase of development.
+   Preliminary Datasheet      Pre-Production    The performance and parameters shown in this document
+                                                  are preliminary without any warranty and are subject to
+                                          change without notice
+
+                                                 Information in this datasheet is based on products in
+                                          ramp-up to full production or full production which
+        Datasheet             Production      conform to specifications in accordance with the terms of
+                                      ams AG standard warranty as given in the General Terms of
+                                               Trade
+
+                                                 Information in this datasheet is based on products which
+                                           conform to specifications in accordance with the terms of
+  Datasheet (discontinued)     Discontinued    ams AG standard warranty as given in the General Terms of
+                                                    Trade, but these products have been superseded and
+                                              should not be used for new designs
+
+
+
+
+
+ams Datasheet                                                                           Page 59
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 60 ===
+                                                                      AS7265x − Revision Information
+
+
+Revision Information
+
+
+
+  Changes from 1-03 (2017-Oct-17) to current revision 1-04 (2018-Jul-09)      Page
+
+ Updated text under General Description                                                  1
+
+ Updated text under Key Benefits & Features                                                1
+
+ Updated Figure 2 (AS7265x Chip- Set Block Diagram)                                        3
+
+ Renamed Figure 3 to “Pin Diagram of AS72651,AS72652 and AS72653 (Top View)”                 4
+
+ Updated Figure 4 (AS72651 pin description)                                                4
+
+ Added Figure 5 (AS72652 and AS72653 pin description)                                      5
+
+ Updated text under “Absolute Maximum Ratings”
+                                                                                    7
+ (replaced AS72651 with AS7265x)
+
+ Updated titles names in Figure 6,8 to AS7265x                                                  7,10
+
+ Updated title name in Figure 7 and notes under it                                           8
+
+ Updated text under Optical Characteristics                                               13
+
+ Moved Figure “AS7265x LGA Average Field of View” under “Optical Characteristics”               13
+
+ Updated Figure 14                                                                  13
+
+ Updated Figure 16                                                                  14
+
+ Updated Figure 18                                                                  16
+
+ Updated Figure 19                                                                  18
+
+ Updated title name in figure 20 and notes under it                                         18
+
+ Updated text under AS7265x 18-Channel Spectral_ID Detector Overview                       19
+
+ Updated text under AS7265x LED_IND Controls                                           22
+
+ Updated text under Interrupt Operation                                                 22
+
+ Updated text under Required Flash Memory                                              23
+
+ Updated text under I²C Feature List                                                     23
+
+ Updated I²C Virtual Register Byte Write                                                  25
+
+ Updated I²C Virtual Register Byte Read                                                  26
+
+ Updated Figure 26                                                                  28
+
+ Updated text under Detailed Register Descriptions including Figure 27 to 51                    31
+
+ Updated text under UART Command Interface                                            41
+
+ Added Figure 56(List of ams approved flash manufacturer)                                  41
+
+ Updated text under Figure 58                                                         43
+
+
+
+Page 60                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 61 ===
+AS7265x − Revision Information
+
+
+  Changes from 1-03 (2017-Oct-17) to current revision 1-04 (2018-Jul-09)      Page
+
+ Updated Figure 59 (AS7265x AT Commands) and text above it                                43
+
+ Updated Figure 60 (Typical AS7265x 18-Channel Application Circuit)                           48
+
+ Updated text under Manufacturing Process Considerations
+                                                                                  54
+ (replaced AS72651 with AS72651, AS72652,AS72653)
+
+ Updated note under Figure 67                                                        56
+
+
+
+Note(s):
+
+1. Page and figure numbers for the previous version may differ from page and figure numbers in the current revision.
+
+2. Correction of typographical errors is not explicitly mentioned.
+
+
+
+
+
+ams Datasheet                                                                           Page 61
+[v1-04] 2018-Jul-09                                                            Document Feedback
+=== AS7265x PDF PAGE 62 ===
+                                                                          AS7265x − Content Guide
+
+
+Content Guide                  1   General Description
+                                  1   Key Benefits & Features
+                                  2    Applications
+                                  3    Block Diagram
+
+                                4   Pin Assignments
+                                7   Absolute Maximum Ratings
+
+                                8    Electrical Characteristics
+                                  10  Timing Characteristics
+
+                                13  Typical Operating Characteristics
+                                  13   Optical Characteristics
+
+                                19  Detailed Description
+                                  19  AS7265x 18-Channel Spectral_ID Detector
+                                        Overview
+                                  19  Channel Data Conversion of the AS7265x
+                                           Devices
+                                  21  RC Oscillator
+                                  21  Temperature Sensor
+                                  22  Reset
+                                  22  AS7265x LED_IND Controls
+                                  22   Electronic Shutter with AS7265x LED_DRV Driver Con-
+                                                       trol
+                                  22   Interrupt Operation
+                                  23  Required Flash Memory
+                                  23   I²C Slave Interface
+                                  23   I²C Feature List
+                                  24   I²C Virtual Register Write Access
+                                  25   I²C Virtual Register Byte Write
+                                  26   I²C Virtual Register Byte Read
+                                  27  4-Byte Floating-Point (FP) Registers
+                                  28   I²C Virtual Register Set
+                                  31   Detailed Register Descriptions
+                                  39  AS72651 I2C Firmware (FW) Update Procedure
+                                  41  UART Command Interface
+                                  41  UART Feature List
+                                  41  Operation
+                                    41   Transmission
+                                    41   Reception
+                                  42  AT Command Interface
+
+                                48  Application Information
+                                49  Package Drawings & Markings
+                                50  PCB Pad Layout
+                                52  Mechanical Data
+
+                                53  Soldering & Storage Information
+                                  53  Soldering Information
+                                  54  Manufacturing Process Considerations
+                                  54  Storage Information
+                                  54  Moisture Sensitivity
+                                  55  Rebaking Instructions
+
+
+Page 62                                                                     ams Datasheet
+Document Feedback                                                                              [v1-04] 2018-Jul-09
+=== AS7265x PDF PAGE 63 ===
+AS7265x − Content Guide
+
+
+                                56  Ordering & Contact Information
+                                57  RoHS Compliant & ams Green Statement
+                                58  Copyrights & Disclaimer
+                                59  Document Status
+                                60  Revision Information
+
+
+
+
+
+ams Datasheet                                                                           Page 63
+[v1-04] 2018-Jul-09                                                            Document Feedback

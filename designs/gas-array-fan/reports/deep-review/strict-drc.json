@@ -1,0 +1,62 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T20:05:32",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Diode_SMD:Nexperia_CFP3_SOD-123W doesn't match symbol's footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 34.4,
+                        "y": 7.2
+                    },
+                    "uuid": "de335f7b-cfda-4997-ac82-0535e6184fe4"
+                }
+            ],
+            "severity": "error",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "GasArray:Fan_Wire_2P doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 31.2,
+                        "y": 7.2
+                    },
+                    "uuid": "f3cc1d14-8142-437a-8dc3-ddc5d5ea9b1e"
+                }
+            ],
+            "severity": "error",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "GasArray:XFL4020 doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 17.0,
+                        "y": 2.7
+                    },
+                    "uuid": "36f4343c-a00f-4624-bd08-c7e352ff2cc6"
+                }
+            ],
+            "severity": "error",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "gas-array.kicad_pcb",
+    "unconnected_items": [],
+    "violations": []
+}

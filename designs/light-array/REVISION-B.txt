@@ -1,0 +1,9 @@
+LIGHT ARRAY REV B - GEOMETRY REVISION
+
+The central routed opening is now 9.00 mm diameter, reduced from Rev A's 18.00 mm. Its center remains X22.5, Y22.5 mm. The board remains 45 x 45 x 1.2 mm with the same four mounting-hole centers.
+
+The seven sensor packages and eleven external LEDs form a complete wreath around the opening. All package centers are on a 22.6 mm diameter circle. Each neighboring pair of sensors has one or two LEDs between it. Elongated LED packages are oriented radially. Optical windows face forward; these placements do not imply that the optical axes tilt toward the central hole.
+
+The circuit, sensor selection, LED wavelengths, I2C addresses and host protocol are unchanged. The PCB copper has been rerouted for the new placement, and the aperture keepout, assembly drawings, placement files and mechanical models have been regenerated. Use Rev B fabrication layers, placements and models together; do not mix them with Rev A files.
+
+The Rev A release ZIP remains archived for comparison. The completed Rev B reports distinguish saved-CAD checks and protocol simulations from physical prototype tests, which remain required. The 3D files use simplified component envelopes and nominal dimensions; allow the enclosure clearances in the assembly guide.

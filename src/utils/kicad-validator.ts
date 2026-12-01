@@ -7,7 +7,9 @@
  * See KICAD_FORMAT_SPEC.md for full documentation.
  */
 
-import { v4 as uuidv4, validate as uuidValidate } from 'uuid';
+import { randomUUID as uuidv4 } from 'node:crypto';
+import { parseSExpr, atom, child, type SExpr } from './sexpr.js';
+const uuidValidate = (value: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 
 // ============================================================================
 // Types
@@ -118,8 +120,7 @@ export function isValidUUID(uuid: string): boolean {
  * Check for duplicate UUIDs in content
  */
 export function findDuplicateUUIDs(content: string): string[] {
-  const uuidRegex = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
-  const uuids = content.match(uuidRegex) || [];
+  const uuids = [...content.matchAll(/\(uuid\s+"?([0-9a-f-]{36})"?\)/gi)].map(m => m[1]);
   const seen = new Set<string>();
   const duplicates: string[] = [];
 
@@ -231,8 +232,7 @@ export function findComments(content: string): { line: number; text: string }[] 
 // ============================================================================
 
 /**
- * Find gr_rect elements on Edge.Cuts layer (invalid for board outline)
- * Board outlines MUST use gr_line segments, not gr_rect
+ * Locate rectangles on Edge.Cuts. These are valid board outlines.
  */
 export function findGrRectOnEdgeCuts(content: string): { line: number; text: string }[] {
   const results: { line: number; text: string }[] = [];
@@ -370,126 +370,30 @@ export function formatCoordinate(value: number): string {
 /**
  * Validate complete KiCad file content
  */
-export function validateKicadContent(
-  content: string,
-  fileType: 'schematic' | 'pcb' | 'project'
-): ValidationResult {
+export function validateKicadContent(content: string, fileType: 'schematic' | 'pcb'): ValidationResult {
   const errors: ValidationError[] = [];
   const warnings: ValidationWarning[] = [];
-
-  // Check for comments (ERROR - will cause parse failure)
-  const comments = findComments(content);
-  for (const comment of comments) {
-    errors.push({
-      code: 'INVALID_COMMENT',
-      message: `Line ${comment.line}: Comments are not allowed in KiCad files`,
-      line: comment.line,
-      suggestion: 'Remove the comment or use (comment ...) property in title_block',
-    });
-  }
-
-  // Check for invalid justify values (ERROR)
-  const invalidJustify = findInvalidJustify(content);
-  for (const item of invalidJustify) {
-    errors.push({
-      code: 'INVALID_JUSTIFY',
-      message: `Line ${item.line}: Invalid justify value "${item.value}"`,
-      line: item.line,
-      suggestion: `Use one of: ${VALID_JUSTIFY_VALUES.join(', ')} or omit for default`,
-    });
-  }
-
-  // Check for duplicate UUIDs (ERROR)
-  const duplicateUUIDs = findDuplicateUUIDs(content);
-  for (const uuid of duplicateUUIDs) {
-    errors.push({
-      code: 'DUPLICATE_UUID',
-      message: `Duplicate UUID found: ${uuid}`,
-      suggestion: 'Each element must have a unique UUID',
-    });
-  }
-
-  // Check for invalid UUIDs (ERROR)
-  const uuidMatches = content.match(/\(uuid\s+"([^"]+)"\)/g) || [];
-  for (const match of uuidMatches) {
-    const uuidMatch = match.match(/"([^"]+)"/);
-    if (uuidMatch && !isValidUUID(uuidMatch[1])) {
-      errors.push({
-        code: 'INVALID_UUID',
-        message: `Invalid UUID format: ${uuidMatch[1]}`,
-        suggestion: 'Use 8-4-4-4-12 hexadecimal format',
-      });
+  let root: SExpr[];
+  try { root = parseSExpr(content); }
+  catch (error) { return { valid: false, errors: [{ code: 'INVALID_SYNTAX', message: String(error) }], warnings }; }
+  if (root[0] !== (fileType === 'pcb' ? 'kicad_pcb' : 'kicad_sch')) errors.push({ code: 'MISSING_HEADER', message: 'Unexpected KiCad file root' });
+  if (!child(root, 'version')) errors.push({ code: 'MISSING_VERSION', message: 'Missing version header' });
+  const seen = new Set<string>();
+  function visit(node: SExpr[]) {
+    if (node[0] === 'uuid') {
+      const id = atom(node[1]).toLowerCase();
+      if (!isValidUUID(id)) errors.push({ code: 'INVALID_UUID', message: `Invalid UUID: ${id}` });
+      if (seen.has(id)) errors.push({ code: 'DUPLICATE_UUID', message: `Duplicate UUID: ${id}` });
+      seen.add(id);
     }
-  }
-
-  // Check for invalid layer names (WARNING for schematic, ERROR for PCB)
-  const layerMatches = content.match(/\(layer\s+"([^"]+)"\)/g) || [];
-  for (const match of layerMatches) {
-    const layerMatch = match.match(/"([^"]+)"/);
-    if (layerMatch && !isValidLayer(layerMatch[1])) {
-      const suggestion = suggestLayerName(layerMatch[1]);
-      if (fileType === 'pcb') {
-        errors.push({
-          code: 'INVALID_LAYER',
-          message: `Invalid layer name: "${layerMatch[1]}"`,
-          suggestion: suggestion ? `Did you mean "${suggestion}"?` : `Valid layers: F.Cu, B.Cu, F.SilkS, etc.`,
-        });
-      } else {
-        warnings.push({
-          code: 'INVALID_LAYER',
-          message: `Possibly invalid layer name: "${layerMatch[1]}"`,
-        });
-      }
+    if (node[0] === 'justify') for (const value of node.slice(1).map(atom)) {
+      if (!isValidJustify(value)) errors.push({ code: 'INVALID_JUSTIFY', message: `Invalid justification: ${value}` });
     }
+    // KiCad itself is authoritative for version-specific layer and shape syntax.
+    for (const value of node) if (Array.isArray(value)) visit(value);
   }
-
-  // Check version header exists
-  if (fileType === 'schematic' && !content.includes('(kicad_sch')) {
-    errors.push({
-      code: 'MISSING_HEADER',
-      message: 'Missing schematic header (kicad_sch)',
-      suggestion: 'File must start with (kicad_sch (version ...) ...)',
-    });
-  }
-
-  if (fileType === 'pcb' && !content.includes('(kicad_pcb')) {
-    errors.push({
-      code: 'MISSING_HEADER',
-      message: 'Missing PCB header (kicad_pcb)',
-      suggestion: 'File must start with (kicad_pcb (version ...) ...)',
-    });
-  }
-
-  // PCB-specific checks
-  if (fileType === 'pcb') {
-    // Check for gr_rect on Edge.Cuts (ERROR - board outline must use gr_line)
-    const grRectOnEdgeCuts = findGrRectOnEdgeCuts(content);
-    for (const item of grRectOnEdgeCuts) {
-      errors.push({
-        code: 'INVALID_BOARD_OUTLINE',
-        message: `Line ${item.line}: gr_rect on Edge.Cuts is not valid for board outlines`,
-        line: item.line,
-        suggestion: 'Use gr_line segments to define board outline, not gr_rect',
-      });
-    }
-
-    // Check for fp_rect/fp_circle without fill parameter (ERROR)
-    const missingFill = findMissingFillParameter(content);
-    for (const item of missingFill) {
-      errors.push({
-        code: 'MISSING_FILL_PARAMETER',
-        message: `Line ${item.line}: ${item.element} is missing required (fill) parameter`,
-        line: item.line,
-        suggestion: 'Add (fill none) or (fill solid) to the element',
-      });
-    }
-  }
-
-  return {
-    valid: errors.length === 0,
-    errors,
-    warnings,
-  };
+  visit(root);
+  return { valid: errors.length === 0, errors, warnings };
 }
 
 // ============================================================================
@@ -617,7 +521,7 @@ export function buildVia(
 
 /**
  * Build board outline (Edge.Cuts rectangle)
- * NOTE: Board outlines MUST use gr_line segments, NOT gr_rect!
+ * Straight segments form a closed rectangular outline.
  */
 export function buildBoardOutline(
   width: number,

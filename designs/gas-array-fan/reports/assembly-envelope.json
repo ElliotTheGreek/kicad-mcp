@@ -1,0 +1,44 @@
+{
+  "stl": {
+    "triangles": 16850,
+    "bounds_mm": [
+      [
+        0.0,
+        -14.0,
+        -2.185
+      ],
+      [
+        40.0,
+        0.0,
+        3.955
+      ]
+    ],
+    "extents_mm": [
+      40.0,
+      14.0,
+      6.140000000000001
+    ],
+    "finite": true,
+    "consistent_winding": true,
+    "watertight": false
+  },
+  "step": {
+    "valid_shape": true,
+    "bounds_mm": [
+      -1e-07,
+      -14.0000001,
+      -2.1850001000000003,
+      40.0000001,
+      1e-07,
+      3.9550001000000004
+    ]
+  },
+  "intended_use": "Assembly visualization and mechanical planning; STL contains separate touching/overlapping solids, not a single printable enclosure. STEP is preferred for CAD. ENS160 and L1 use simplified nominal envelopes. No cables, screws or fan included.",
+  "source_pcb_sha256": "a935477d7ea6345abf96a5e63be890c5b732d6f49999fa0f8712b43d5536726c",
+  "files_sha256": {
+    "gas-array-assembly.stl": "9a31f6cc3a65b6785bc1279722948195d24afe46ef61b4c8b10447c02c362f4e",
+    "gas-array.step": "2fc79bdd818916eb1b93d35b54ee543f181741fc17c53d4ac0aba031c483b71a"
+  },
+  "sgp_model_orientation_verified": true,
+  "sgp_model_note": "Shared manufacturer SGP4x envelope has cosmetic SGP40 lettering; BOM device remains SGP41-D-R4."
+}

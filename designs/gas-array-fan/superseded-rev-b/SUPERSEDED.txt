@@ -1,0 +1,3 @@
+Historical Rev B archives, previously emailed on 30 Nov 2026. DO NOT FABRICATE.
+Use the Rev C archives in the parent directory. See ../DEEP-REVIEW.txt.
+Original archive bytes are preserved for traceability.

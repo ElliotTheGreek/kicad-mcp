@@ -1,0 +1,227 @@
+[
+  {
+    "References": "C1 C2 C3 C4 C5 C6 C7 C8 C12 C13 C17 C22",
+    "Quantity": 12,
+    "Value": "100nF",
+    "Manufacturer": "Murata",
+    "MPN": "GRM155R71C104KA88D",
+    "Specification": "0402; 16V; X7R; +/-10%",
+    "Source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en"
+  },
+  {
+    "References": "C11 C15 C18 C19 C23",
+    "Quantity": 5,
+    "Value": "10uF",
+    "Manufacturer": "Murata",
+    "MPN": "GRM21BR61C106KE15L",
+    "Specification": "0805; 16V; X5R; +/-10%",
+    "Source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en"
+  },
+  {
+    "References": "C9 C10 C14",
+    "Quantity": 3,
+    "Value": "4.7uF",
+    "Manufacturer": "Murata",
+    "MPN": "GRM188R61C475KE11D",
+    "Specification": "0603; 16V; X5R; +/-10%",
+    "Source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en"
+  },
+  {
+    "References": "C16 C20 C21",
+    "Quantity": 3,
+    "Value": "22uF",
+    "Manufacturer": "Murata",
+    "MPN": "GRM21BR61A226ME51K",
+    "Specification": "0805; 10V; X5R; +/-20%",
+    "Source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en"
+  },
+  {
+    "References": "R1",
+    "Quantity": 1,
+    "Value": "4.7 ohm",
+    "Manufacturer": "Vishay",
+    "MPN": "CRCW04024R70FKED",
+    "Specification": "0402; +/-1%; 100ppm/K; standard power 0.063W",
+    "Source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+  },
+  {
+    "References": "R2",
+    "Quantity": 1,
+    "Value": "100 kohm",
+    "Manufacturer": "Vishay",
+    "MPN": "CRCW0402100KFKED",
+    "Specification": "0402; +/-1%; 100ppm/K; standard power 0.063W",
+    "Source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+  },
+  {
+    "References": "R3",
+    "Quantity": 1,
+    "Value": "39.2 kohm",
+    "Manufacturer": "Vishay",
+    "MPN": "CRCW040239K2FKED",
+    "Specification": "0402; +/-1%; 100ppm/K; standard power 0.063W",
+    "Source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+  },
+  {
+    "References": "R4 R5 R6 R11 R15",
+    "Quantity": 5,
+    "Value": "10 kohm",
+    "Manufacturer": "Vishay",
+    "MPN": "CRCW040210K0FKED",
+    "Specification": "0402; +/-1%; 100ppm/K; standard power 0.063W",
+    "Source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+  },
+  {
+    "References": "R7 R8",
+    "Quantity": 2,
+    "Value": "4.7 kohm",
+    "Manufacturer": "Vishay",
+    "MPN": "CRCW04024K70FKED",
+    "Specification": "0402; +/-1%; 100ppm/K; standard power 0.063W",
+    "Source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+  },
+  {
+    "References": "U1 U2 U3",
+    "Quantity": 3,
+    "Value": "BME688",
+    "Manufacturer": "Bosch Sensortec",
+    "MPN": "0273017016",
+    "Specification": "3x3mm LGA8; verify BME688 production variant 0x01",
+    "Source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme688-ds000.pdf"
+  },
+  {
+    "References": "U4",
+    "Quantity": 1,
+    "Value": "SGP41",
+    "Manufacturer": "Sensirion",
+    "MPN": "SGP41-D-R4",
+    "Specification": "DFN6 plus exposed die pad; VOC and NOx",
+    "Source": "https://admin.sensirion.com/media/documents/5FE8673C/61E96F50/Sensirion_Gas_Sensors_Datasheet_SGP41.pdf"
+  },
+  {
+    "References": "U5",
+    "Quantity": 1,
+    "Value": "ENS160",
+    "Manufacturer": "ScioSense",
+    "MPN": "ENS160-BGLT",
+    "Specification": "3x3mm LGA9; VDD 1.8V",
+    "Source": "https://www.sciosense.com/wp-content/uploads/2023/12/ENS160-Datasheet.pdf"
+  },
+  {
+    "References": "U6",
+    "Quantity": 1,
+    "Value": "BME690",
+    "Manufacturer": "Bosch Sensortec",
+    "MPN": "0273017048",
+    "Specification": "3x3mm LGA8; verify BME690 production variant 0x02",
+    "Source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme690-ds001.pdf"
+  },
+  {
+    "References": "U7",
+    "Quantity": 1,
+    "Value": "LTC4316",
+    "Manufacturer": "Analog Devices",
+    "MPN": "LTC4316CDD#PBF",
+    "Specification": "DFN10 plus EP; commercial 0 to 70C grade",
+    "Source": "https://www.analog.com/media/en/technical-documentation/data-sheets/4316fa.pdf"
+  },
+  {
+    "References": "U8",
+    "Quantity": 1,
+    "Value": "1.8V LDO",
+    "Manufacturer": "Diodes Incorporated",
+    "MPN": "AP2112K-1.8TRG1",
+    "Specification": "SOT25; fixed 1.8V; 600mA",
+    "Source": "https://www.diodes.com/datasheet/download/AP2112.pdf"
+  },
+  {
+    "References": "J1 J2",
+    "Quantity": 2,
+    "Value": "Qwiic socket",
+    "Manufacturer": "JST",
+    "MPN": "SM04B-SRSS-TB(LF)(SN)",
+    "Specification": "4 contacts; 1.00mm pitch; horizontal side entry",
+    "Source": "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+  },
+  {
+    "References": "R9 R10",
+    "Quantity": 2,
+    "Value": "1 kohm",
+    "Manufacturer": "Vishay",
+    "MPN": "CRCW04021K00FKED",
+    "Specification": "0402; 1%; 0.063W; enable pulldowns",
+    "Source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+  },
+  {
+    "References": "R12",
+    "Quantity": 1,
+    "Value": "37.4 kohm",
+    "Manufacturer": "Vishay",
+    "MPN": "CRCW040237K4FKED",
+    "Specification": "0402; 1%; current-limit setting; do not substitute value",
+    "Source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+  },
+  {
+    "References": "R13",
+    "Quantity": 1,
+    "Value": "73.2 kohm",
+    "Manufacturer": "Vishay",
+    "MPN": "TNPW040273K2BEED",
+    "Specification": "0402; 0.1%; 25ppm/K; boost feedback upper",
+    "Source": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+  },
+  {
+    "References": "R14",
+    "Quantity": 1,
+    "Value": "10 kohm",
+    "Manufacturer": "Vishay",
+    "MPN": "TNPW040210K0BEED",
+    "Specification": "0402; 0.1%; 25ppm/K; boost feedback lower",
+    "Source": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+  },
+  {
+    "References": "U9",
+    "Quantity": 1,
+    "Value": "I2C GPIO",
+    "Manufacturer": "Texas Instruments",
+    "MPN": "TCA9536DGKR",
+    "Specification": "VSSOP8 DGK; fixed 7-bit address 0x41",
+    "Source": "https://www.ti.com/lit/ds/symlink/tca9536.pdf"
+  },
+  {
+    "References": "U10",
+    "Quantity": 1,
+    "Value": "Latched input protection",
+    "Manufacturer": "Texas Instruments",
+    "MPN": "TPS2553DBVR-1",
+    "Specification": "SOT23-6 DBV; MUST be -1 latch-off variant",
+    "Source": "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
+  },
+  {
+    "References": "U11",
+    "Quantity": 1,
+    "Value": "5 V boost",
+    "Manufacturer": "Texas Instruments",
+    "MPN": "TPS61023DRLR",
+    "Specification": "SOT563 DRL; true output disconnect",
+    "Source": "https://www.ti.com/lit/ds/symlink/tps61023.pdf"
+  },
+  {
+    "References": "L1",
+    "Quantity": 1,
+    "Value": "1 uH",
+    "Manufacturer": "Coilcraft",
+    "MPN": "XFL4020-102MEC",
+    "Specification": "4x4x2.1mm max-height; shielded; 4.5A Isat at 10% drop; short terminal pin2 to SW",
+    "Source": "https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf"
+  },
+  {
+    "References": "D1",
+    "Quantity": 1,
+    "Value": "Schottky clamp",
+    "Manufacturer": "Nexperia",
+    "MPN": "PMEG2010ER,115",
+    "Specification": "SOD123W/CFP3; 20V 1A; K=1 to +5V, A=2 to GND",
+    "Source": "https://assets.nexperia.com/documents/data-sheet/PMEG2010ER.pdf"
+  }
+]

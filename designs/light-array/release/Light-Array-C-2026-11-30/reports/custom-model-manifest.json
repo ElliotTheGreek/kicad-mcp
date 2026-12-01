@@ -1,0 +1,98 @@
+[
+  {
+    "file": "AS7343-envelope.step",
+    "references": [
+      "U4"
+    ],
+    "width_mm": 2,
+    "depth_mm": 3.1,
+    "height_mm": 1,
+    "type": "simplified nominal envelope"
+  },
+  {
+    "file": "AS7265x-envelope.step",
+    "references": [
+      "U1",
+      "U2",
+      "U3"
+    ],
+    "width_mm": 4.7,
+    "depth_mm": 4.5,
+    "height_mm": 2.5,
+    "type": "simplified nominal envelope"
+  },
+  {
+    "file": "LTR390-envelope.step",
+    "references": [
+      "U5"
+    ],
+    "width_mm": 2,
+    "depth_mm": 2,
+    "height_mm": 1,
+    "type": "simplified nominal envelope"
+  },
+  {
+    "file": "VCNL4040-envelope.step",
+    "references": [
+      "U6"
+    ],
+    "width_mm": 2,
+    "depth_mm": 4,
+    "height_mm": 1.1,
+    "type": "simplified nominal envelope"
+  },
+  {
+    "file": "InGaAs-envelope.step",
+    "references": [
+      "PD1"
+    ],
+    "width_mm": 3,
+    "depth_mm": 3,
+    "height_mm": 1.5,
+    "type": "simplified nominal envelope"
+  },
+  {
+    "file": "VLMU1610-envelope.step",
+    "references": [
+      "D1"
+    ],
+    "width_mm": 1.6,
+    "depth_mm": 1.6,
+    "height_mm": 1.4,
+    "type": "simplified nominal envelope"
+  },
+  {
+    "file": "VLMU3100-envelope.step",
+    "references": [
+      "D2"
+    ],
+    "width_mm": 3.5,
+    "depth_mm": 2.8,
+    "height_mm": 1.9,
+    "type": "simplified nominal envelope"
+  },
+  {
+    "file": "Marktech1206-envelope.step",
+    "references": [
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10"
+    ],
+    "width_mm": 3.2,
+    "depth_mm": 1.6,
+    "height_mm": 1.2,
+    "type": "simplified nominal envelope"
+  },
+  {
+    "file": "Marktech1650-envelope.step",
+    "references": [
+      "D11"
+    ],
+    "width_mm": 3.5,
+    "depth_mm": 2.7,
+    "height_mm": 1.9,
+    "type": "simplified nominal envelope"
+  }
+]

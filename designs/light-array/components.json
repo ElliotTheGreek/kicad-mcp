@@ -1,0 +1,747 @@
+[
+  {
+    "reference": "U1",
+    "symbol": "AS72651_Gen2",
+    "value": "AS72651",
+    "footprint": "LightArray:AS7265x_LGA20_4.7x4.5mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C1",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C2",
+    "symbol": "capacitor",
+    "value": "1uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "U2",
+    "symbol": "AS7265x_Slave",
+    "value": "AS72652",
+    "footprint": "LightArray:AS7265x_LGA20_4.7x4.5mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C3",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C4",
+    "symbol": "capacitor",
+    "value": "1uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "U3",
+    "symbol": "AS7265x_Slave",
+    "value": "AS72653",
+    "footprint": "LightArray:AS7265x_LGA20_4.7x4.5mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C5",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C6",
+    "symbol": "capacitor",
+    "value": "1uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R1",
+    "symbol": "resistor",
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R2",
+    "symbol": "resistor",
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R3",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R4",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R5",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "U4",
+    "symbol": "AS7343",
+    "value": "AS7343-DLGM",
+    "footprint": "Package_LGA:AMS_OLGA-8_2x3.1mm_P0.8mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C7",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "U5",
+    "symbol": "LTR390",
+    "value": "LTR-390UV-01",
+    "footprint": "LightArray:LTR390_ChipLED6_2x2mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C8",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "U6",
+    "symbol": "VCNL4040",
+    "value": "VCNL4040M3OE",
+    "footprint": "LightArray:VCNL4040_2x4mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R6",
+    "symbol": "resistor",
+    "value": "10",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C9",
+    "symbol": "capacitor",
+    "value": "1uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C10",
+    "symbol": "capacitor",
+    "value": "10uF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "#FLG1",
+    "symbol": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "U7",
+    "symbol": "Flash_SPI",
+    "value": "SST25PF040C-40I/SN",
+    "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C11",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R7",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "J5",
+    "symbol": "Connector_Generic:Conn_02x04_Odd_Even",
+    "value": "SPI_3V3_PROGRAM",
+    "footprint": "Connector_PinHeader_1.27mm:PinHeader_2x04_P1.27mm_Vertical",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "U8",
+    "symbol": "TLC59116_RHB",
+    "value": "TLC59116IRHBR",
+    "footprint": "Package_DFN_QFN:Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C12",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R8",
+    "symbol": "resistor",
+    "value": "1.69k 1%",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R9",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D1",
+    "symbol": "Device:LED",
+    "value": "VLMU1610-365-135",
+    "footprint": "LightArray:VLMU1610_1.6x1.6mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D2",
+    "symbol": "Device:LED",
+    "value": "VLMU3100-GS08",
+    "footprint": "LightArray:VLMU3100_A1K2",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D3",
+    "symbol": "Device:LED",
+    "value": "VLMW1300-GS08",
+    "footprint": "LightArray:VLMW1300",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D4",
+    "symbol": "Device:LED",
+    "value": "VSMY1850X01",
+    "footprint": "LightArray:VSMY18_19",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D5",
+    "symbol": "Device:LED",
+    "value": "VSMY1940X01",
+    "footprint": "LightArray:VSMY18_19",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D6",
+    "symbol": "Device:LED",
+    "value": "MTSM5010-199-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D7",
+    "symbol": "Device:LED",
+    "value": "MTSM0012-194-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D8",
+    "symbol": "Device:LED",
+    "value": "MTSM0013-194-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D9",
+    "symbol": "Device:LED",
+    "value": "MTSM6014-194-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D10",
+    "symbol": "Device:LED",
+    "value": "MTSM5015-194-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "D11",
+    "symbol": "Device:LED",
+    "value": "MTSM5116MT2-BK",
+    "footprint": "LightArray:LED_PLCC2_3.5x2.8mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "J3",
+    "symbol": "LED_Power",
+    "value": "5V_LED_INPUT",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "J4",
+    "symbol": "Connector_Generic:Conn_01x02",
+    "value": "LID_INTERLOCK",
+    "footprint": "Connector_PinHeader_1.27mm:PinHeader_1x02_P1.27mm_Vertical",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "#FLG2",
+    "symbol": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "C13",
+    "symbol": "capacitor",
+    "value": "10uF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C14",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "PD1",
+    "symbol": "InGaAs",
+    "value": "MTSM1346SMF1-100",
+    "footprint": "LightArray:MTSM1346SMF1_3x3mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "U9",
+    "symbol": "OPA2320",
+    "value": "OPA2320AIDGKR",
+    "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R10",
+    "symbol": "resistor",
+    "value": "100k 0.1%",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C15",
+    "symbol": "capacitor",
+    "value": "100pF C0G",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R11",
+    "symbol": "resistor",
+    "value": "10k 0.1%",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R12",
+    "symbol": "resistor",
+    "value": "10k 0.1%",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C16",
+    "symbol": "capacitor",
+    "value": "1uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R13",
+    "symbol": "resistor",
+    "value": "10",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C17",
+    "symbol": "capacitor",
+    "value": "4.7uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C18",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "#FLG3",
+    "symbol": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "U10",
+    "symbol": "ADS1115",
+    "value": "ADS1115IDGSR",
+    "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R14",
+    "symbol": "resistor",
+    "value": "100",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R15",
+    "symbol": "resistor",
+    "value": "100",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C19",
+    "symbol": "capacitor",
+    "value": "10nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C20",
+    "symbol": "capacitor",
+    "value": "10nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C21",
+    "symbol": "capacitor",
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R16",
+    "symbol": "resistor",
+    "value": "100k 1%",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R17",
+    "symbol": "resistor",
+    "value": "100k 1%",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C22",
+    "symbol": "capacitor",
+    "value": "10nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "U11",
+    "symbol": "Regulator_Linear:AP2112K-1.8",
+    "value": "AP2112K-1.8TRG1",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C23",
+    "symbol": "capacitor",
+    "value": "4.7uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C24",
+    "symbol": "capacitor",
+    "value": "4.7uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R18",
+    "symbol": "resistor",
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R19",
+    "symbol": "resistor",
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R20",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "J1",
+    "symbol": "Qwiic_Source",
+    "value": "QWIIC_3V3",
+    "footprint": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "J2",
+    "symbol": "Qwiic_Chain",
+    "value": "QWIIC_3V3",
+    "footprint": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C25",
+    "symbol": "capacitor",
+    "value": "22uF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "JP1",
+    "symbol": "Jumper:SolderJumper_2_Bridged",
+    "value": "I2C_PULLUPS",
+    "footprint": "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "R21",
+    "symbol": "resistor",
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R22",
+    "symbol": "resistor",
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R23",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R24",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R25",
+    "symbol": "resistor",
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "TP1",
+    "symbol": "Connector:TestPoint",
+    "value": "V3V3",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP2",
+    "symbol": "Connector:TestPoint",
+    "value": "GND",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP3",
+    "symbol": "Connector:TestPoint",
+    "value": "V1V8",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP4",
+    "symbol": "Connector:TestPoint",
+    "value": "VREF",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP5",
+    "symbol": "Connector:TestPoint",
+    "value": "TIA_OUT",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP6",
+    "symbol": "Connector:TestPoint",
+    "value": "SDA",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP7",
+    "symbol": "Connector:TestPoint",
+    "value": "SCL",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP8",
+    "symbol": "Connector:TestPoint",
+    "value": "TRIAD_INT",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP9",
+    "symbol": "Connector:TestPoint",
+    "value": "AS7343_INT",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP10",
+    "symbol": "Connector:TestPoint",
+    "value": "UV_INT",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP11",
+    "symbol": "Connector:TestPoint",
+    "value": "VCNL_INT",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP12",
+    "symbol": "Connector:TestPoint",
+    "value": "LED_RESET",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP13",
+    "symbol": "Connector:TestPoint",
+    "value": "ADC_RDY",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "TP14",
+    "symbol": "Connector:TestPoint",
+    "value": "V5_LED",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "H1",
+    "symbol": "Mechanical:MountingHole",
+    "value": "M1.6",
+    "footprint": "LightArray:MountingHole_1.8mm_M1.6",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "H2",
+    "symbol": "Mechanical:MountingHole",
+    "value": "M1.6",
+    "footprint": "LightArray:MountingHole_1.8mm_M1.6",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "H3",
+    "symbol": "Mechanical:MountingHole",
+    "value": "M1.6",
+    "footprint": "LightArray:MountingHole_1.8mm_M1.6",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "H4",
+    "symbol": "Mechanical:MountingHole",
+    "value": "M1.6",
+    "footprint": "LightArray:MountingHole_1.8mm_M1.6",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "H5",
+    "symbol": "Mechanical:MountingHole",
+    "value": "18mm CENTER OPENING",
+    "footprint": "LightArray:OpticalOpening_D18mm",
+    "exclude_from_bom": true
+  },
+  {
+    "reference": "U12",
+    "symbol": "PCA9306",
+    "value": "PCA9306DCTR",
+    "footprint": "LightArray:TI_DCT0008A_SSOP8",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R26",
+    "symbol": "resistor",
+    "value": "200k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "R27",
+    "symbol": "resistor",
+    "value": "1.5k 1%",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C26",
+    "symbol": "capacitor",
+    "value": "100pF C0G",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C27",
+    "symbol": "capacitor",
+    "value": "1uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  },
+  {
+    "reference": "C28",
+    "symbol": "capacitor",
+    "value": "4.7uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "exclude_from_bom": false
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "name": "export_dsn",
+    "arguments": {
+      "pcbPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\hardware\\gas-array.kicad_pcb",
+      "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\gas-array.dsn"
+    },
+    "result": {
+      "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\gas-array.dsn",
+      "bytes": 71853
+    }
+  },
+  {
+    "name": "auto_route_board",
+    "arguments": {
+      "pcbPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\hardware\\gas-array.kicad_pcb",
+      "dsnPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\gas-array.dsn",
+      "maxPasses": 50,
+      "timeoutMs": 300000,
+      "fanout": false,
+      "optimize": false
+    },
+    "result": {
+      "id": "4296e526-1041-499c-a992-35abf6504ae0",
+      "status": "running",
+      "phase": "routing",
+      "startedAt": "2026-12-01T01:15:27.491Z",
+      "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\gas-array-4296e526-1041-499c-a992-35abf6504ae0.ses",
+      "log": "",
+      "jobId": "4296e526-1041-499c-a992-35abf6504ae0",
+      "backend": "local",
+      "nextStep": "Poll get_routing_status for result and DRC"
+    }
+  },
+  {
+    "name": "get_routing_status",
+    "arguments": {
+      "jobId": "4296e526-1041-499c-a992-35abf6504ae0"
+    },
+    "result": {
+      "id": "4296e526-1041-499c-a992-35abf6504ae0",
+      "status": "completed",
+      "phase": "checking",
+      "startedAt": "2026-12-01T01:15:27.491Z",
+      "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\gas-array-4296e526-1041-499c-a992-35abf6504ae0.ses",
+      "log": "2026-11-30 20:15:27.536 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)\r\n2026-11-30 20:15:27.538 INFO   Hardware: 16 CPU cores, 23675 MB RAM\r\n2026-11-30 20:15:27.570 INFO   Using the KiCad project 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\hardware\\gas-array.kicad_pro': minimum track width 200.0 um, minimum connection width not set: default neck width is 200.0 um (unless overridden).\r\n2026-11-30 20:15:27.577 INFO   Using the 4 copper zones of the KiCad board 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\hardware\\gas-array.kicad_pcb'.\r\n2026-11-30 20:15:27.822 INFO   [CB7672\\D53025] Loading board file 'gas-array.dsn'...\r\n2026-11-30 20:15:27.854 INFO   [CB7672\\D53025] KiCad project: no automatic narrowing below the minimum track width of 200.0 um.\r\n2026-11-30 20:15:27.855 INFO   [CB7672\\D53025] KiCad board 'gas-array.kicad_pcb': zone clearance and minimum width applied to 0 of 0 planes, pad connection to 187 pads.\r\n2026-11-30 20:15:27.855 INFO   [CB7672\\D53025] KiCad board 'gas-array.kicad_pcb': 1 copper drawings and text characters without net inserted as 1 obstacles (1 of them touching a pin, a trace or a via, an obstacle for the other nets only).\r\n2026-11-30 20:15:27.856 INFO   Applied drill-hole clearance override: 250.0 um (2500 board units), 16 hole keepouts reclassified.\r\n2026-11-30 20:15:27.856 INFO   [CB7672\\D53025] Job 'CB7672\\D53025' started at 2026-12-01T01:15:27.856511Z.\r\n2026-11-30 20:15:27.872 INFO   [CB7672\\D53025] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.\r\n2026-11-30 20:15:27.889 INFO   [CB7672\\D53025] Auto-routing stage started on board 'bb250ae3172a6923f94a19ec56dc5047' with baseline score 76.77 for 146 unrouted items.\r\n2026-11-30 20:15:30.092 INFO   [CB7672\\D53025] Auto-routing pass #1 on board 'bb250ae3172a6923f94a19ec56dc5047' was completed in 2.19 seconds with score 797.98 (25 unrouted and 0 violations).\r\n2026-11-30 20:15:31.993 INFO   [CB7672\\D53025] Auto-routing pass #2 on board '6910c00a9125d34c93c92d509507240b' was completed in 1.89 seconds with score 862.63 (17 unrouted and 0 violations).\r\n2026-11-30 20:15:34.601 INFO   [CB7672\\D53025] Auto-routing pass #3 on board 'fae3d0280b7abd84f9237a3c2e12b06e' was completed in 2.57 seconds with score 838.38 (20 unrouted and 0 violations).\r\n2026-11-30 20:15:37.273 INFO   [CB7672\\D53025] Auto-routing pass #4 on board '9d8c070f3a72dfc6a774fb2b933fe80f' was completed in 2.65 seconds with score 935.35 (8 unrouted and 0 violations).\r\n2026-11-30 20:15:39.144 INFO   [CB7672\\D53025] Auto-routing pass #5 on board '800871c692a658f236a348ac90d0441a' was completed in 1.84 seconds with score 886.87 (14 unrouted and 0 violations).\r\n2026-11-30 20:15:41.089 INFO   [CB7672\\D53025] Auto-routing pass #6 on board 'aba0d0d5a1606ca9a4f616c7b9797478' was completed in 1.92 seconds with score 951.52 (6 unrouted and 0 violations).\r\n2026-11-30 20:15:43.266 INFO   [CB7672\\D53025] Auto-routing pass #7 on board 'd2c0476f99e6f97ac3e4240f3f599341' was completed in 2.16 seconds with score 951.52 (6 unrouted and 0 violations).\r\n2026-11-30 20:15:44.208 INFO   [CB7672\\D53025] Auto-routing pass #8 on board 'd2c0476f99e6f97ac3e4240f3f599341' was completed in 0.92 seconds with score 951.52 (6 unrouted and 0 violations).\r\n2026-11-30 20:15:45.643 INFO   [CB7672\\D53025] Auto-routing pass #9 on board 'd2c0476f99e6f97ac3e4240f3f599341' was completed in 1.43 seconds with score 943.43 (7 unrouted and 0 violations).\r\n2026-11-30 20:15:46.783 INFO   [CB7672\\D53025] Auto-routing pass #10 on board 'e0281446533166b562c58cc762c1f6ef' was completed in 1.11 seconds with score 951.52 (6 unrouted and 0 violations).\r\n2026-11-30 20:15:46.790 INFO   [CB7672\\D53025] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 6 remaining connection(s).\r\n2026-11-30 20:15:48.093 INFO   [CB7672\\D53025] Auto-routing pass #11 on board 'd94a7daac8c2294f93a47f8212d987e8' was completed in 1.28 seconds with score 911.11 (11 unrouted and 0 violations).\r\n2026-11-30 20:15:49.626 INFO   [CB7672\\D53025] Auto-routing pass #12 on board '570d913a29b8efcd51bfc8001c8e1f05' was completed in 1.52 seconds with score 951.52 (6 unrouted and 0 violations).\r\n2026-11-30 20:15:50.732 INFO   [CB7672\\D53025] Auto-routing pass #13 on board 'ee0e83a50d320ffcde539e4f304fd8c1' was completed in 1.08 seconds with score 983.84 (2 unrouted and 0 violations).\r\n2026-11-30 20:15:51.212 INFO   [CB7672\\D53025] Auto-routing pass #14 on board '851cb8a8e1d0edff067687a4f114e283' was completed in 0.44 seconds with score 991.92 (1 unrouted and 0 violations).\r\n2026-11-30 20:15:51.271 INFO   [CB7672\\D53025] Auto-routing pass #15 on board '030e3645b9c77131bea14c5499b098a0' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 0 violations).\r\n2026-11-30 20:15:51.302 INFO   [CB7672\\D53025] Auto-routing pass #16 on board 'ff61593eda39824d482fb39fa16132ce' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations).\r\n2026-11-30 20:15:51.348 INFO   [CB7672\\D53025] Auto-routing stage completed: started with 146 unrouted nets, completed in 23.46 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 106.1 MB peak heap usage.\r\n2026-11-30 20:15:51.351 INFO   [CB7672\\D53025] Job 'CB7672\\D53025' finished with state: COMPLETED (elapsed: 23.50 seconds, finished at UTC: 2026-12-01T01:15:51.351815700Z).\r\n2026-11-30 20:15:51.391 INFO   Saving output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\gas-array-4296e526-1041-499c-a992-35abf6504ae0.ses' (SES)...\r\n2026-11-30 20:15:51.392 INFO   Successfully saved output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\gas-array-4296e526-1041-499c-a992-35abf6504ae0.ses' (43864 bytes).\r\n",
+      "imported": true,
+      "validation": {
+        "passed": false,
+        "summary": {
+          "errors": 1,
+          "warnings": 3,
+          "total": 4
+        },
+        "violations": [
+          {
+            "description": "Hole clearance violation (pad clearance 0.9000 mm; actual 0.5659 mm)",
+            "items": [
+              {
+                "description": "Track [/SCL] on B.Cu, length 3.5408 mm",
+                "pos": {
+                  "x": 33.7855,
+                  "y": 12.7
+                },
+                "uuid": "c68b5af7-30ff-462e-9476-6586f53d9322"
+              },
+              {
+                "description": "NPTH pad of H4",
+                "pos": {
+                  "x": 36.4,
+                  "y": 12.3
+                },
+                "uuid": "1c84904a-f3c7-4a86-a94d-8119b3cfb3e8"
+              }
+            ],
+            "severity": "error",
+            "type": "hole_clearance",
+            "category": "violations"
+          },
+          {
+            "description": "Track has unconnected end",
+            "items": [
+              {
+                "description": "Track [/V3V3] on F.Cu, length 0.8125 mm",
+                "pos": {
+                  "x": 28.4,
+                  "y": 11.1875
+                },
+                "uuid": "46ee3fad-a47b-4054-919f-c77cc982fcd3"
+              }
+            ],
+            "severity": "warning",
+            "type": "track_dangling",
+            "category": "violations"
+          },
+          {
+            "description": "Track has unconnected end",
+            "items": [
+              {
+                "description": "Track [/V1V8] on F.Cu, length 0.0001 mm",
+                "pos": {
+                  "x": 26.1899,
+                  "y": 11.1888
+                },
+                "uuid": "2fae3841-ceae-4b53-84fa-05b32bb1bbf9"
+              }
+            ],
+            "severity": "warning",
+            "type": "track_dangling",
+            "category": "violations"
+          },
+          {
+            "description": "Track has unconnected end",
+            "items": [
+              {
+                "description": "Track [/FAN_5V] on B.Cu, length 2.0124 mm",
+                "pos": {
+                  "x": 18.95,
+                  "y": 4.6763
+                },
+                "uuid": "1514ea91-c0d7-43aa-8a4d-e578d728619d"
+              }
+            ],
+            "severity": "warning",
+            "type": "track_dangling",
+            "category": "violations"
+          }
+        ],
+        "stale": false,
+        "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\hardware\\gas-array_drc.json",
+        "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\reports\\deep-review\\revised\\hardware\\gas-array.kicad_pcb",
+        "schematicParityChecked": true,
+        "stdout": "Found 4 violations\r\nFound 0 unconnected items\r\nFound 0 schematic parity issues\r\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/gas-array-fan/reports/deep-review/revised/hardware/gas-array_drc.json\r\n"
+      },
+      "completedAt": "2026-12-01T01:15:56.866Z"
+    }
+  }
+]

@@ -1,0 +1,457 @@
+{
+  "id": "f924e884-87fe-4657-bb3e-dfedbb31e123",
+  "status": "completed",
+  "phase": "checking",
+  "startedAt": "2026-11-30T22:17:53.728Z",
+  "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\.mcp-routing\\light-array-f924e884-87fe-4657-bb3e-dfedbb31e123.ses",
+  "log": " at 2026-11-30T22:17:54.187743600Z.\r\n2026-11-30 17:17:54.242 WARN   Design Warning: Board has 1 pre-existing clearance violation(s) in the loaded design (before routing):\r\n  - 1 unfixable violation(s) (cannot be resolved by Freerouting):\r\n      * 1 other unfixable clearance violations:\r\n          - ObstacleArea#7 [net /GND] <-> ObstacleArea#792 [net /V3V3]\r\n  - 0 potentially fixable violations\r\nNotice: Freerouting does not modify component placement, board outlines, or fixed items.\r\nResolving these 1 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).\r\n2026-11-30 17:17:54.255 INFO   [628B8C\\89EAAD] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.\r\n2026-11-30 17:17:54.287 INFO   [628B8C\\89EAAD] Auto-routing stage started on board '2c9ceaf085bd7cab4d7e2fe8f05ed7f6' with baseline score 199.13 for 162 unrouted items.\r\n2026-11-30 17:18:03.526 INFO   [628B8C\\89EAAD] Auto-routing pass #1 on board '2c9ceaf085bd7cab4d7e2fe8f05ed7f6' was completed in 9.22 seconds with score 855.70 (25 unrouted and 1 violation).\r\n2026-11-30 17:18:11.127 INFO   [628B8C\\89EAAD] Auto-routing pass #2 on board '9102a01c8f7136c252fb376147a4846a' was completed in 7.57 seconds with score 896.10 (18 unrouted and 1 violation).\r\n2026-11-30 17:18:16.488 INFO   [628B8C\\89EAAD] Auto-routing pass #3 on board 'e0b78a4d6b30b65794ae6846b1d8b599' was completed in 5.33 seconds with score 924.96 (13 unrouted and 1 violation).\r\n2026-11-30 17:18:22.206 INFO   [628B8C\\89EAAD] Auto-routing pass #4 on board '4b3ebac3f80ac848560f41b093792f91' was completed in 5.69 seconds with score 953.82 (8 unrouted and 1 violation).\r\n2026-11-30 17:18:27.270 INFO   [628B8C\\89EAAD] Auto-routing pass #5 on board 'cbe33f981c32832c59413557e70b76e2' was completed in 5.03 seconds with score 948.05 (9 unrouted and 1 violation).\r\n2026-11-30 17:18:33.937 INFO   [628B8C\\89EAAD] Auto-routing pass #6 on board '3be72bc2f22f2cb6e2ca92fc372c9aa4' was completed in 6.63 seconds with score 959.60 (7 unrouted and 1 violation).\r\n2026-11-30 17:18:39.391 INFO   [628B8C\\89EAAD] Auto-routing pass #7 on board 'e82eee1e9787dbb4984241d6106de6c7' was completed in 5.41 seconds with score 953.82 (8 unrouted and 1 violation).\r\n2026-11-30 17:18:44.622 INFO   [628B8C\\89EAAD] Auto-routing pass #8 on board 'e18e3e131c19dda13f726a91423312c7' was completed in 5.22 seconds with score 959.60 (7 unrouted and 1 violation).\r\n2026-11-30 17:18:49.807 INFO   [628B8C\\89EAAD] Auto-routing pass #9 on board '4b87b31035294a23d2b0a09c9865b958' was completed in 5.14 seconds with score 965.37 (6 unrouted and 1 violation).\r\n2026-11-30 17:18:54.885 INFO   [628B8C\\89EAAD] Auto-routing pass #10 on board '4006fa317de587bd28f970a3a621cf02' was completed in 4.98 seconds with score 965.37 (6 unrouted and 1 violation).\r\n2026-11-30 17:18:59.011 INFO   [628B8C\\89EAAD] Auto-routing pass #11 on board '60be305210ac1297c6c0a1ab4ea29e2c' was completed in 4.10 seconds with score 965.37 (6 unrouted and 1 violation).\r\n2026-11-30 17:19:04.634 INFO   [628B8C\\89EAAD] Auto-routing pass #12 on board '4006fa317de587bd28f970a3a621cf02' was completed in 5.59 seconds with score 965.37 (6 unrouted and 1 violation).\r\n2026-11-30 17:19:09.205 INFO   [628B8C\\89EAAD] Auto-routing pass #13 on board '4006fa317de587bd28f970a3a621cf02' was completed in 4.56 seconds with score 965.37 (6 unrouted and 1 violation).\r\n2026-11-30 17:19:13.930 INFO   [628B8C\\89EAAD] Auto-routing pass #14 on board '4d2b40d2e620780c9431a055fa7e8069' was completed in 4.70 seconds with score 965.37 (6 unrouted and 1 violation).\r\n2026-11-30 17:19:14.004 INFO   [628B8C\\89EAAD] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 6 remaining connection(s).\r\n2026-11-30 17:19:21.093 INFO   [628B8C\\89EAAD] Auto-routing pass #15 on board 'd69a33b6b63652f66d0c1accac7d7e87' was completed in 7.06 seconds with score 959.60 (7 unrouted and 1 violation).\r\n2026-11-30 17:19:26.855 INFO   [628B8C\\89EAAD] Auto-routing pass #16 on board '45bd22003533a78ea1918b6f8589c719' was completed in 5.73 seconds with score 965.37 (6 unrouted and 1 violation).\r\n2026-11-30 17:19:32.365 INFO   [628B8C\\89EAAD] Auto-routing pass #17 on board 'ef774cdb4ee83d3ca15fa6243c865f4c' was completed in 5.49 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:19:36.804 INFO   [628B8C\\89EAAD] Auto-routing pass #18 on board 'b82316519b42093cc068fdd7a44ffd50' was completed in 4.41 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:19:42.144 INFO   [628B8C\\89EAAD] Auto-routing pass #19 on board 'fff2673d4cd337607218be2cbc67cc16' was completed in 5.27 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:19:46.941 INFO   [628B8C\\89EAAD] Auto-routing pass #20 on board 'b82316519b42093cc068fdd7a44ffd50' was completed in 4.77 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:19:51.941 INFO   [628B8C\\89EAAD] Auto-routing pass #21 on board 'b82316519b42093cc068fdd7a44ffd50' was completed in 4.99 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:19:57.091 INFO   [628B8C\\89EAAD] Auto-routing pass #22 on board '0b8cf11a1ab4d5a25f576d0a369016fa' was completed in 5.11 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:19:57.181 INFO   [628B8C\\89EAAD] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 5 remaining connection(s).\r\n2026-11-30 17:20:04.256 INFO   [628B8C\\89EAAD] Auto-routing pass #23 on board 'c772b93d9f26248c84b04714b533a086' was completed in 7.05 seconds with score 965.37 (6 unrouted and 1 violation).\r\n2026-11-30 17:20:08.356 INFO   [628B8C\\89EAAD] Auto-routing pass #24 on board '727a27df1625a63e50faf69e58391711' was completed in 4.07 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:11.439 INFO   [628B8C\\89EAAD] Auto-routing pass #25 on board 'a154b6ba58607b3d233b7a9e721174ae' was completed in 3.05 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:14.799 INFO   [628B8C\\89EAAD] Auto-routing pass #26 on board '3e8a0d3669a8181f03bada7e749b5faa' was completed in 3.33 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:17.467 INFO   [628B8C\\89EAAD] Auto-routing pass #27 on board 'fe83ba50c483f1bd34ee277fb57e552e' was completed in 2.64 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:19.685 INFO   [628B8C\\89EAAD] Auto-routing pass #28 on board '9e08e3f7813e95214fa751c852a321c8' was completed in 2.19 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:21.302 INFO   [628B8C\\89EAAD] Auto-routing pass #29 on board '3d140011b2c0a3a200bf984fc9e20df3' was completed in 1.59 seconds with score 976.91 (4 unrouted and 1 violation).\r\n2026-11-30 17:20:23.746 INFO   [628B8C\\89EAAD] Auto-routing pass #30 on board 'a8f559ace5723573226965946f75208f' was completed in 2.42 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:20:26.898 INFO   [628B8C\\89EAAD] Auto-routing pass #31 on board '01aeaa8f7afb8acbe2e0fe8052afe12d' was completed in 3.12 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:20:28.890 INFO   [628B8C\\89EAAD] Auto-routing pass #32 on board 'a154b6ba58607b3d233b7a9e721174ae' was completed in 1.96 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:32.140 INFO   [628B8C\\89EAAD] Auto-routing pass #33 on board 'a154b6ba58607b3d233b7a9e721174ae' was completed in 3.24 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:35.776 INFO   [628B8C\\89EAAD] Auto-routing pass #34 on board 'a24f72fb0ab34fe94b61c729ac8ffa72' was completed in 3.58 seconds with score 976.91 (4 unrouted and 1 violation).\r\n2026-11-30 17:20:35.792 INFO   [628B8C\\89EAAD] The router's best score (982.68) has not improved by more than 0.5 points since pass #24. Stopping the auto-router after 34 passes (3 items still unconnected).\nThe following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):\n  Net '/LED_405nm' (1 unrouted connection):\n    - U8-4  ->  D2-1\n  Net '/LED_1460nm' (1 unrouted connection):\n    - U8-14  ->  D9-1\n  Net '/LED_1550nm' (1 unrouted connection):\n    - U8-15  ->  D10-1\n  Net '/LED_1200nm' (1 unrouted connection):\n    - U8-10  ->  D7-1\r\n2026-11-30 17:20:35.960 INFO   [628B8C\\89EAAD] Routing fallback: the default configuration stopped at stagnation with 3 unrouted, 0 new violations (1 total), score 982.68; trying 0 alternative strategies, then continuing the best board.\r\n2026-11-30 17:20:35.982 INFO   [628B8C\\89EAAD] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.\r\n2026-11-30 17:20:36.047 INFO   [628B8C\\89EAAD] Auto-routing stage started on board 'a154b6ba58607b3d233b7a9e721174ae' with baseline score 982.68 for 3 unrouted items.\r\n2026-11-30 17:20:39.869 INFO   [628B8C\\89EAAD] Auto-routing pass #1 [continue] on board 'a154b6ba58607b3d233b7a9e721174ae' was completed in 3.80 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:43.178 INFO   [628B8C\\89EAAD] Auto-routing pass #2 [continue] on board 'bfcde0495201ada60a7b580928df44f7' was completed in 3.28 seconds with score 976.91 (4 unrouted and 1 violation).\r\n2026-11-30 17:20:46.330 INFO   [628B8C\\89EAAD] Auto-routing pass #3 [continue] on board '1d1b51711d5f54f8d6224a3889ff78df' was completed in 3.13 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:48.640 INFO   [628B8C\\89EAAD] Auto-routing pass #4 [continue] on board 'f4101fe19a2fce9b3346fcb543d9be8c' was completed in 2.28 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:51.555 INFO   [628B8C\\89EAAD] Auto-routing pass #5 [continue] on board '22e60440c8fabfaef3135f77f72d5b54' was completed in 2.88 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:53.341 INFO   [628B8C\\89EAAD] Auto-routing pass #6 [continue] on board 'd5a4f61d3cc1142ee90dbc4828277308' was completed in 1.75 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:20:55.927 INFO   [628B8C\\89EAAD] Auto-routing pass #7 [continue] on board '1bd18cb65b7d9af3ec266c0e1c2b5575' was completed in 2.55 seconds with score 976.91 (4 unrouted and 1 violation).\r\n2026-11-30 17:20:57.613 INFO   [628B8C\\89EAAD] Auto-routing pass #8 [continue] on board 'b22cd6a5dca29091943361d30524e53f' was completed in 1.65 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:00.593 INFO   [628B8C\\89EAAD] Auto-routing pass #9 [continue] on board 'd275b1175b27d4ec301ab5138a46dd6c' was completed in 2.95 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:03.493 INFO   [628B8C\\89EAAD] Auto-routing pass #10 [continue] on board '6b0ecf0e7b259fc72d8a83010e908a77' was completed in 2.87 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:03.874 INFO   [628B8C\\89EAAD] Auto-routing pass #11 [continue] on board 'd7856ecb9f7a025184ec49b00e6b4676' was completed in 0.34 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:03.964 INFO   [628B8C\\89EAAD] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 3 remaining connection(s).\r\n2026-11-30 17:21:07.733 INFO   [628B8C\\89EAAD] Auto-routing pass #12 [continue] on board 'a154b6ba58607b3d233b7a9e721174ae' was completed in 3.76 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:10.375 INFO   [628B8C\\89EAAD] Auto-routing pass #13 [continue] on board 'a154b6ba58607b3d233b7a9e721174ae' was completed in 2.63 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:12.624 INFO   [628B8C\\89EAAD] Auto-routing pass #14 [continue] on board '6d2a4a3d60805286e85e919107dae720' was completed in 2.22 seconds with score 976.91 (4 unrouted and 1 violation).\r\n2026-11-30 17:21:12.722 INFO   [628B8C\\89EAAD] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 4 remaining connection(s).\r\n2026-11-30 17:21:17.244 INFO   [628B8C\\89EAAD] Auto-routing pass #15 [continue] on board 'c0fc72895cb99bf5ebcfcdd9f86d7008' was completed in 4.49 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 17:21:19.263 INFO   [628B8C\\89EAAD] Auto-routing pass #16 [continue] on board 'a154b6ba58607b3d233b7a9e721174ae' was completed in 1.99 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:22.141 INFO   [628B8C\\89EAAD] Auto-routing pass #17 [continue] on board 'a154b6ba58607b3d233b7a9e721174ae' was completed in 2.87 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:25.074 INFO   [628B8C\\89EAAD] Auto-routing pass #18 [continue] on board '75f7768bf5c54f13fd994f139bf2d8e4' was completed in 2.89 seconds with score 982.68 (3 unrouted and 1 violation).\r\n2026-11-30 17:21:25.091 INFO   [628B8C\\89EAAD] The router's best score (982.68) has not improved by more than 0.5 points since pass #8. Stopping the auto-router after 18 passes (3 items still unconnected).\nThe following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):\n  Net '/LED_405nm' (1 unrouted connection):\n    - U8-4  ->  D2-1\n  Net '/LED_1460nm' (1 unrouted connection):\n    - D9-1  ->  U8-14\n  Net '/LED_1200nm' (1 unrouted connection):\n    - D7-1  ->  U8-10\r\n2026-11-30 17:21:25.141 INFO   [628B8C\\89EAAD] Routing fallback continuation 'continue': 3 unrouted, 0 new violations (1 total), score 982.68 after stagnation.\r\n2026-11-30 17:21:25.141 INFO   [628B8C\\89EAAD] Routing fallback: stopping residual continuations after 'continue' did not improve the incumbent.\r\n2026-11-30 17:21:25.141 INFO   [628B8C\\89EAAD] Routing fallback chose 'default': 3 unrouted, 0 new violations (1 total), score 982.68.\r\n2026-11-30 17:21:25.163 INFO   [628B8C\\89EAAD] Auto-routing stage completed: started with 162 unrouted nets, completed in 210.89 seconds, final score: 982.68 (3 unrouted and 1 violation), using 0.00 total CPU seconds, 0.00 GB total allocated, and 304.5 MB peak heap usage.\r\n2026-11-30 17:21:25.192 INFO   [628B8C\\89EAAD] Optimization stage started on board 'a154b6ba58607b3d233b7a9e721174ae'. Baseline router score: 982.68, optimizer score: 524.25, incomplete connections: 3, clearance violations: 1.\r\n2026-11-30 17:22:14.160 INFO   [628B8C\\89EAAD] Optimizer pass #1 on board 'e565a36c1ce326a93b415f3e51eb6b92' was completed in 48.92 seconds with the score of 532.72 (3 unrouted and 1 violation).\r\n2026-11-30 17:22:14.186 INFO   [628B8C\\89EAAD] Optimizer pass #1: optimizer score 524.25 -> 532.72 (IMPROVED, 1.6158%), router score: 982.68, incomplete connections: 3, clearance violations: 1.\r\n2026-11-30 17:22:14.186 INFO   [628B8C\\89EAAD] Stopping optimizer because the improvement in this pass (1.6158%) is below the threshold (2.50%).\r\n2026-11-30 17:22:14.211 INFO   [628B8C\\89EAAD] Step slide: 0 of 0 tried moves kept in 0 passes, trace length 1159.30 -> 1159.30 mm, bends 393 -> 393, vias 134 -> 134, incomplete connections 3 -> 3, clearance violations 1 -> 1, in 0.02 seconds using 0.02 CPU seconds.\r\n2026-11-30 17:22:14.239 INFO   [628B8C\\89EAAD] Optimization stage completed:. Baseline router score: 982.68, baseline optimizer score: 524.25, final router score: 982.68, final optimizer score: 532.72, completed in 49.04 seconds, using 90.97 total CPU seconds, 49.69 GB total allocated, and 187.6 MB peak heap usage.\r\n2026-11-30 17:22:14.243 INFO   [628B8C\\89EAAD] Job '628B8C\\89EAAD' finished with state: COMPLETED (elapsed: 4 minutes 20.06 seconds, finished at UTC: 2026-11-30T22:22:14.243060900Z).\r\n2026-11-30 17:22:14.259 INFO   Saving output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\.mcp-routing\\light-array-f924e884-87fe-4657-bb3e-dfedbb31e123.ses' (SES)...\r\n2026-11-30 17:22:14.260 INFO   Successfully saved output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\.mcp-routing\\light-array-f924e884-87fe-4657-bb3e-dfedbb31e123.ses' (53820 bytes).\r\n",
+  "imported": true,
+  "validation": {
+    "passed": false,
+    "summary": {
+      "errors": 18,
+      "warnings": 0,
+      "total": 18
+    },
+    "violations": [
+      {
+        "description": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1543 mm)",
+        "items": [
+          {
+            "description": "Circle of H5 on Edge.Cuts",
+            "pos": {
+              "x": 22.5,
+              "y": 22.5
+            },
+            "uuid": "8eed1b65-c50a-444f-89aa-bbf8e3b18d16"
+          },
+          {
+            "description": "Track [/V1V8] on In2.Cu, length 14.9388 mm",
+            "pos": {
+              "x": 29.3077,
+              "y": 13.2457
+            },
+            "uuid": "3bc90071-09ac-4804-997b-3e8d797a2fa2"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1937 mm)",
+        "items": [
+          {
+            "description": "Circle of H5 on Edge.Cuts",
+            "pos": {
+              "x": 22.5,
+              "y": 22.5
+            },
+            "uuid": "8eed1b65-c50a-444f-89aa-bbf8e3b18d16"
+          },
+          {
+            "description": "Track [/SCL_1V8] on In1.Cu, length 7.6573 mm",
+            "pos": {
+              "x": 18.6963,
+              "y": 13.2063
+            },
+            "uuid": "31020791-53d8-4901-adc2-8ab836eaea4e"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1965 mm)",
+        "items": [
+          {
+            "description": "Circle of H5 on Edge.Cuts",
+            "pos": {
+              "x": 22.5,
+              "y": 22.5
+            },
+            "uuid": "8eed1b65-c50a-444f-89aa-bbf8e3b18d16"
+          },
+          {
+            "description": "Track [/SCL_1V8] on In1.Cu, length 6.9356 mm",
+            "pos": {
+              "x": 26.3536,
+              "y": 13.2063
+            },
+            "uuid": "9e0bc0f5-4823-4aa8-8d56-d3ebc62650c3"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1613 mm)",
+        "items": [
+          {
+            "description": "Circle of H5 on Edge.Cuts",
+            "pos": {
+              "x": 22.5,
+              "y": 22.5
+            },
+            "uuid": "8eed1b65-c50a-444f-89aa-bbf8e3b18d16"
+          },
+          {
+            "description": "Track [/SCL_1V8] on In1.Cu, length 6.8531 mm",
+            "pos": {
+              "x": 13.8504,
+              "y": 18.0522
+            },
+            "uuid": "e0cd1628-90b8-4f07-a559-aad8eacbe444"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1921 mm)",
+        "items": [
+          {
+            "description": "Circle of H5 on Edge.Cuts",
+            "pos": {
+              "x": 22.5,
+              "y": 22.5
+            },
+            "uuid": "8eed1b65-c50a-444f-89aa-bbf8e3b18d16"
+          },
+          {
+            "description": "Track [/SDA_1V8] on F.Cu, length 12.3353 mm",
+            "pos": {
+              "x": 31.0416,
+              "y": 13.2079
+            },
+            "uuid": "9b7cdfe0-ec89-4e24-96e8-8c938537174e"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.2231 mm)",
+        "items": [
+          {
+            "description": "Circle of H5 on Edge.Cuts",
+            "pos": {
+              "x": 22.5,
+              "y": 22.5
+            },
+            "uuid": "8eed1b65-c50a-444f-89aa-bbf8e3b18d16"
+          },
+          {
+            "description": "Track [/LED_365nm] on In2.Cu, length 13.4923 mm",
+            "pos": {
+              "x": 14.7128,
+              "y": 31.8231
+            },
+            "uuid": "061764ba-719f-418a-945c-90beacc32bf1"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1844 mm)",
+        "items": [
+          {
+            "description": "Circle of H5 on Edge.Cuts",
+            "pos": {
+              "x": 22.5,
+              "y": 22.5
+            },
+            "uuid": "8eed1b65-c50a-444f-89aa-bbf8e3b18d16"
+          },
+          {
+            "description": "Track [/LED_White] on In1.Cu, length 18.2520 mm",
+            "pos": {
+              "x": 31.7844,
+              "y": 27.5082
+            },
+            "uuid": "2c59c974-17dc-4409-a69c-63233fa99949"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 2 [/GND] of R17 on B.Cu",
+            "pos": {
+              "x": 8.26,
+              "y": 39
+            },
+            "uuid": "a0ac63d6-30bd-49b0-982f-3a133144ff35"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 1 [/GND] of U10 on B.Cu",
+            "pos": {
+              "x": 11.9,
+              "y": 40
+            },
+            "uuid": "7222949f-3a95-4bbf-8c6b-1f2dec5899e1"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 2 [/GND] of U11 on B.Cu",
+            "pos": {
+              "x": 6.5,
+              "y": 28.1375
+            },
+            "uuid": "6931b051-53bf-4c0b-b9ca-64c1abd2ca72"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; 2 spokes connected to isolated island)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "PTH pad 6 [/GND] of J5",
+            "pos": {
+              "x": 5.27,
+              "y": 6.46
+            },
+            "uuid": "65b80dcc-678c-4742-85f3-634653f6b5b0"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 2 [/GND] of C18 on B.Cu",
+            "pos": {
+              "x": 24.43,
+              "y": 36.6
+            },
+            "uuid": "23e8ec5f-cab9-45b8-b6b4-f87da10e1511"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 7 [/GND] of U8 on B.Cu",
+            "pos": {
+              "x": 32.5625,
+              "y": 32.75
+            },
+            "uuid": "59fae28f-07a6-429e-86a2-dcc3cfa04072"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 32 [/GND] of U8 on B.Cu",
+            "pos": {
+              "x": 33.25,
+              "y": 36.4375
+            },
+            "uuid": "bf2d4406-f57c-4762-812b-0458cf6c1676"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 2 [/GND] of R8 on B.Cu",
+            "pos": {
+              "x": 34.31,
+              "y": 38.3
+            },
+            "uuid": "62ab6e9b-f788-473a-bf27-e1cab49051d7"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 1 [/LED_405nm] of D2 on F.Cu",
+            "pos": {
+              "x": 9.35,
+              "y": 5
+            },
+            "uuid": "f059bca2-d574-4f1f-a30d-1b2a6c32944c"
+          },
+          {
+            "description": "Pad 4 [/LED_405nm] of U8 on B.Cu",
+            "pos": {
+              "x": 32.5625,
+              "y": 34.25
+            },
+            "uuid": "afeedca6-e915-4bd7-99a8-d50bd830406a"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items",
+        "category": "unconnected_items"
+      },
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 1 [/LED_1460nm] of D9 on F.Cu",
+            "pos": {
+              "x": 25,
+              "y": 40
+            },
+            "uuid": "0dcf2fb6-e673-481f-a195-cafb180d3463"
+          },
+          {
+            "description": "Pad 14 [/LED_1460nm] of U8 on B.Cu",
+            "pos": {
+              "x": 35.75,
+              "y": 31.5625
+            },
+            "uuid": "168d0d2c-c7aa-4452-b90e-8e3f3549f2c0"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items",
+        "category": "unconnected_items"
+      },
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 10 [/LED_1200nm] of U8 on B.Cu",
+            "pos": {
+              "x": 33.75,
+              "y": 31.5625
+            },
+            "uuid": "cf902c8c-a9b8-4207-9b1f-4d18496880bc"
+          },
+          {
+            "description": "Pad 1 [/LED_1200nm] of D7 on F.Cu",
+            "pos": {
+              "x": 37,
+              "y": 30.5
+            },
+            "uuid": "5170936a-d73c-460c-a541-45299a87b9d7"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items",
+        "category": "unconnected_items"
+      }
+    ],
+    "stale": false,
+    "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array_drc.json",
+    "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb",
+    "schematicParityChecked": true,
+    "stdout": "Found 15 violations\r\nFound 3 unconnected items\r\nFound 0 schematic parity issues\r\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/light-array/hardware/light-array_drc.json\r\n"
+  },
+  "completedAt": "2026-11-30T22:22:19.354Z"
+}

@@ -4,6 +4,14 @@
 
 import { ToolExecutionContext } from '../../types/mcp.js';
 import { logger } from '../../utils/logger.js';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { existsSync } from 'node:fs';
+import { getConfig, getKiCadCliPath, isNexarConfigured } from '../../config.js';
+import { getKiCadClient } from '../../integrations/kicad/ipc-client.js';
+import { pcbFileCommand } from '../../integrations/kicad/file-client.js';
+import { summarizeReport, fingerprintInputs } from '../../integrations/kicad/cli.js';
+import { localRouterPath } from '../../integrations/freerouting/local.js';
 
 export interface ResourceDefinition {
   uri: string;
@@ -92,263 +100,58 @@ export class ResourceRegistry {
 // Create and export the registry instance
 export const resourceRegistry = new ResourceRegistry();
 
-// =============================================================================
-// Register resources
-// =============================================================================
-
-resourceRegistry.register(
-  {
-    uri: 'kicad://server/status',
-    name: 'Server Status',
-    description: 'Current status of the KiCad MCP server',
-    mimeType: 'application/json',
-  },
-  async (_uri, context) => {
-    return {
-      uri: 'kicad://server/status',
-      mimeType: 'application/json',
-      text: JSON.stringify({
-        connected: context.kicadConnected,
-        projectPath: context.projectPath || null,
-        sessionId: context.sessionId || null,
-        version: '1.0.0',
-      }, null, 2),
-    };
+function registerJson(uri: string, name: string, description: string, read: (context: ToolExecutionContext) => Promise<unknown>) {
+  resourceRegistry.register({ uri, name, description, mimeType: 'application/json' }, async (_uri, context) => ({ uri, mimeType: 'application/json', text: JSON.stringify(await read(context), null, 2) }));
+}
+function basePath(context: ToolExecutionContext): string {
+  if (!context.projectPath) throw new Error('No active project. Use open_project or connect_to_kicad.');
+  return path.resolve(context.projectPath).replace(/\.kicad_(pro|pcb|sch)$/i, '');
+}
+registerJson('kicad://server/status', 'Server Status', 'Live server connection and project state', async context => ({
+  connected: getKiCadClient().isConnected(), projectPath: context.projectPath || null, sessionId: context.sessionId || null, version: '1.0.0',
+}));
+registerJson('kicad://project/current/info', 'Current Project Info', 'Actual project paths and metadata', async context => {
+  const base = basePath(context);
+  const projectPath = base + '.kicad_pro';
+  const metadata = existsSync(projectPath) ? JSON.parse(await fs.readFile(projectPath, 'utf8')) : null;
+  return { name: path.basename(base), projectPath, schematicPath: base + '.kicad_sch', boardPath: base + '.kicad_pcb', metadata };
+});
+registerJson('kicad://project/current/board', 'Board Properties', 'Actual board dimensions and item counts', async context => context.kicadConnected
+  ? getKiCadClient().getBoardInfo() : pcbFileCommand('inspect_pcb', { pcbPath: basePath(context) + '.kicad_pcb' }));
+registerJson('kicad://project/current/components', 'Component List', 'Actual footprint and pad data', async context => {
+  const components = context.kicadConnected ? await getKiCadClient().getComponents() : (await pcbFileCommand<{ components: unknown[] }>('inspect_pcb', { pcbPath: basePath(context) + '.kicad_pcb' })).components;
+  return { count: components.length, components };
+});
+registerJson('kicad://project/current/nets', 'Net List', 'Actual board nets', async context => {
+  const nets = context.kicadConnected ? await getKiCadClient().getNets() : (await pcbFileCommand<{ nets: unknown[] }>('inspect_pcb', { pcbPath: basePath(context) + '.kicad_pcb' })).nets;
+  return { count: nets.length, nets };
+});
+registerJson('kicad://project/current/design-rules', 'Design Rules', 'Saved project constraints and net classes; unset values remain unset', async context => {
+  const file = basePath(context) + '.kicad_pro';
+  const project = JSON.parse(await fs.readFile(file, 'utf8'));
+  return { source: file, rules: project.board?.design_settings?.rules ?? null, netSettings: project.net_settings ?? null };
+});
+registerJson('kicad://project/current/drc-report', 'DRC Report', 'Saved DRC results with staleness detection', async context => {
+  const base = basePath(context);
+  const candidates = await Promise.all([base + '_drc.json', base + '.drc.json'].filter(existsSync).map(async file => ({ file, time: (await fs.stat(file)).mtimeMs })));
+  const file = candidates.sort((a, b) => b.time - a.time)[0]?.file;
+  if (!file) throw new Error('No DRC report has been generated for this board');
+  const report = JSON.parse(await fs.readFile(file, 'utf8'));
+  const reportTime = (await fs.stat(file)).mtime;
+  let stale = (await fs.stat(base + '.kicad_pcb')).mtimeMs > reportTime.getTime();
+  if (existsSync(file + '.inputs.json')) {
+    const inputs = JSON.parse(await fs.readFile(file + '.inputs.json', 'utf8')) as Record<string, string>;
+    const current = await fingerprintInputs(Object.keys(inputs));
+    stale ||= Object.entries(inputs).some(([input, hash]) => current[input] !== hash);
   }
-);
-
-resourceRegistry.register(
-  {
-    uri: 'kicad://project/current/info',
-    name: 'Current Project Info',
-    description: 'Metadata about the currently open KiCad project',
-    mimeType: 'application/json',
-  },
-  async (_uri, context) => {
-    if (!context.projectPath) {
-      return {
-        uri: 'kicad://project/current/info',
-        mimeType: 'application/json',
-        text: JSON.stringify({
-          error: 'No project currently open',
-          projectPath: null,
-        }, null, 2),
-      };
-    }
-
-    return {
-      uri: 'kicad://project/current/info',
-      mimeType: 'application/json',
-      text: JSON.stringify({
-        projectPath: context.projectPath,
-        // Will be populated with actual project data
-        name: null,
-        schematicPath: null,
-        boardPath: null,
-        libraries: [],
-      }, null, 2),
-    };
-  }
-);
-
-resourceRegistry.register(
-  {
-    uri: 'kicad://project/current/board',
-    name: 'Board Properties',
-    description: 'Current PCB board dimensions, layers, and settings',
-    mimeType: 'application/json',
-  },
-  async (_uri, context) => {
-    if (!context.projectPath) {
-      return {
-        uri: 'kicad://project/current/board',
-        mimeType: 'application/json',
-        text: JSON.stringify({
-          error: 'No project currently open',
-        }, null, 2),
-      };
-    }
-
-    return {
-      uri: 'kicad://project/current/board',
-      mimeType: 'application/json',
-      text: JSON.stringify({
-        // Will be populated with actual board data
-        width: null,
-        height: null,
-        layerCount: null,
-        layers: [],
-        designRules: null,
-      }, null, 2),
-    };
-  }
-);
-
-resourceRegistry.register(
-  {
-    uri: 'kicad://project/current/components',
-    name: 'Component List',
-    description: 'All components on the current board with positions',
-    mimeType: 'application/json',
-  },
-  async (_uri, context) => {
-    if (!context.projectPath) {
-      return {
-        uri: 'kicad://project/current/components',
-        mimeType: 'application/json',
-        text: JSON.stringify({
-          error: 'No project currently open',
-        }, null, 2),
-      };
-    }
-
-    return {
-      uri: 'kicad://project/current/components',
-      mimeType: 'application/json',
-      text: JSON.stringify({
-        // Will be populated with actual component data
-        count: 0,
-        components: [],
-      }, null, 2),
-    };
-  }
-);
-
-resourceRegistry.register(
-  {
-    uri: 'kicad://project/current/nets',
-    name: 'Net List',
-    description: 'Electrical connectivity netlist',
-    mimeType: 'application/json',
-  },
-  async (_uri, context) => {
-    if (!context.projectPath) {
-      return {
-        uri: 'kicad://project/current/nets',
-        mimeType: 'application/json',
-        text: JSON.stringify({
-          error: 'No project currently open',
-        }, null, 2),
-      };
-    }
-
-    return {
-      uri: 'kicad://project/current/nets',
-      mimeType: 'application/json',
-      text: JSON.stringify({
-        // Will be populated with actual net data
-        count: 0,
-        nets: [],
-      }, null, 2),
-    };
-  }
-);
-
-resourceRegistry.register(
-  {
-    uri: 'kicad://project/current/design-rules',
-    name: 'Design Rules',
-    description: 'Current DRC rule configuration',
-    mimeType: 'application/json',
-  },
-  async (_uri, context) => {
-    if (!context.projectPath) {
-      return {
-        uri: 'kicad://project/current/design-rules',
-        mimeType: 'application/json',
-        text: JSON.stringify({
-          error: 'No project currently open',
-        }, null, 2),
-      };
-    }
-
-    return {
-      uri: 'kicad://project/current/design-rules',
-      mimeType: 'application/json',
-      text: JSON.stringify({
-        // Will be populated with actual design rules
-        trackWidth: { min: 0.2, default: 0.25 },
-        clearance: { min: 0.2, default: 0.2 },
-        viaDrill: { min: 0.3, default: 0.4 },
-        viaSize: { min: 0.6, default: 0.8 },
-      }, null, 2),
-    };
-  }
-);
-
-resourceRegistry.register(
-  {
-    uri: 'kicad://project/current/drc-report',
-    name: 'DRC Report',
-    description: 'Latest design rule check results',
-    mimeType: 'application/json',
-  },
-  async (_uri, context) => {
-    if (!context.projectPath) {
-      return {
-        uri: 'kicad://project/current/drc-report',
-        mimeType: 'application/json',
-        text: JSON.stringify({
-          error: 'No project currently open',
-        }, null, 2),
-      };
-    }
-
-    return {
-      uri: 'kicad://project/current/drc-report',
-      mimeType: 'application/json',
-      text: JSON.stringify({
-        // Will be populated with actual DRC results
-        lastRun: null,
-        errors: 0,
-        warnings: 0,
-        violations: [],
-      }, null, 2),
-    };
-  }
-);
-
-resourceRegistry.register(
-  {
-    uri: 'kicad://capabilities',
-    name: 'Server Capabilities',
-    description: 'List of available capabilities and integrations',
-    mimeType: 'application/json',
-  },
-  async (_uri, _context) => {
-    return {
-      uri: 'kicad://capabilities',
-      mimeType: 'application/json',
-      text: JSON.stringify({
-        version: '1.0.0',
-        integrations: {
-          kicad: {
-            minVersion: '9.0',
-            features: ['ipc-api', 'cli'],
-          },
-          nexar: {
-            configured: false,  // Will check actual config
-            features: ['component-search', 'cad-model-download'],
-          },
-          freerouting: {
-            configured: false,  // Will check actual config
-            features: ['auto-routing'],
-          },
-        },
-        toolCategories: [
-          'component-search',
-          'library-management',
-          'project-management',
-          'schematic-design',
-          'pcb-layout',
-          'routing',
-          'design-validation',
-          'natural-language-adjustments',
-          'export',
-        ],
-      }, null, 2),
-    };
-  }
-);
-
-logger.info(`Resource registry initialized with ${resourceRegistry.count} resources`);
+  const summary = summarizeReport(report, 'pcb');
+  return { ...summary, passed: !stale && summary.passed, stale, reportPath: file, lastRun: reportTime.toISOString() };
+});
+registerJson('kicad://capabilities', 'Server Capabilities', 'Detected local and optional account integrations', async () => {
+  const config = getConfig();
+  return { version: '1.0.0', integrations: {
+    kicad: { cli: existsSync(getKiCadCliPath(config)), ipcConnected: getKiCadClient().isConnected() },
+    nexar: { configured: isNexarConfigured(config), requiresAccount: true },
+    freerouting: { local: existsSync(localRouterPath()), cloudConfigured: !!config.freerouting.apiKey },
+  } };
+});

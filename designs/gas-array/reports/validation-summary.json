@@ -1,0 +1,95 @@
+{
+  "design": "Gas Array Rev A",
+  "status": "CAD VERIFIED - READY FOR INSPECTION AND PROTOTYPE FABRICATION; PHYSICAL VALIDATION PENDING",
+  "generated_utc": "2026-11-30T20:55:00.005555+00:00",
+  "kicad": "10.0.8",
+  "erc": {
+    "violations": 0,
+    "report": "final-erc.json"
+  },
+  "drc": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity_issues": 0,
+    "report": "final-drc.json"
+  },
+  "independent_audit": {
+    "passed": true,
+    "checks": 226,
+    "report": "independent-audit.json"
+  },
+  "mcp_regression": {
+    "passed": 108,
+    "failed": 0,
+    "skipped": 0,
+    "test_files": 11,
+    "registered_tools": 59,
+    "report": "mcp-regression-tests.json"
+  },
+  "firmware_host_tests": {
+    "passed": true,
+    "crc_vectors": 3,
+    "protocol_cases": 9,
+    "hardware_tested": false
+  },
+  "board": {
+    "width_mm": 40,
+    "height_mm": 14,
+    "thickness_mm": 1,
+    "copper_layers": 4,
+    "footprints": 46,
+    "purchased_parts": 34,
+    "bom_lines": 17,
+    "track_segments": 372,
+    "vias": 34,
+    "filled_pours": 4
+  },
+  "visual_review": [
+    "native KiCad schematic editor",
+    "native KiCad PCB editor and 3D viewer",
+    "actual top/bottom renders",
+    "schematic PDF",
+    "top/bottom assembly PDFs"
+  ],
+  "live_mcp_evidence": "live-read-mcp.json",
+  "inputs_sha256": {
+    "hardware\\gas-array.kicad_pcb": "e3d91ce3ba7222d3c3a966011672d0cdd59696efffb6b3fd8487279b147f19c8",
+    "hardware\\gas-array.kicad_sch": "376c071ee5c6ff18e75edfb77672fbf28417a0136ec8297547e793882cc5c08a",
+    "hardware\\gas-array.kicad_pro": "72411f7b080480729a99e8b8f32aa612e31cb46d654d18e04e3b090dcedfcc6a",
+    "reports\\actual-netlist.xml": "84a5186939f6a6029af655aa30409a65e7da53922dd191e99e3a1cba6f178370"
+  },
+  "physical_validation": {
+    "performed": false,
+    "required": [
+      "assembly inspection",
+      "power rails and startup droop",
+      "I2C edges and unique address acknowledgement",
+      "all six sensors communicate and return valid data",
+      "heater operation and thermal cross-coupling",
+      "gas response/recovery and classification training"
+    ]
+  },
+  "limits": [
+    "Default ignored KiCad check categories are recorded in ERC/DRC reports; no individual exclusions were added.",
+    "Power figures are estimates, including typical startup values, not measured or guaranteed maxima.",
+    "Firmware currently checks identities, CRC and self-test; measurement integration and gas characterization require the prototype."
+  ],
+  "package_verification": {
+    "passed": true,
+    "archive_crc_and_sha256": true,
+    "fresh_extraction_checks": {
+      "erc": {
+        "passed": true,
+        "violations": 0,
+        "native_output": "Found 0 violations\nSaved ERC Report to C:/Users/Arcade/kicad-mcp-server/.qa/gas-array-package-_ea_irgm/package-erc.json"
+      },
+      "drc": {
+        "passed": true,
+        "violations": 0,
+        "native_output": "Found 0 violations\nFound 0 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/.qa/gas-array-package-_ea_irgm/package-drc.json"
+      }
+    },
+    "extracted_cad_matches_audited_sources": true,
+    "requires": "KiCad 10 with standard libraries installed; project-local custom symbols/footprints/models included"
+  }
+}

@@ -1,0 +1,184 @@
+
+=== InGaAs PDF PAGE 1 ===
+                                              Preliminary
+                        High Speed InGaAs PIN Photodiode
+                                                                                     Product No: MTSM1346SMF1-100
+
+
+ Sensitivity Wavelength Range: 600nm ~ 1750nm
+  The 1346 series from Marktech, a high sensitivity and high reliability product series, is ideally suited
+   for Optical Communication devices. Custom packaging options for this die are also available.
+
+ FEATURES                                   APPLICATIONS
+ > High Speed Response (Max: 2Gbps)            > High Speed Optical Communications
+ > Seam Welded Surface Mount Package            > Industrial Controls
+ > Active Area of 1.0mm / High Sensitivity          > Optical Switches
+ > Spectral Range: 600nm - 1750nm              > LIDAR
+ > Hermetically Sealed                       > Medical
+
+ Absolute Maximum Ratings (Ta=25ºC)
+
+  ITEMS                    SYMBOL         RATINGS        UNIT
+
+   Active Area              Ф                1.0        mm
+  Operating Temperature Range      Topr             -40 to +85       ºC
+  Storage Temperature Range         Tstg             -40 to +125      ºC
+
+
+  Note: Also available on PCB - Starboard  MTSM1346SMF1-100S (See Page 3)
+
+
+
+
+
+  Electrical & Optical Characteristics (Ta = 25ºC)
+
+  ITEMS                    SYMBOL         CONDITIONS    MIN           TYP          MAX            UNIT
+  Breakdown Voltage              VR             IR=10uA           --                 --              1            V
+   Sensitivity Range                  λ             VR=0V          600               --              1750         nm
+  Dark Current                        ID            VR=0V            --               0.03               --            nA
+  Dark Current                        ID            VR=1V            --             57                 --            nA
+   Junction Capacitance            C             VR=0V            --             70                 --              pF
+  Junction Capacitance            C             VR=1V            --             55                 --              pF
+  Responsivity                    R              λ=1650nm        --               0.74               --           A/W
+  Quantum Efficiency             QE            λ=1660nm        --             55                 --         %
+  Shunt Resistance                RSH           VR=10mV         --                 5.5                --         MΩ
+   Light Current @λ=1300nm              IL              If=10mA           --             100                --            µA
+   Light Current @λ=1300nm              IL              If=20mA           --             200                --            µA
+
+
+
+                                                                                                                                   2024-08-19
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       1
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+=== InGaAs PDF PAGE 2 ===
+                        High Speed InGaAs PIN Photodiode
+                                                                                     Product No: MTSM1346SMF1-100
+
+
+
+
+
+           □3                                                        METALLIZED                    (1.3)
+                                                           3                       4
+                                                                        KOVAR                                                                                0.7
+
+                                                                      GLASS                     2                       5
+                                                                                                   1.6 0.6
+
+                                                                                                            R0.3
+
+
+                                                           1                       6
+
+             □2.5                                   SEAL RING            CERAMIC (BLACK)          1.5
+
+
+
+                                                                               1- Case    0.15          φ1.2                                                                               2- Anode                                                                    0.25
+                                                                               3- Case
+                                                            2              5
+                                                                               4- Case
+                                                                               5- Cathode(1.3)
+                                                                               6- Case                                                                    Unit: mm, Tolerance: ±0.2
+
+
+
+
+
+   Reflow Soldering Temperature-Profile [Pb free Soldering] (Recommend condition)
+
+
+                                                5sec max
+                         4℃/sec max                                           260℃max
+
+  ]       150～180℃max                                            240℃
+  ℃
+  [   4℃/sec max
+
+                                120sec max     30sec max                 Temperature
+
+                               Time[sec]
+
+
+
+
+The information contained herein is subject to change without notice.
+                                                                                                                                    2024-08-19
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       2
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+=== InGaAs PDF PAGE 3 ===
+                        High Speed InGaAs PIN Photodiode
+                                                                                    Product No: MTSM1346SMF1-100
+
+
+
+  Starboard Dimensions
+
+
+
+
+
+                                                                       Pin 1   Case
+                                                                       Pin 2   Anode
+                                                                       Pin 3   Case
+                                                                       Pin 4   Case
+                                                                       Pin 5   Cathode
+                                                                       Pin 6   Case
+
+
+
+
+
+                                                 Aluminum Core Board 0.040" (1.02mm) Thickness
+                                                             Overall Board Dimensions: +/- 0.010" (0.254mm)
+
+
+
+
+
+        We reserve the right to make changes to improve technical design and may do so without further notice. Parameters can vary in different applications. All
+                                             operating parameters must be validated for each customer application by the customer.
+
+The information contained herein is subject to change without notice.
+                                                                                                                                   2024-08-19
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       3
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+=== InGaAs PDF PAGE 4 ===
+                        High Speed InGaAs PIN Photodiode
+                                                                                      Product No: MTSM1346SMF1-100
+
+
+
+                                               Responsivity
+
+
+
+
+
+                                           Quantum Efficiency
+
+
+
+
+
+The information contained herein is subject to change without notice.
+                                                                                                                                   2024-08-19
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       4
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+=== InGaAs PDF PAGE 5 ===
+                        High Speed InGaAs PIN Photodiode
+                                                                                    Product No: MTSM1346SMF1-100
+
+
+
+
+
+                                                                                                                                  2024-09-19
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       5
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com

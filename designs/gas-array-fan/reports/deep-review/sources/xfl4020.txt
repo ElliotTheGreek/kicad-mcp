@@ -1,0 +1,394 @@
+
+--- PAGE 1 ---
+US +1-847-639-6400   sales@coilcraft.com
++44-1236-730595   sales@coilcraft-europe.com
+UK
++886-2-2264 3646   sales@coilcraft.com.tw
+Taiwan
++86-21-6218 8074   sales@coilcraft.com.cn
+China
++ 65-6484 8412   sales@coilcraft.com.sg
+Singapore
+© Coilcraft Inc. 2026
+This product may not be used in medical or high
+risk applications without prior Coilcraft approval.
+Specification subject to change without notice.
+Please check web site for latest information.
+AEC
+Q200 125°C
++
+Halogen
+Free
+Sample
+& buy
+Support
+& FAQ
+Web
+page
+Tools &
+software
+Shielded Power Inductors – XFL4020 
+Document 745-1
+
+Document 745-1  Revised 03/10/26
+	
+	
+ Inductance2	
+ DCR (mOhms)3	
+ SRF typ4	
+	
+ Isat (A)5	
+	
+ Irms (A)6
+	  Part number1	
+±20% (µH)	
+typ      max	
+(MHz)	
+10% drop	 20% drop	
+30% drop	
+20°C rise  40°C rise
+XFL4020-121ME_	
+0.12	
+1.45	
+1.60	
+210	
+9.1	
+12.9	
+13.7	
+17.5	
+22.0
+XFL4020-241ME_	
+0.24	
+2.45	
+2.70	
+125	
+6.1	
+9.5	
+10.2	
+15.0	
+20.0
+XFL4020-331ME_	
+0.33	
+3.20	
+3.85	
+98	
+5.9	
+7.4	
+7.8	
+12.5	
+17.5
+XFL4020-471ME_	
+0.47	
+4.40	
+5.10	
+83	
+4.6	
+6.6	
+7.5	
+12.0	
+17.0
+XFL4020-561ME_	
+0.56	
+5.53	
+6.15	
+78	
+4.6	
+6.0	
+6.3	
+9.5	
+13.0
+XFL4020-102ME_	
+1.0	
+10.80	
+11.90	
+64	
+4.5	
+5.1	
+5.4	
+8.0	
+11.0
+XFL4020-152ME_	
+1.5	
+14.40	
+15.80	
+59	
+4.1	
+4.4	
+4.6	
+6.7	
+9.1
+XFL4020-222ME_	
+2.2	
+21.35	
+23.50	
+38	
+3.1	
+3.5	
+3.7	
+6.0	
+8.0
+XFL4020-332ME_	
+3.3	
+34.80	
+38.30	
+33	
+2.7	
+2.8	
+2.9	
+3.9	
+5.2
+XFL4020-472ME_	
+4.7	
+52.20	
+57.40	
+26	
+2.0	
+2.5	
+2.7	
+3.6	
+5.0
+Designer’s Kit C436 contains 5 each of all values
+Environmental  RoHS compliant, halogen free 
+Terminations  RoHS compliant tin-silver over copper. Other 
+terminations available at additional cost.
+Core material  Composite
+Core and winding loss  See www.coilcraft.com/coreloss
+Weight  158 – 169 mg
+Operating voltage  20 V7
+Ambient temperature  –40°C to +125°C with (40°C rise) Irms current.
+Maximum part temperature  +165°C (ambient + temp rise). Derating.
+Storage temperature  Component: –55°C to +165°C. 
+Tape and reel packaging: –55°C to +80°C
+Resistance to soldering heat  Max three 40 second reflows at 
++260°C, parts cooled to room temperature between cycles
+Moisture Sensitivity Level (MSL)  1 (unlimited floor life at <30°C / 
+85% relative humidity)
+Packaging  1000/7″ reel; 3500/13″ reel  Plastic tape:  12 mm wide, 
+0.23 mm thick, 8 mm pocket spacing, 2.3 mm pocket depth
+PCB washing Tested to MIL-STD-202 Method 215 plus an additional 
+aqueous wash. See Doc787_PCB_Washing.pdf.
+•	Exceptionally low DCR
+•	Excellent current handling capability
+1.	When ordering, please specify termination and packaging codes:
+XFL4020-472MEC
+Termination:	 E	=	RoHS compliant tin-silver over copper.
+Special order: T = RoHS tin-silver-copper (95.5/4/0.5) 
+or S = non-RoHS tin-lead (63/37).
+Packaging:	
+C	=	7″ machine-ready reel. EIA-481 embossed plastic 
+tape (1000 parts per full reel). 
+Quantities less than full reel available: in tape (not 
+machine ready) or with leader 
+and trailer ($25 charge).
+	
+B	=	Less than full reel. In an effort to simplify our part 
+numbering system, Coilcraft is eliminating the need 
+for multiple packaging codes. When ordering, sim­
+ply change the last letter of your part number from 
+B to C.
+	
+D	=	13″ machine-ready reel. EIA-481 embossed plastic 
+tape. Factory order only, not 
+stocked (3500 parts per full reel).
+2.	Inductance tested at 1 MHz, 0.1 Vrms, 0 Adc.
+3.	DCR measured on a micro-ohmmeter.
+4.	SRF measured using Agilent/HP 4395A or equivalent. 
+5.	DC current at 25°C that causes the specified inductance drop from its 
+value without current.
+Click for temperature derating information.
+6.	Current that causes the specified temperature rise from 25°C ambient. 
+This information is for reference only and does not represent absolute 
+maximum ratings. Temperature rise is highly dependent on many 
+factors including pcb land pattern, trace size, air flow, and proximity 
+to other components. Therefore temperature rise should be verified in 
+application conditions. Click for temperature derating information.
+7.	Voltage capability varies by part number and in many cases may be 
+higher than the listed voltage.
+8.	Electrical specifications at 25°C.
+Refer to Doc 362 “Soldering Surface Mount Components” before soldering.
+
+
+--- PAGE 2 ---
+US +1-847-639-6400   sales@coilcraft.com
++44-1236-730595   sales@coilcraft-europe.com
+UK
++886-2-2264 3646   sales@coilcraft.com.tw
+Taiwan
++86-21-6218 8074   sales@coilcraft.com.cn
+China
++ 65-6484 8412   sales@coilcraft.com.sg
+Singapore
+© Coilcraft Inc. 2026
+This product may not be used in medical or high
+risk applications without prior Coilcraft approval.
+Specification subject to change without notice.
+Please check web site for latest information.
+HIGH TEMPERATURE
+AEC
+Q200 125°C
++
+Halogen
+Free
+ 
+Document 745-2  Revised 03/10/26
+Document 745-2 
+Shielded Power Inductors – XFL4020 Series
+L vs Current
+0
+0.8
+0.4
+1.2
+1.6
+Current (A)
+Inductance (µH)
+1.0 µH
+0
+0.5
+1.0
+1.5
+2.0
+3.5
+3.0
+4.0
+4.5
+5.0
+2.5
+0
+1.2
+0.6
+1.8
+2.4
+Current (A)
+Inductance (µH)
+1.5 µH
+0
+0.5
+1.0
+1.5
+2.0
+3.5
+3.0
+4.0
+4.5
+5.0
+2.5
+Current (A)
+Inductance (µH)
+2.2 µH
+0
+1.0
+1.5
+0.5
+2.5
+2.0
+3.0
+0
+0.5
+1.0
+1.5
+2.0
+3.5
+3.0
+4.0
+4.5
+5.0
+2.5
+0
+3.0
+2.0
+1.0
+4.0
+5.0
+Current (A)
+Inductance (µH)
+3.3 µH
+0
+1.0
+0.5
+1.5
+2.0
+3.0
+3.5
+4.0
+2.5
+0
+2.0
+1.0
+4.0
+5.0
+3.0
+6.0
+Current (A)
+Inductance (µH)
+4.7 µH
+0
+1.0
+0.5
+1.5
+2.0
+3.0
+3.5
+4.0
+2.5
+
+
+--- PAGE 3 ---
+US +1-847-639-6400   sales@coilcraft.com
++44-1236-730595   sales@coilcraft-europe.com
+UK
++886-2-2264 3646   sales@coilcraft.com.tw
+Taiwan
++86-21-6218 8074   sales@coilcraft.com.cn
+China
++ 65-6484 8412   sales@coilcraft.com.sg
+Singapore
+© Coilcraft Inc. 2026
+This product may not be used in medical or high
+risk applications without prior Coilcraft approval.
+Specification subject to change without notice.
+Please check web site for latest information.
+HIGH TEMPERATURE
+AEC
+Q200 125°C
++
+Halogen
+Free
+ 
+Document 745-3  Revised 03/10/26
+Document 745-3 
+Shielded Power Inductors – XFL4020 Series
+L vs Frequency
+0.157 ±0.012
+4,0 ±0,3
+0.157 ±0.012
+4,0 ±0,3
+0.032 ±0.002
+0,82 ±0,05
+0.062 ±0.010
+1,57 ±0,25
+0.038
+0,98
+0.093
+2,37
+0.134
+3,4
+Recommended
+Land Pattern
+Dash
+number
+Dimensions are in inches
+mm
+XXX
+0.128
+3,25 typ
+0.083
+2,10 max*
+For optional tin-lead and tin-silver-
+copper terminations, dimensions are
+for the mounted part. Dimensions
+before mounting can be an
+additional 0.005 inch / 0.13 mm.
+*
+Indicates direction of terminals and
+start (short) lead. Connect high dv/dt
+here for lowest EMI.

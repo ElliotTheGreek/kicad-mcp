@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "recipient": "supercontraption@gmail.com",
+  "messages": [
+    {
+      "part": 1,
+      "message_id": "1a22f48c177a493a",
+      "subject": "Light Array Rev C - corrected build package, audit and STL (1 of 3)",
+      "date": "Mon, 30 Nov 2026 20:47:05 -0500",
+      "labels": [
+        "UNREAD",
+        "IMPORTANT",
+        "SENT",
+        "INBOX"
+      ],
+      "attachments": [
+        {
+          "name": "Light-Array-C-9mm-wreath.stl",
+          "mime": "application/octet-stream",
+          "bytes": 2536384
+        },
+        {
+          "name": "Light-Array-C-2026-11-30-Build-files.zip",
+          "mime": "application/x-zip-compressed",
+          "bytes": 5536019
+        },
+        {
+          "name": "Deep-review.pdf",
+          "mime": "application/pdf",
+          "bytes": 32170
+        },
+        {
+          "name": "schematic.pdf",
+          "mime": "application/pdf",
+          "bytes": 316583
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "message_id": "1a22f4a37cc5a1c8",
+      "subject": "Light Array Rev C - manufacturer datasheets set 1 (2 of 3)",
+      "date": "Mon, 30 Nov 2026 20:48:40 -0500",
+      "labels": [
+        "UNREAD",
+        "IMPORTANT",
+        "SENT",
+        "INBOX"
+      ],
+      "attachments": [
+        {
+          "name": "Light-Array-C-2026-11-30-Datasheets-1.zip",
+          "mime": "application/x-zip-compressed",
+          "bytes": 19885328
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "message_id": "1a22f4ba700e8c62",
+      "subject": "Light Array Rev C - manufacturer datasheets set 2 (3 of 3)",
+      "date": "Mon, 30 Nov 2026 20:50:15 -0500",
+      "labels": [
+        "UNREAD",
+        "IMPORTANT",
+        "SENT",
+        "INBOX"
+      ],
+      "attachments": [
+        {
+          "name": "Light-Array-C-2026-11-30-Datasheets-2.zip",
+          "mime": "application/x-zip-compressed",
+          "bytes": 19889693
+        }
+      ]
+    }
+  ],
+  "attachment_names_and_byte_counts_match_verified_local_files": true,
+  "complete_release_split_union_verified": true,
+  "scope": "All three messages confirmed SENT and INBOX; six attachment names and byte counts checked. Attachment binary contents were not downloaded again.",
+  "full_release_sha256": "a59d969b2f1b9259fd73fc1393f1bd47833bfc5102bbb84e04eebd4d2a907c97"
+}

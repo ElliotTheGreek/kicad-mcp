@@ -1,0 +1,169 @@
+{
+  "id": "7e0124e1-9901-4cbc-a7c8-ba74e957ef09",
+  "status": "completed",
+  "phase": "checking",
+  "startedAt": "2026-12-01T00:14:24.378Z",
+  "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\.mcp-routing\\light-array-7e0124e1-9901-4cbc-a7c8-ba74e957ef09.ses",
+  "log": " #19 on board 'b8aa501a47088e1689e33a6a3d8d6388' was completed in 1.53 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:03.713 INFO   [330F9B\\5BE0BA] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 1 remaining connection(s).\r\n2026-11-30 19:15:04.811 INFO   [330F9B\\5BE0BA] Auto-routing pass #20 on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.07 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:06.350 INFO   [330F9B\\5BE0BA] Auto-routing pass #21 on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.52 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:06.359 INFO   [330F9B\\5BE0BA] The router's best score (994.23) has not improved by more than 0.5 points since pass #11. Stopping the auto-router after 21 passes (1 item still unconnected).\nThe following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):\n  Net '/LED_White' (1 unrouted connection):\n    - U8-5  ->  D3-1\r\n2026-11-30 19:15:06.414 INFO   [330F9B\\5BE0BA] Routing fallback: the default configuration stopped at stagnation with 1 unrouted, 0 new violations (1 total), score 994.23; trying 5 alternative strategies, then continuing the best board.\r\n2026-11-30 19:15:06.439 INFO   [330F9B\\5BE0BA] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.\r\n2026-11-30 19:15:06.514 INFO   [330F9B\\5BE0BA] Auto-routing stage started on board '6eb1ba53990bf5a8128f8ec3984316ad' with baseline score 994.23 for 1 unrouted item.\r\n2026-11-30 19:15:08.093 INFO   [330F9B\\5BE0BA] Auto-routing pass #1 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.55 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:09.496 INFO   [330F9B\\5BE0BA] Auto-routing pass #2 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.40 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:10.835 INFO   [330F9B\\5BE0BA] Auto-routing pass #3 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.33 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:10.861 INFO   [330F9B\\5BE0BA] Auto-routing pass #4 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 0.02 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:10.897 INFO   [330F9B\\5BE0BA] Auto-routing pass #5 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 0.02 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:12.234 INFO   [330F9B\\5BE0BA] Auto-routing pass #6 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.32 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:13.528 INFO   [330F9B\\5BE0BA] Auto-routing pass #7 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.28 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:13.579 INFO   [330F9B\\5BE0BA] Auto-routing pass #8 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 0.04 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:14.861 INFO   [330F9B\\5BE0BA] Auto-routing pass #9 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.28 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:16.144 INFO   [330F9B\\5BE0BA] Auto-routing pass #10 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.28 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:17.413 INFO   [330F9B\\5BE0BA] Auto-routing pass #11 [continue] on board '6eb1ba53990bf5a8128f8ec3984316ad' was completed in 1.27 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:17.495 INFO   [330F9B\\5BE0BA] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 1 remaining connection(s).\r\n2026-11-30 19:15:18.862 INFO   [330F9B\\5BE0BA] Auto-routing pass #12 [continue] on board 'a7f1c3eea7bc1df61bc953609bca19ba' was completed in 1.35 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 19:15:21.071 INFO   [330F9B\\5BE0BA] Auto-routing pass #13 [continue] on board 'c8c6a4eb8a1613e265252282cdc99248' was completed in 2.18 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:22.593 INFO   [330F9B\\5BE0BA] Auto-routing pass #14 [continue] on board '6ce96831c1eeacbe5325897dae8a78a1' was completed in 1.49 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:23.878 INFO   [330F9B\\5BE0BA] Auto-routing pass #15 [continue] on board '6ce96831c1eeacbe5325897dae8a78a1' was completed in 1.28 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:23.911 INFO   [330F9B\\5BE0BA] Auto-routing pass #16 [continue] on board '6ce96831c1eeacbe5325897dae8a78a1' was completed in 0.01 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:24.011 INFO   [330F9B\\5BE0BA] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 1 remaining connection(s).\r\n2026-11-30 19:15:26.819 INFO   [330F9B\\5BE0BA] Auto-routing pass #17 [continue] on board '0d64b4f36b98a2b59b2c26e51f53dd88' was completed in 2.78 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 19:15:29.813 INFO   [330F9B\\5BE0BA] Auto-routing pass #18 [continue] on board '9e749d512ddfb943240ed3b5911bc233' was completed in 2.96 seconds with score 988.46 (2 unrouted and 1 violation).\r\n2026-11-30 19:15:29.828 INFO   [330F9B\\5BE0BA] The router's best score (994.23) has not improved by more than 0.5 points since pass #8. Stopping the auto-router after 18 passes (1 item still unconnected).\nThe following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):\n  Net '/V3V3' (1 unrouted connection):\n    - U3-17  ->  C5-1\n  Net '/LED_White' (1 unrouted connection):\n    - U8-5  ->  D3-1\r\n2026-11-30 19:15:30.011 INFO   [330F9B\\5BE0BA] Routing fallback continuation 'continue': 1 unrouted, 0 new violations (1 total), score 994.23 after stagnation.\r\n2026-11-30 19:15:30.011 INFO   [330F9B\\5BE0BA] Routing fallback: stopping residual continuations after 'continue' did not improve the incumbent.\r\n2026-11-30 19:15:30.028 INFO   [330F9B\\5BE0BA] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.\r\n2026-11-30 19:15:30.080 INFO   [330F9B\\5BE0BA] Fanout stage started on board '868ead1738356f17388cf674444a5bec' with 201 of 308 SMD pins needing fanout (107 already connected, 0 netless, 0 ignored).\r\n2026-11-30 19:15:31.903 INFO   Direct pin routing: 101 complete surface connections, 50 deferred.\r\n2026-11-30 19:15:31.903 INFO   [330F9B\\5BE0BA] Fanout stage completed: started with 308 total SMD pins, completed in 1.82 seconds, escaped pins: 139/308 (45.1%), using 1.81 total CPU seconds, 1.15 GB total allocated, and 225.5 MB peak heap usage.\r\n2026-11-30 19:15:31.929 INFO   [330F9B\\5BE0BA] Auto-routing stage started on board '86970be63e948c459683289864d542e8' with baseline score 492.06 for 88 unrouted items.\r\n2026-11-30 19:15:42.745 INFO   [330F9B\\5BE0BA] Auto-routing pass #1 [direct-first] on board '86970be63e948c459683289864d542e8' was completed in 10.80 seconds with score 890.33 (19 unrouted and 1 violation).\r\n2026-11-30 19:15:47.994 INFO   [330F9B\\5BE0BA] Auto-routing pass #2 [direct-first] on board 'd5b9be65539aa2e45f134682fcd484fb' was completed in 5.22 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 19:15:49.328 INFO   [330F9B\\5BE0BA] Auto-routing pass #3 [direct-first] on board '34308aea23a0beedf859c7a901e54672' was completed in 1.30 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 19:15:50.512 INFO   [330F9B\\5BE0BA] Auto-routing pass #4 [direct-first] on board '897f0e50e3aec539edb38cbc093f3a93' was completed in 1.13 seconds with score 971.14 (5 unrouted and 1 violation).\r\n2026-11-30 19:15:51.145 INFO   [330F9B\\5BE0BA] Auto-routing pass #5 [direct-first] on board '556533994078c24ea2155afd01c4683d' was completed in 0.60 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:51.253 INFO   [330F9B\\5BE0BA] Auto-routing pass #6 [direct-first] on board '6f80b17b4d92f7710c006f2d3ec3589d' was completed in 0.06 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:52.399 INFO   [330F9B\\5BE0BA] Auto-routing pass #7 [direct-first] on board '116b978f37698d4995914923d2f68dce' was completed in 1.11 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:52.531 INFO   [330F9B\\5BE0BA] Auto-routing pass #8 [direct-first] on board '0b5a405d29320179577ecb3454b48f5e' was completed in 0.10 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:54.634 INFO   [330F9B\\5BE0BA] Auto-routing pass #9 [direct-first] on board 'b67825fd2b73ee1a0a91e9a67bca2d30' was completed in 2.06 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:54.797 INFO   [330F9B\\5BE0BA] Auto-routing pass #10 [direct-first] on board 'c9878a6b728a08070a06089b26733099' was completed in 0.13 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:56.845 INFO   [330F9B\\5BE0BA] Auto-routing pass #11 [direct-first] on board '32ae791ec02d0b55c4bb9558047a9870' was completed in 2.01 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:57.095 INFO   [330F9B\\5BE0BA] Auto-routing pass #12 [direct-first] on board '9e3eeec18cf0ab83be6994c6e8a1a5f3' was completed in 0.12 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:59.219 INFO   [330F9B\\5BE0BA] Auto-routing pass #13 [direct-first] on board '6e8e16394eead7e1839e72a0aa7cfa4d' was completed in 2.09 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:59.367 INFO   [330F9B\\5BE0BA] Auto-routing pass #14 [direct-first] on board 'a6c6044f6d963dbe3cb51817af7e0835' was completed in 0.11 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:15:59.438 INFO   [330F9B\\5BE0BA] Last-mile rip-up removed 2 blocking trace(s) or via(s) around 1 remaining connection(s).\r\n2026-11-30 19:15:59.536 INFO   [330F9B\\5BE0BA] Auto-routing pass #15 [direct-first] on board 'e2ac0c09bd6e075f1c8f5bd6d1fea8ea' was completed in 0.07 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:16:01.554 INFO   [330F9B\\5BE0BA] Auto-routing pass #16 [direct-first] on board 'cd29a60e5a0f0298aa0aa9ea74b9d729' was completed in 1.98 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:16:01.724 INFO   [330F9B\\5BE0BA] Auto-routing pass #17 [direct-first] on board '5c7a94e5f5ce54a98002e8b606237e6f' was completed in 0.13 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:16:03.916 INFO   [330F9B\\5BE0BA] Auto-routing pass #18 [direct-first] on board '971857b4ba1727f83ac5e3bae68a2898' was completed in 2.16 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:16:04.020 INFO   [330F9B\\5BE0BA] Last-mile rip-up removed 12 blocking trace(s) or via(s) around 1 remaining connection(s).\r\n2026-11-30 19:16:04.473 INFO   [330F9B\\5BE0BA] Auto-routing pass #19 [direct-first] on board 'c240a51ac8cd888fdd9ed1a87993e2b3' was completed in 0.43 seconds with score 994.23 (1 unrouted and 1 violation).\r\n2026-11-30 19:16:04.617 INFO   [330F9B\\5BE0BA] Auto-routing pass #20 [direct-first] on board '367124d5b1dfa18b37bf73095d2b216e' was completed in 0.11 seconds with score 1000.00 (0 unrouted and 1 violation).\r\n2026-11-30 19:16:04.670 INFO   [330F9B\\5BE0BA] Auto-routing pass #21 [direct-first] on board 'aa6d87d4711b283e9b94b222cb4a15c1' was completed in 0.02 seconds with score 1000.00 (0 unrouted and 1 violation).\r\n2026-11-30 19:16:04.743 INFO   [330F9B\\5BE0BA] Routing fallback 'direct-first': 0 unrouted, 0 new violations (1 total), score 1000.00 after completed.\r\n2026-11-30 19:16:04.749 INFO   [330F9B\\5BE0BA] Routing fallback chose 'direct-first': 0 unrouted, 0 new violations (1 total), score 1000.00.\r\n2026-11-30 19:16:04.767 INFO   [330F9B\\5BE0BA] Auto-routing stage completed: started with 162 unrouted nets, completed in 34.72 seconds, final score: 1000.00 (0 unrouted and 1 violation), using 0.00 total CPU seconds, 0.00 GB total allocated, and 233.2 MB peak heap usage.\r\n2026-11-30 19:16:04.813 INFO   [330F9B\\5BE0BA] Optimization stage started on board 'aa6d87d4711b283e9b94b222cb4a15c1'. Baseline router score: 1000.00, optimizer score: 215.07, incomplete connections: 0, clearance violations: 1.\r\n2026-11-30 19:16:52.440 INFO   [330F9B\\5BE0BA] Stopping optimization pass #1 early after 12 consecutive items could not be improved.\r\n2026-11-30 19:16:52.804 INFO   [330F9B\\5BE0BA] Optimizer pass #1 on board '8166408658e6b0d082fd2dd1fe1b36bc' was completed in 47.91 seconds with the score of 220.62 (0 unrouted and 1 violation).\r\n2026-11-30 19:16:52.840 INFO   [330F9B\\5BE0BA] Optimizer pass #1: optimizer score 215.07 -> 220.62 (IMPROVED, 2.5780%), router score: 1000.00, incomplete connections: 0, clearance violations: 1.\r\n2026-11-30 19:17:40.781 INFO   [330F9B\\5BE0BA] Optimizer pass #2 on board '8d185bbda18fe00c4868b420906b019f' was completed in 47.87 seconds with the score of 230.01 (0 unrouted and 1 violation).\r\n2026-11-30 19:17:40.833 INFO   [330F9B\\5BE0BA] Optimizer pass #2: optimizer score 220.62 -> 230.01 (IMPROVED, 4.2550%), router score: 1000.00, incomplete connections: 0, clearance violations: 1.\r\n2026-11-30 19:18:32.068 INFO   [330F9B\\5BE0BA] Optimizer pass #3 on board '32c0c478ad0f0228e8d847ffa8bea499' was completed in 51.14 seconds with the score of 244.81 (0 unrouted and 1 violation).\r\n2026-11-30 19:18:32.109 INFO   [330F9B\\5BE0BA] Optimizer pass #3: optimizer score 230.01 -> 244.81 (IMPROVED, 6.4381%), router score: 1000.00, incomplete connections: 0, clearance violations: 1.\r\n2026-11-30 19:19:21.383 INFO   [330F9B\\5BE0BA] Optimizer pass #4 on board '8416ccafc40299faee733353ddbb9aee' was completed in 49.22 seconds with the score of 251.07 (0 unrouted and 1 violation).\r\n2026-11-30 19:19:21.416 INFO   [330F9B\\5BE0BA] Optimizer pass #4: optimizer score 244.81 -> 251.07 (IMPROVED, 2.5569%), router score: 1000.00, incomplete connections: 0, clearance violations: 1.\r\n2026-11-30 19:20:09.840 INFO   [330F9B\\5BE0BA] Optimizer pass #5 on board '2a3d6aff71140f07d48d73ca56cea52a' was completed in 48.35 seconds with the score of 256.32 (0 unrouted and 1 violation).\r\n2026-11-30 19:20:09.871 INFO   [330F9B\\5BE0BA] Optimizer pass #5: optimizer score 251.07 -> 256.32 (IMPROVED, 2.0885%), router score: 1000.00, incomplete connections: 0, clearance violations: 1.\r\n2026-11-30 19:20:09.871 INFO   [330F9B\\5BE0BA] Stopping optimizer because the improvement in this pass (2.0885%) is below the threshold (2.50%).\r\n2026-11-30 19:20:09.917 INFO   [330F9B\\5BE0BA] Step slide: 0 of 0 tried moves kept in 0 passes, trace length 1512.58 -> 1512.58 mm, bends 453 -> 453, vias 116 -> 116, incomplete connections 0 -> 0, clearance violations 1 -> 1, in 0.03 seconds using 0.03 CPU seconds.\r\n2026-11-30 19:20:09.936 INFO   [330F9B\\5BE0BA] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 215.07, final router score: 1000.00, final optimizer score: 256.32, completed in 245.10 seconds, using 451.11 total CPU seconds, 230.29 GB total allocated, and 152.7 MB peak heap usage.\r\n2026-11-30 19:20:09.941 INFO   [330F9B\\5BE0BA] Job '330F9B\\5BE0BA' finished with state: COMPLETED (elapsed: 5 minutes 45.16 seconds, finished at UTC: 2026-12-01T00:20:09.941257400Z).\r\n2026-11-30 19:20:09.967 INFO   Saving output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\.mcp-routing\\light-array-7e0124e1-9901-4cbc-a7c8-ba74e957ef09.ses' (SES)...\r\n2026-11-30 19:20:09.968 INFO   Successfully saved output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\.mcp-routing\\light-array-7e0124e1-9901-4cbc-a7c8-ba74e957ef09.ses' (61461 bytes).\r\n",
+  "imported": true,
+  "validation": {
+    "passed": false,
+    "summary": {
+      "errors": 6,
+      "warnings": 0,
+      "total": 6
+    },
+    "violations": [
+      {
+        "description": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_TOP' [/GND] on F.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "04616347-a16b-406d-80c0-6370866e824f"
+          },
+          {
+            "description": "Pad 1 [/GND] of U6 on F.Cu",
+            "pos": {
+              "x": 12.186492,
+              "y": 30.300905
+            },
+            "uuid": "4363f877-88f9-4dcf-9cd9-e02d0f7379a2"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 3 [/GND] of U10 on B.Cu",
+            "pos": {
+              "x": 11.9,
+              "y": 39
+            },
+            "uuid": "425e9fde-dc85-4f6b-8f28-dea94a56954e"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_TOP' [/GND] on F.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "04616347-a16b-406d-80c0-6370866e824f"
+          },
+          {
+            "description": "Pad 16 [/GND] of U3 on F.Cu",
+            "pos": {
+              "x": 34.260025,
+              "y": 17.583962
+            },
+            "uuid": "99d4d1d3-229b-4770-a41d-fc62b38b0f5c"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 2 [/GND] of C19 on B.Cu",
+            "pos": {
+              "x": 12.48,
+              "y": 41.5
+            },
+            "uuid": "ca69b3fc-ee0e-4d4b-bf97-e7860b1456b8"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 2 [/GND] of C5 on B.Cu",
+            "pos": {
+              "x": 32.66434,
+              "y": 19.28628
+            },
+            "uuid": "4d8c1254-4f34-44a2-b1e0-2610f73bc177"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      },
+      {
+        "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+        "items": [
+          {
+            "description": "Zone 'GROUND_BOTTOM' [/GND] on B.Cu, priority 0",
+            "pos": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "uuid": "ad8bf59a-6a6f-49f8-b83d-db995e44ba4f"
+          },
+          {
+            "description": "Pad 2 [/GND] of C1 on B.Cu",
+            "pos": {
+              "x": 16.39497,
+              "y": 12.04269
+            },
+            "uuid": "73f262d9-2256-49d0-8266-de90ed141339"
+          }
+        ],
+        "severity": "error",
+        "type": "starved_thermal",
+        "category": "violations"
+      }
+    ],
+    "stale": false,
+    "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array_drc.json",
+    "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb",
+    "schematicParityChecked": true,
+    "stdout": "Found 6 violations\r\nFound 0 unconnected items\r\nFound 0 schematic parity issues\r\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/light-array/hardware/light-array_drc.json\r\n"
+  },
+  "completedAt": "2026-12-01T00:20:15.080Z"
+}

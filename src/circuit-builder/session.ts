@@ -5,7 +5,7 @@
  * for building a circuit incrementally.
  */
 
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID as uuidv4 } from 'node:crypto';
 import {
   CircuitSession,
   SessionSummary,
@@ -176,7 +176,7 @@ export function getNextReference(session: CircuitSession, prefix: string): strin
  */
 export function reserveReference(session: CircuitSession, reference: string): boolean {
   // Parse reference into prefix and number
-  const match = reference.match(/^([A-Za-z]+)(\d+)$/);
+  const match = reference.match(/^(#?[A-Za-z]+)(\d+)$/);
   if (!match) {
     logger.warn('Invalid reference format', { reference });
     return false;
@@ -204,6 +204,8 @@ export function addComponent(
   session: CircuitSession,
   component: Omit<ComponentInstance, 'id'>
 ): ComponentInstance {
+  if (session.components.has(component.reference)) throw new Error(`Duplicate reference: ${component.reference}`);
+  if (!/^#?[A-Za-z]+[0-9]+$/.test(component.reference)) throw new Error(`Invalid reference: ${component.reference}`);
   const instance: ComponentInstance = {
     ...component,
     id: uuidv4(),
@@ -286,6 +288,7 @@ export function addSymbol(
   session: CircuitSession,
   symbol: Omit<SymbolDefinition, 'id'>
 ): SymbolDefinition {
+  if (session.symbols.has(symbol.name)) throw new Error(`Symbol already defined: ${symbol.name}`);
   const definition: SymbolDefinition = {
     ...symbol,
     id: uuidv4(),

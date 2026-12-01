@@ -1,0 +1,41 @@
+{
+  "light-array-bare-board.stl": {
+    "triangles": 4144,
+    "minimum_mm": [
+      0.0,
+      -45.0,
+      -0.04500100016593933
+    ],
+    "maximum_mm": [
+      45.0,
+      0.0,
+      1.154999017715454
+    ],
+    "size_mm": [
+      45.0,
+      45.0,
+      1.2000000178813934
+    ],
+    "central_opening_empty_test_points": 241,
+    "mesh_volume_mm3": 2106.793810251637,
+    "analytical_volume_mm3": 2106.555757553336
+  },
+  "light-array-assembly.stl": {
+    "triangles": 47592,
+    "minimum_mm": [
+      0.0,
+      -45.0,
+      -4.085000038146973
+    ],
+    "maximum_mm": [
+      45.0,
+      0.0,
+      9.734997749328613
+    ],
+    "size_mm": [
+      45.0,
+      45.0,
+      13.819997787475586
+    ]
+  }
+}

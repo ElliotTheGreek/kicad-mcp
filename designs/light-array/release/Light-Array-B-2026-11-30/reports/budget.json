@@ -1,0 +1,15 @@
+{
+  "parts_estimate_USD": 210.81,
+  "budget_USD": 250,
+  "excludes": [
+    "PCB",
+    "assembly",
+    "shipping",
+    "tax",
+    "enclosure",
+    "host",
+    "optics",
+    "programming"
+  ],
+  "quote_required": true
+}

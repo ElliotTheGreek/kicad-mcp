@@ -1,0 +1,18 @@
+﻿References,Quantity,Value,Manufacturer,MPN,Specification,Source
+C1 C2 C3 C4 C5 C6 C7 C8 C12 C13,10,100nF,Murata,GRM155R71C104KA88D,0402; 16V; X7R; +/-10%,https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en
+C9 C10,2,1uF,Murata,GRM155R61C105KA12D,0402; 16V; X5R; +/-10%,https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en
+C11 C15,2,10uF,Murata,GRM21BR61C106KE15L,0805; 16V; X5R; +/-10%,https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en
+C14,1,4.7uF,Murata,GRM188R61A475KE15D,0603; 10V; X5R; +/-10%,https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en
+C16,1,22uF,Murata,GRM21BR61A226ME51K,0805; 10V; X5R; +/-20%,https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?la=en
+R1,1,4.7 ohm,Vishay,CRCW04024R70FKED,0402; +/-1%; 100ppm/K; standard power 0.063W,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R2,1,1 Mohm,Vishay,CRCW04021M00FKED,0402; +/-1%; 100ppm/K; standard power 0.063W,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R3,1,392 kohm,Vishay,CRCW0402392KFKED,0402; +/-1%; 100ppm/K; standard power 0.063W,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R4 R5 R6,3,10 kohm,Vishay,CRCW040210K0FKED,0402; +/-1%; 100ppm/K; standard power 0.063W,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R7 R8,2,4.7 kohm,Vishay,CRCW04024K70FKED,0402; +/-1%; 100ppm/K; standard power 0.063W,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+U1 U2 U3,3,BME688,Bosch Sensortec,0273017016,3x3mm LGA8; verify BME688 production variant 0x01,https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme688-ds000.pdf
+U4,1,SGP41,Sensirion,SGP41-D-R4,DFN6 plus exposed die pad; VOC and NOx,https://admin.sensirion.com/media/documents/5FE8673C/61E96F50/Sensirion_Gas_Sensors_Datasheet_SGP41.pdf
+U5,1,ENS160,ScioSense,ENS160-BGLT,3x3mm LGA9; VDD 1.8V,https://www.sciosense.com/wp-content/uploads/2023/12/ENS160-Datasheet.pdf
+U6,1,BME690,Bosch Sensortec,0273017048,3x3mm LGA8; verify BME690 production variant 0x02,https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme690-ds001.pdf
+U7,1,LTC4316,Analog Devices,LTC4316CDD#PBF,DFN10 plus EP; commercial 0 to 70C grade,https://www.analog.com/media/en/technical-documentation/data-sheets/4316fa.pdf
+U8,1,1.8V LDO,Diodes Incorporated,AP2112K-1.8TRG1,SOT25; fixed 1.8V; 600mA,https://www.diodes.com/datasheet/download/AP2112.pdf
+J1 J2,2,Qwiic socket,JST,SM04B-SRSS-TB(LF)(SN),4 contacts; 1.00mm pitch; horizontal side entry,https://www.jst-mfg.com/product/pdf/eng/eSH.pdf

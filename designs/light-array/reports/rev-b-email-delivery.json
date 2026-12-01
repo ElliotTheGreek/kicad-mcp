@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "recipient": "supercontraption@gmail.com",
+  "message_id": "1a22f0945d5c8f12",
+  "subject": "Light Array Rev B - verified 9 mm wreath STL and updated build files",
+  "sent_date": "Mon, 30 Nov 2026 19:37:45 -0500",
+  "verified_labels": [
+    "SENT",
+    "INBOX"
+  ],
+  "attachments": [
+    {
+      "name": "Light-Array-B-9mm-wreath.stl",
+      "mime": "application/octet-stream",
+      "bytes": 2373884
+    },
+    {
+      "name": "Light-Array-B-2026-11-30-Build-files.zip",
+      "mime": "application/x-zip-compressed",
+      "bytes": 5363172
+    },
+    {
+      "name": "Verification-summary.pdf",
+      "mime": "application/pdf",
+      "bytes": 555975
+    },
+    {
+      "name": "schematic.pdf",
+      "mime": "application/pdf",
+      "bytes": 308400
+    }
+  ],
+  "attachment_sizes_match_local_files": true,
+  "unchanged_datasheet_files_confirmed_against_previous_release": 23,
+  "verification_scope": "Mailbox SENT/INBOX message and four attachment names/byte counts verified; CAD/3D/simulated protocol checks passed; no physical board tested"
+}

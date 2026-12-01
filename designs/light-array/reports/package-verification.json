@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "scope": "Fresh ZIP extraction; saved CAD, file integrity and simulated protocol checks only. No physical hardware tested.",
+  "cad_sha256": {
+    "hardware/light-array.kicad_pro": "3962062b2beb948bac890df16c96d38808d519d6c402edfe8df4203fa08d3f0d",
+    "hardware/light-array.kicad_sch": "f77657e4e3007129a1adf32313604c1ff73c9c195bee67c1be88e7205f376684",
+    "hardware/light-array.kicad_pcb": "2022f21be92650bd2935fab72a30888d504ca824a4667b77b163c384b796f56e"
+  },
+  "native_checks": {
+    "sch": {
+      "exit_code": 0,
+      "issues": 0,
+      "output": "Found 0 violations\nSaved ERC Report to C:/Users/Arcade/kicad-mcp-server/designs/light-array/release-verification/rev-c-fresh-extraction/Light-Array-C-2026-11-30/reports/fresh-sch-check.json\n",
+      "ignored_checks": [
+        {
+          "description": "Global label only appears once in the schematic",
+          "key": "single_global_label"
+        },
+        {
+          "description": "Four connection points are joined together",
+          "key": "four_way_junction"
+        },
+        {
+          "description": "SPICE model issue",
+          "key": "simulation_model_issue"
+        },
+        {
+          "description": "Assigned footprint doesn't match footprint filters",
+          "key": "footprint_filter"
+        }
+      ],
+      "command": [
+        "C:\\Users\\Arcade\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+        "sch",
+        "erc",
+        "--format",
+        "json",
+        "--severity-all",
+        "--exit-code-violations",
+        "--output",
+        "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\release-verification\\rev-c-fresh-extraction\\Light-Array-C-2026-11-30\\reports\\fresh-sch-check.json",
+        "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\release-verification\\rev-c-fresh-extraction\\Light-Array-C-2026-11-30\\hardware\\light-array.kicad_sch"
+      ]
+    },
+    "pcb": {
+      "exit_code": 0,
+      "issues": 0,
+      "output": "Found 0 violations\nFound 0 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/light-array/release-verification/rev-c-fresh-extraction/Light-Array-C-2026-11-30/reports/fresh-pcb-check.json\n",
+      "ignored_checks": [
+        {
+          "description": "Footprint has no courtyard defined",
+          "key": "missing_courtyard"
+        },
+        {
+          "description": "Track endpoint not centered on via",
+          "key": "track_not_centered_on_via"
+        },
+        {
+          "description": "Tuning profile track geometries",
+          "key": "tuning_profile_track_geometries"
+        },
+        {
+          "description": "Footprint doesn't match symbol's footprint filters",
+          "key": "footprint_filters_mismatch"
+        },
+        {
+          "description": "Footprint component type doesn't match footprint pads",
+          "key": "footprint_type_mismatch"
+        }
+      ],
+      "command": [
+        "C:\\Users\\Arcade\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+        "pcb",
+        "drc",
+        "--format",
+        "json",
+        "--severity-all",
+        "--exit-code-violations",
+        "--schematic-parity",
+        "--refill-zones",
+        "--all-track-errors",
+        "--output",
+        "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\release-verification\\rev-c-fresh-extraction\\Light-Array-C-2026-11-30\\reports\\fresh-pcb-check.json",
+        "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\release-verification\\rev-c-fresh-extraction\\Light-Array-C-2026-11-30\\hardware\\light-array.kicad_pcb"
+      ]
+    }
+  },
+  "model_files_checked": 84,
+  "light-array-audit.py": {
+    "exit_code": 0,
+    "output": "{\n  \"status\": \"PASS\",\n  \"scope\": \"Saved CAD and simulated host protocol tests; no physical hardware tested\",\n  \"checks_passed\": 1070,\n  \"addresses\": {\n    \"AS7343\": \"0x39\",\n    \"ADS1115\": \"0x48\",\n    \"AS7265x\": \"0x49\",\n    \"LTR390\": \"0x53\",\n    \"VCNL4040\": \"0x60\",\n    \"TLC59116\": \"0x61\"\n  },\n  \"nominal_LED_current_mA\": 11.096,\n  \"board\": {\n    \"width\": 45,\n    \"height\": 45,\n    \"thickness\": 1.2,\n    \"layerCount\": 4,\n    \"componentCount\": 104,\n    \"trackCount\": 1155,\n    \"viaCount\": 204\n  },\n  \"firmware_sha256\": \"2ce8b9c8717e7e93c188854f33b287641ac602e554b283c55fd91273acafac85\"\n}\n"
+  },
+  "light-array-model-audit.py": {
+    "exit_code": 0,
+    "output": "{\n  \"light-array-bare-board.stl\": {\n    \"triangles\": 4028,\n    \"minimum_mm\": [\n      0.0,\n      -45.0,\n      -0.04500100016593933\n    ],\n    \"maximum_mm\": [\n      45.0,\n      0.0,\n      1.154999017715454\n    ],\n    \"size_mm\": [\n      45.0,\n      45.0,\n      1.2000000178813934\n    ],\n    \"central_opening_empty_test_points\": 241,\n    \"mesh_volume_mm3\": 2335.714270603777,\n    \"analytical_volume_mm3\": 2335.577862000032\n  },\n  \"light-array-assembly.stl\": {\n    \"triangles\": 50726,\n    \"minimum_mm\": [\n      0.0,\n      -45.0,\n      -4.085000038146973\n    ],\n    \"maximum_mm\": [\n      45.0,\n      0.0,\n      9.734997749328613\n    ],\n    \"size_mm\": [\n      45.0,\n      45.0,\n      13.819997787475586\n    ]\n  }\n}\n"
+  },
+  "independent_checks_passed": 1070,
+  "simulated_protocol_tests_passed": 16,
+  "initial_archive_crc": "PASS",
+  "initial_manifest": "PASS",
+  "verified_artifact_count_before_adding_report": 148
+}

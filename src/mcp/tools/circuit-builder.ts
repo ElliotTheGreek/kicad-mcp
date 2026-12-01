@@ -284,6 +284,7 @@ export const circuitAddComponentTool: ToolDefinition = {
         type: 'string',
         description: 'Footprint override (optional)',
       },
+      exclude_from_bom: { type: 'boolean', description: 'Exclude mechanical items, test pads and solder jumpers from the assembly BOM' },
     },
     required: ['symbol', 'value'],
   },
@@ -334,7 +335,7 @@ export const circuitAddComponentHandler: ToolHandler = async (args) => {
     }
   }
 
-  const component = addComponent(session, componentData);
+  const component = addComponent(session, { ...componentData, excludeFromBom: args.exclude_from_bom as boolean | undefined });
 
   return {
     success: true,
@@ -647,6 +648,7 @@ export const circuitAutoLayoutTool: ToolDefinition = {
       },
       spacing: {
         type: 'number',
+        exclusiveMinimum: 0,
         description: 'Component spacing in mm (default: 25.4)',
       },
     },
@@ -747,6 +749,8 @@ export const circuitGenerateSchematicTool: ToolDefinition = {
         type: 'boolean',
         description: 'Auto-layout unplaced components (default: true)',
       },
+      paper_size: { enum: ['A4', 'A3', 'A2', 'A1', 'A0'], description: 'Schematic sheet size (default A4)' },
+      label_stubs: { type: 'boolean', description: 'Use short outward wires and orient net labels away from symbol bodies' },
     },
     required: ['output_path'],
   },
@@ -770,6 +774,8 @@ export const circuitGenerateSchematicHandler: ToolHandler = async (args) => {
     outputPath,
     title,
     autoLayout: autoLayout !== false,
+    paperSize: args.paper_size as 'A4' | 'A3' | 'A2' | 'A1' | 'A0' | undefined,
+    labelStubs: args.label_stubs as boolean | undefined,
   });
 
   if (result.success) {

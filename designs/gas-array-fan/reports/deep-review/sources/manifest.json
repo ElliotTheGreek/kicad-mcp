@@ -1,0 +1,97 @@
+[
+  {
+    "name": "bme688",
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme688-ds000.pdf",
+    "status": "downloaded",
+    "pages": 60,
+    "sha256": "fce73ae028a985b3265ce3dbc17ab5b7bea1ae31b7ea84c6698c7694083e2478"
+  },
+  {
+    "name": "bme690",
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme690-ds001.pdf",
+    "status": "downloaded",
+    "pages": 60,
+    "sha256": "1fd1808922e0224f2ef8da051bfe20fb6b22255542c894305268f67b6a79a2c9"
+  },
+  {
+    "name": "sgp41",
+    "url": "https://admin.sensirion.com/media/documents/5FE8673C/61E96F50/Sensirion_Gas_Sensors_Datasheet_SGP41.pdf",
+    "status": "downloaded",
+    "pages": 22,
+    "sha256": "331f35ed1f027a74ec79b302763f7adb920759bc055b3d2ada17822bb0005bec"
+  },
+  {
+    "name": "ens160",
+    "url": "https://www.sciosense.com/wp-content/uploads/2023/12/ENS160-Datasheet.pdf",
+    "status": "downloaded",
+    "pages": 44,
+    "sha256": "dbe06607f42bef636900da5f732b249ff595e5495fd84fd16e7d36ea3a1ca410"
+  },
+  {
+    "name": "ltc4316",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/4316fa.pdf",
+    "status": "failed",
+    "error": "HTTPSConnectionPool(host='www.analog.com', port=443): Read timed out. (read timeout=30)"
+  },
+  {
+    "name": "ap2112",
+    "url": "https://www.diodes.com/datasheet/download/AP2112.pdf",
+    "status": "downloaded",
+    "pages": 18,
+    "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f"
+  },
+  {
+    "name": "tca9536",
+    "url": "https://www.ti.com/lit/ds/symlink/tca9536.pdf",
+    "status": "downloaded",
+    "pages": 38,
+    "sha256": "96e8633ff5d8b9a43dcbf5062e0f9db3058027a4ce8bf8aa8442e304792afe87"
+  },
+  {
+    "name": "tps2553",
+    "url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+    "status": "downloaded",
+    "pages": 46,
+    "sha256": "b6a2d18ce02fb21eafcc7e1f1d8c4d69074cac38fad44d496682f3393f26445e"
+  },
+  {
+    "name": "tps61023",
+    "url": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+    "status": "downloaded",
+    "pages": 28,
+    "sha256": "20388c0ff8dd3b5b46a6688d32e8891c6c273acb4484e822e50bfba99f96c2b8"
+  },
+  {
+    "name": "xfl4020",
+    "url": "https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf",
+    "status": "downloaded",
+    "pages": 3,
+    "sha256": "6dca915ac1daa47210f7708a7540221ffef4f34a88a8621c94bd50cdf48647e6"
+  },
+  {
+    "name": "pmeg2010er",
+    "url": "https://assets.nexperia.com/documents/data-sheet/PMEG2010ER.pdf",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://assets.nexperia.com/documents/data-sheet/PMEG2010ER.pdf"
+  },
+  {
+    "name": "jst-sh",
+    "url": "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+  },
+  {
+    "name": "vishay-crcw",
+    "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+    "status": "downloaded",
+    "pages": 13,
+    "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7"
+  },
+  {
+    "name": "vishay-tnpw",
+    "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+    "status": "downloaded",
+    "pages": 16,
+    "sha256": "6f0508c568cb355aaf2accdd33fe3a780d3ea5ef207c4c9a71839a8acadc33a5"
+  }
+]

@@ -1,0 +1,123 @@
+[
+  {
+    "reference": "D1",
+    "channel": 0,
+    "wavelength": "365nm",
+    "mpn": "VLMU1610-365-135",
+    "footprint": "LightArray:VLMU1610_1.6x1.6mm",
+    "x": 11.53566,
+    "y": 19.76628,
+    "rotation": 166,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D2",
+    "channel": 1,
+    "wavelength": "405nm",
+    "mpn": "VLMU3100-GS08",
+    "footprint": "LightArray:LED_PLCC2_3.5x2.8mm",
+    "x": 12.91706,
+    "y": 16.51191,
+    "rotation": 148,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D3",
+    "channel": 2,
+    "wavelength": "White",
+    "mpn": "VLMW1300-GS08",
+    "footprint": "LED_SMD:LED_0603_1608Metric",
+    "x": 21.12288,
+    "y": 11.28423,
+    "rotation": 97,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D4",
+    "channel": 3,
+    "wavelength": "850nm",
+    "mpn": "VSMY1850X01",
+    "footprint": "LED_SMD:LED_0805_2012Metric",
+    "x": 29.61132,
+    "y": 13.71825,
+    "rotation": 51,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D5",
+    "channel": 4,
+    "wavelength": "940nm",
+    "mpn": "VSMY1940X01",
+    "footprint": "LED_SMD:LED_0805_2012Metric",
+    "x": 31.40452,
+    "y": 15.54303,
+    "rotation": 38,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D6",
+    "channel": 5,
+    "wavelength": "1050nm",
+    "mpn": "MTSM5010-199-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "x": 33.59239,
+    "y": 24.65614,
+    "rotation": -11,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D7",
+    "channel": 6,
+    "wavelength": "1200nm",
+    "mpn": "MTSM0012-194-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "x": 30.62854,
+    "y": 30.34964,
+    "rotation": -44,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D8",
+    "channel": 7,
+    "wavelength": "1300nm",
+    "mpn": "MTSM0013-194-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "x": 11.69376,
+    "y": 25.8038,
+    "rotation": -163,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D9",
+    "channel": 8,
+    "wavelength": "1460nm",
+    "mpn": "MTSM6014-194-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "x": 15.38868,
+    "y": 31.28175,
+    "rotation": -129,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D10",
+    "channel": 9,
+    "wavelength": "1550nm",
+    "mpn": "MTSM5015-194-IR",
+    "footprint": "LightArray:Marktech_LED1206",
+    "x": 18.26695,
+    "y": 32.977179,
+    "rotation": -112,
+    "layer": "F.Cu"
+  },
+  {
+    "reference": "D11",
+    "channel": 10,
+    "wavelength": "1650nm",
+    "mpn": "MTSM5116MT2-BK",
+    "footprint": "LightArray:LED_PLCC2_3.5x2.8mm",
+    "x": 27.45359,
+    "y": 32.65637,
+    "rotation": -64,
+    "layer": "F.Cu"
+  }
+]

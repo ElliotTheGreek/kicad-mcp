@@ -1,0 +1,159 @@
+{
+  "hole_diameter_mm": 9,
+  "center_mm": [
+    22.5,
+    22.5
+  ],
+  "optical_center_radius_mm": 11.3,
+  "optical_center_diameter_mm": 22.6,
+  "minimum_courtyard_gap_mm": 0.23490455363678636,
+  "nearest_courtyard_to_center_mm": 8.525,
+  "clockwise_order_from_bottom": [
+    "PD1",
+    "D10",
+    "D9",
+    "U6",
+    "D8",
+    "U5",
+    "D1",
+    "D2",
+    "U1",
+    "D3",
+    "U2",
+    "D4",
+    "D5",
+    "U3",
+    "D6",
+    "U4",
+    "D7",
+    "D11"
+  ],
+  "placements": [
+    {
+      "reference": "PD1",
+      "x": 22.5,
+      "y": 33.8,
+      "rotation": 0.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D10",
+      "x": 18.26695,
+      "y": 32.97718,
+      "rotation": 248.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D9",
+      "x": 15.38868,
+      "y": 31.28175,
+      "rotation": 231.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "U6",
+      "x": 13.13188,
+      "y": 28.81888,
+      "rotation": 304.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D8",
+      "x": 11.69376,
+      "y": 25.8038,
+      "rotation": 197.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "U5",
+      "x": 11.20172,
+      "y": 22.69721,
+      "rotation": 271.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D1",
+      "x": 11.53566,
+      "y": 19.76628,
+      "rotation": 166.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D2",
+      "x": 12.91706,
+      "y": 16.51191,
+      "rotation": 148.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "U1",
+      "x": 17.19497,
+      "y": 12.52269,
+      "rotation": 118.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D3",
+      "x": 21.12288,
+      "y": 11.28423,
+      "rotation": 97.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "U2",
+      "x": 25.42466,
+      "y": 11.58504,
+      "rotation": 75.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D4",
+      "x": 29.61132,
+      "y": 13.71825,
+      "rotation": 51.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D5",
+      "x": 31.40452,
+      "y": 15.54303,
+      "rotation": 38.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "U3",
+      "x": 33.46434,
+      "y": 19.76628,
+      "rotation": 14.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D6",
+      "x": 33.59239,
+      "y": 24.65614,
+      "rotation": 349.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "U4",
+      "x": 32.47731,
+      "y": 27.80503,
+      "rotation": 62.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D7",
+      "x": 30.62854,
+      "y": 30.34964,
+      "rotation": 316.0,
+      "layer": "F.Cu"
+    },
+    {
+      "reference": "D11",
+      "x": 27.45359,
+      "y": 32.65637,
+      "rotation": 296.0,
+      "layer": "F.Cu"
+    }
+  ]
+}

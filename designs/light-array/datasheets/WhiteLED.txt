@@ -1,0 +1,595 @@
+
+=== PDF PAGE 1 ===
+                                        VLMW1300
+            www.vishay.com                                Vishay Semiconductors
+
+                    Highbright 0603 ChipLED
+
+                                      FEATURES
+
+                                                           • High efficient InGaN technology
+
+                                                           • Super thin ChipLED with exceptional brightness
+                                                                  1.6 mm x 0.8 mm x 0.55 mm (L x W x H)
+
+                                                           • High reliability PCB based
+
+                                                           • Temperature range -20 °C to +80 °C
+
+                                                           • Chromaticity coordinate categorized according
+                                                                     to CIE 1931 per packing unit
+
+                                                           • Typical color temperature 7000 K
+
+                                                           • EIA standard package
+DESCRIPTION
+                                                           • Compatible to IR reflow soldering
+The new 0603 ChipLED series have been designed in the
+                                                           • Available on 7" diameter reelsmallest SMD package. This innovative 0603 ChipLED
+technology opens the way to                                 • Preconditioning according to JEDEC® level 2a
+• Smaller products of higher performance                      • ESD-sensitive device
+• More design in flexibility                                    • Material  categorization:  for  definitions  of compliance
+                                                               please see www.vishay.com/doc?99912• Enhanced applications
+The 0603 LED  is an obvious  solution  for  small-scale    APPLICATIONS
+products that are expected to work reliably in an arduous
+                                                           • Telecommunication:   indicator  and   backlighting   inenvironment.
+                                                              telephone and fax
+This package is filled with a mixture of epoxy and yellow
+                                                           • Backlighting for audio and video equipmentconverter.
+                                                           • Backlighting in office equipmentThis yellow converter converts the blue emission partially to
+yellow, which mixes the remaining blue to give white.            • Indoor and outdoor message boards
+                                                           • Flat backlight for LCDs, switches, and symbols
+PRODUCT GROUP AND PACKAGE DATA
+
+• Product group: LED
+
+• Package: SMD 0603 ChipLED
+
+• Product series: standard
+
+• Angle of half intensity: ± 65°
+
+
+ PARTS TABLE
+
+                     LUMINOUS INTENSITY       COORDINATE      FORWARD VOLTAGE
+ PART         COLOR         (mcd)           at IF            (x, y)         at IF             (V)           at IF TECHNOLOGY
+                                                (mA)                    (mA)                     (mA)
+                           MIN.   TYP.  MAX.       MIN.  TYP.  MAX.       MIN.  TYP.  MAX.
+
+                                                                     0.294,                                           InGaN/
+ VLMW1300-GS08   White    45        -     180    5       -                -     5    2.70      -     3.15   5
+                                                                 0.286                                            yellow converter
+
+
+ ABSOLUTE MAXIMUM RATINGS (Tamb = 25 °C, unless otherwise specified)
+ VLMW1300
+
+ PARAMETER                           TEST CONDITION        SYMBOL        VALUE           UNIT
+ DC forward current                               Tamb ≤ 25 °C                         IF               20           mA
+  Surge forward current                                        tp ≤ 10 μs                   IFSM                0.1             A
+  Power dissipation                                                       PV               70         mW
+  Operating temperature range                                                 Tamb            -20 to +80           °C
+  Storage temperature range                                                                 Tstg            -55 to +105           °C
+  Thermal resistance junction/ambient                                                 RthJA             550            K/W
+
+
+
+Rev. 1.3, 19-Mar-2021                                      1                                  Document Number: 82435
+                                         For technical questions, contact: LED@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+
+=== PDF PAGE 2 ===
+                                        VLMW1300
+            www.vishay.com                                Vishay Semiconductors
+
+
+ OPTICAL AND ELECTRICAL CHARACTERISTICS (Tamb = 25 °C, unless otherwise specified)
+ VLMW1300, WHITE
+
+ PARAMETER                           TEST CONDITION     SYMBOL    MIN.      TYP.     MAX.     UNIT
+
+  Luminous intensity                                                 IF = 5 mA                     IV        45            -        180      mcd
+  Chromatically coordinate x acc. to CIE 1931                IF = 5 mA               x             -        0.294           -
+  Chromatically coordinate y acc. to CIE 1931                IF = 5 mA               y             -        0.286           -
+  Angle of half intensity                                              IF = 5 mA             ϕ             -       ± 65           -             °
+  Forward voltage                                                    IF = 5 mA              VF        2.70           -         3.15       V
+  Reverse current (1)                               VR = 5 V                    IR             -         10            -        μA
+
+Note
+(1) Driving the LED in reverse direction is suitable for short term application
+
+
+ LUMINOUS INTENSITY CLASSIFICATION        FORWARD VOLTAGE CLASSIFICATION
+
+                   LUMINOUS INTENSITY (mcd)                            FORWARD VOLTAGE (V)
+    GROUP                        at 5 mA                    GROUP             MIN.            MAX.
+                         MIN.            MAX.                                                           A                   2.7                 2.85
+       P                45                71                                                        B                  2.85                  3.0
+      Q                71               112                                                     C                   3.0                 3.15
+       R                112               180
+                                                           Note
+Note                                                              •  Forward voltage is measured with a tolerance of ± 0.1 V.
+•  Luminous intensity is tested at a current pulse duration of 25 ms
+   and an accuracy of ± 15 %.
+   The above type numbers represent the order groups which
+   include only a few brightness groups. Only one group will be
+   shipped on each reel (there will be no mixing of two groups on
+   each  reel). In order to ensure  availability, single brightness
+   groups will not be orderable.
+   In a similar manner for colors where wavelength groups are
+   measured and binned, single wavelength groups will be shipped
+    in any one reel.
+   In order to ensure availability, single wavelength groups will not
+   be orderable.
+
+
+ CHROMATICITY COORDINATED GROUPS FOR WHITE SMD LED
+
+                      X              Y                                  X              Y
+
+                           0.274               0.226                                          0.294               0.286
+
+                           0.274               0.258                                          0.294               0.319
+       S1                                                     S4
+                           0.294               0.286                                          0.314               0.347
+
+                           0.294               0.254                                          0.314               0.315
+
+                           0.274               0.258                                          0.314               0.282
+
+                           0.274               0.291                                          0.314               0.315
+       S2                                                     S5
+                           0.294               0.319                                          0.334               0.343
+
+                           0.294               0.286                                          0.334               0.311
+
+                           0.294               0.254                                          0.314               0.315
+
+                           0.294               0.286                                          0.314               0.347
+       S3                                                     S6
+                           0.314               0.315                                          0.334               0.376
+
+                           0.314               0.282                                          0.334               0.343
+
+Note
+•  Chromaticity coordinate groups are tested at a current pulse duration of 25 ms and a tolerance of ± 0.01.
+
+
+
+
+
+Rev. 1.3, 19-Mar-2021                                      2                                  Document Number: 82435
+                                         For technical questions, contact: LED@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+
+=== PDF PAGE 3 ===
+                                        VLMW1300
+            www.vishay.com                                Vishay Semiconductors
+
+TYPICAL CHARACTERISTICS (Tamb = 25 °C, unless otherwise specified)
+
+
+
+
+             25                                                                     4
+
+
+            (A)   20
+                                                                            mA    3                                                                                                                                                                                                                                                                                                                                             Intensity 5
+             15                                                             at                             Current
+                                                                                    2             10                                                                                                                                                                                                                                             Luminous                             Forward    -                                                                                                                                                                                                                                                                                                                                          Normalized    1
+       IF   5                                                                                                                                                                                                                                                                                                        Relative
+
+              0                                                                     0
+                0     20     40     60     80    100                                 0       10       20       30       40
+                  Tamb Ambient Temperature (°C)                                                              IF - Forward Current (mA)
+
+
+         Fig. 1 - Forward Current vs. Ambient Temperature                        Fig. 4 - Relative Luminous Intensity vs. Forward Current
+
+
+
+
+               1.0                                                                   10
+
+               0.9
+
+               0.8                                                                                                                                                                                                                                                                                                                                                  Intensity
+               0.7                                     Intensity   0.6
+
+               0.5                                                                    1                                                                                                                                                                                                                                                                                                             Luminous
+               0.4                                 Relative
+    -   0.3              Irel  0.2                                                                                                                                                                                                                                                 Relative
+                                      -
+               0.1                                                                                                     Irel
+              0                                                                               0.1
+               400 450 500 550 600 650 700 750 800                                0   10  20  30  40  50  60  70  80
+                      λ - Wavelength (nm)                                          Tamb - Ambient Temperature (°C)
+
+
+              Fig. 2 - Relative Intensity vs. Wavelength                          Fig. 5 - Relative Luminous Intensity vs. Ambient Temperature
+
+
+
+
+             50                                                                          0.40
+
+                                                                                           0.38
+
+             40                                                                          0.36                 (mA)
+                                                                                           0.34                            S6             30                                                                                                                                                                                                                                                                                                                                         Colorgroups 0.32                    S4
+                                                                                                                    S5                              Current                                                                of                                                                                           0.30
+                                                                                                     S2
+             20                                                                          0.28                    S3
+                              Forward                                                                               0.26            S1
+    -   10                                                                          0.24
+       IF                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      y-Coordinates 0.22
+
+              0                                                                          0.20
+                  2.5     3.0     3.5     4.0     4.5     5.0                                   0.25    0.27    0.29    0.31    0.33    0.35
+                     VF - Forward Voltage (V)                                           x-Coordinates of Colorgroups
+
+
+            Fig. 3 - Forward Current vs. Forward Voltage                                     Fig. 6 - Coordinates of Colorgroups
+
+
+
+
+Rev. 1.3, 19-Mar-2021                                      3                                  Document Number: 82435
+                                         For technical questions, contact: LED@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+
+=== PDF PAGE 4 ===
+                                        VLMW1300
+            www.vishay.com                                Vishay Semiconductors
+
+
+
+
+                                   0°    10°    20°
+
+                                                      30°
+                        Intensity
+
+                                                      40°                                                                                                                                                                                                                                                                                                                             Displacement                     Luminous   1.0                                         50°
+
+            0.9                                         60°                                                                                                                                                                                         Angular                     Relative   0.8                                         70° -
+   -                       ϕ
+         Irel  0.7                                         80°
+
+                0.6   0.4   0.2   0
+
+
+
+   Fig. 7 - Relative Luminous Intensity vs. Angular Displacement
+
+
+REEL DIMENSIONS in millimeters
+
+
+
+
+
+                                                          1 2
+                                                          ± ±
+                                                                                                                   60   178
+                                                          Ø Ø
+                                                                                                     13
+                                                  Ø
+
+
+
+
+
+                                                                                                                           9.4 ± 1.5
+
+
+
+
+
+                    Drawing-No.: 9.800-5122.01-4                                               technical drawings
+                      Issue: 2; 03.11.11                                                     according to DIN
+                       22611                                                                          specifications
+
+
+
+
+
+Rev. 1.3, 19-Mar-2021                                      4                                  Document Number: 82435
+                                         For technical questions, contact: LED@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+
+=== PDF PAGE 5 ===
+                                        VLMW1300
+            www.vishay.com                                Vishay Semiconductors
+
+TAPE DIMENSIONS in millimeters
+
+                                           B - B (5:1)                          0.7
+                                                                                      0.25
+
+
+
+
+
+                                                                                   + 0.3
+                                                               8  - 0.1
+
+
+                                                          1.75 ± 0.1
+
+
+
+
+
+                                        Cathode
+
+                                                                                                direction               B                         B
+                                          feed       Ø 1.55 ± 0.05
+                                          User                                             Ø 0.5
+                                                                          0.1
+                         ±
+                         4
+                                                                                                                                          0.1
+                                              ±
+                                              4
+
+                                                                                                   0.05
+                         ±
+                         2
+
+
+
+
+
+                                                                       3.5 ± 0.05
+
+
+
+
+
+                                                                                                   technical drawings
+                                                                                         according to DIN
+                                                                                                    specifications
+                     Drawing-No.: 9.700-5385.01-4
+                       Issue: 1; 17.10.11
+
+                         22612
+
+Reels come in quantity of 3000 units
+
+MOQ: 1 reel (3000 pcs)
+
+
+
+
+
+Rev. 1.3, 19-Mar-2021                                      5                                  Document Number: 82435
+                                         For technical questions, contact: LED@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+
+=== PDF PAGE 6 ===
+                                        VLMW1300
+            www.vishay.com                                Vishay Semiconductors
+
+PACKAGE DIMENSIONS in millimeters
+
+                                             0.3             0.3
+
+
+                                                                      Recommended solder
+                                                                            pad footprint
+                                                                                                                                    0.77
+
+                                                                                                                                                                             0.8
+
+
+
+                                                     1.1                                                                                                                  0.8
+                                                                                                                                     0.55                               2.3
+
+                                                                 0.28
+
+
+
+                                                         Cathode
+
+
+
+                                                 0.3                                              0.8
+
+
+
+
+
+                                                     1.6
+
+                                                                                               Technical drawings
+                                                                                            according to DIN
+                                                                                                         specifications
+
+                 Not indicated tolerances ± 0.1
+
+
+
+
+
+                  Drawing-No.: 6.541-5091.01-4
+                     Issue: 2; 10.03.21
+
+
+SOLDERING PROFILE
+
+
+
+             IR Reflow Soldering Profile for lead (Pb)-free Soldering
+                            Preconditioning acc. to JEDEC Level 2a
+
+   300
+
+                                                   max. 260 °C         255255 °C
+   250                                             245 °C         240 °C
+ (°C) 200   217 °C
+                                          max. 30 s
+
+   150
+                    max. 120 s            max. 100 s  Temperature 100
+
+
+    50     max. Ramp Up 3 °C/s        max. Ramp Down 6 °C/s
+
+
+     0
+       0       50      100      150      200      250     300
+                               Time (s)
+                                           max. 2 cycles allowed
+
+       Fig. 8 - Vishay Lead (Pb)-free Reflow Soldering Profile
+                   (according to J-STD-020C)
+
+
+Rev. 1.3, 19-Mar-2021                                      6                                  Document Number: 82435
+                                         For technical questions, contact: LED@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+
+=== PDF PAGE 7 ===
+                                        VLMW1300
+            www.vishay.com                                Vishay Semiconductors
+
+BAR CODE PRODUCT LABEL (Example)         RECOMMENDED METHOD OF STORAGE
+
+                                                          Dry box storage is recommended as soon as the aluminum
+A                                                   bag has been opened to prevent moisture absorption. The
+                                              N       following conditions should be observed,  if dry boxes are
+B                                                            not available:
+C
+                                                  K
+D                                                          • Storage temperature 10 °C to 30 °C
+E                                                          • Storage humidity ≤ 60 % RH max.
+F
+                                                                      After more than 672 h under these conditions moisture
+          G  H     I      L              M
+                                                             content will be too high for reflow soldering.
+A. 2D barcode                                                         In case of moisture absorption, the devices will recover to
+B. Part No: Vishay part number                                 the former condition by drying under the following condition:
+C. QTY: quantity                                        192 h at 40 °C + 5 °C / - 0 °C and < 5 % RH (dry air/nitrogen)
+                                                                 or
+D. SelCode: selection bin code
+                                                     96 h at 60 °C + 5 °C and < 5 % RH for all device containers
+E. Country of origin                                              or
+F. PTC: production plant code                             24 h at 100 °C + 5 °C not suitable for reel or tubes.
+
+G. Termination finish                                  An EIA JEDEC standard JESD22-A112 level 2a label  is
+                                                              included on all dry bags.H. Region code
+
+I.  Serial#: serial number
+
+K. Batch Number: year, week, country code, plant code                                                                                  L E V E L
+                                                                                           CAUTION
+L. SL: storage location                                                                                               MOISTUREThis–SENSITIVEbag containsDEVICES   2aM.Environmental   Symbols:  RoHS,   lead   (Pb)-free,
+   halogen-free                                                                                                                1. Shelf life in sealed bag 12 months at <40°C and < 90% relative humidity (RH)
+N. Lot numbers                                                                                                                2. Aftervapor-phasethis bagreflow,is openedor equivalentdevices thatprocessingwill be subjected(peak packageto infraredbodyreflow,temp.
+                                                                                                                 260°C) must be:
+                                                                                                                                              a)   Mounted within 672 hours at factory condition of < 30°C/60%RH or
+DRY PACKING                                                                                                     b)   Stored at <10% RH.
+The reel is packed in an anti-humidity bag to protect the                           3. Devicesa)   Humidityrequire bakingIndicatorbeforeCardmountingis >10%if:when read at 23°C + 5°C or
+devices from absorbing moisture during transportation and                            b)   2a or 2b is not met.
+storage.                                                                                                                              4. If baking is required, devices may be baked for:
+                                                                                                                192 hours at 40°C + 5°C/-0°C and <5%RH (dry air/nitrogen)      or
+    Aluminum bag                                                                                      96 hours at 60±5 oCand <5%RH       For all device containers    or
+                                                                                                                24 hours at 100±5°C               Not suitable for reels or tubes
+
+                                                                                                    Bag Seal Date: ______________________________
+                                             Label                                                                                  (If blank, see bar code label)
+
+                                                                                                                                 Note: LEVEL defined by EIA JEDEC Standard JESD22-A113                    19786
+
+                                                                       Example of JESD22-A112 level 2a label
+
+
+                 Reel                          ESD PRECAUTION
+                                                           Proper storage and handling procedures should be followed
+ 15973                                                              to prevent ESD damage to the devices especially when they
+                                                               are removed from the antistatic shielding bag. Electrostatic
+FINAL PACKING                                               sensitive devices warning labels are on the packaging.
+
+The sealed reel is packed into a cardboard box. A secondary                                          VISHAY SEMICONDUCTORS STANDARD
+cardboard box is used for shipping purposes.
+                                    BAR CODE LABEL
+
+                                                     The Vishay Semiconductors standard bar code labels are
+                                                                  printed at  final packing areas. The labels are on each
+                                                           packing unit and contain Vishay Semiconductors specific
+                                                                  data.
+
+
+
+
+
+Rev. 1.3, 19-Mar-2021                                      7                                  Document Number: 82435
+                                         For technical questions, contact: LED@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+
+=== PDF PAGE 8 ===
+                                       Legal Disclaimer Notice
+            www.vishay.com                                               Vishay
+
+                          Disclaimer
+
+
+
+ALL PRODUCT, PRODUCT SPECIFICATIONS AND DATA ARE SUBJECT TO CHANGE WITHOUT NOTICE TO IMPROVE
+RELIABILITY, FUNCTION OR DESIGN OR OTHERWISE.
+
+Vishay Intertechnology, Inc., its affiliates, agents, and employees, and all persons acting on its or their behalf (collectively,
+“Vishay”), disclaim any and all liability for any errors, inaccuracies or incompleteness contained in any datasheet or in any other
+disclosure relating to any product.
+
+Vishay makes no warranty, representation or guarantee regarding the suitability of the products for any particular purpose or
+the continuing production of any product. To the maximum extent permitted by applicable law, Vishay disclaims (i) any and all
+liability arising out of the application or use of any product,  (ii) any and  all liability, including without limitation special,
+consequential or incidental damages, and  (iii) any and all implied warranties, including warranties of fitness for particular
+purpose, non-infringement and merchantability.
+
+Statements regarding the suitability of products for certain types of applications are based on Vishay's knowledge of typical
+requirements that are often placed on Vishay products in generic applications. Such statements are not binding statements
+about the suitability of products for a particular application. It is the customer's responsibility to validate that a particular product
+with the properties described in the product specification is suitable for use in a particular application. Parameters provided in
+datasheets and / or specifications may vary in different applications and performance may vary over time. All operating
+parameters, including typical parameters, must be validated for each customer application by the customer's technical experts.
+Product specifications do not expand or otherwise modify Vishay's terms and conditions of purchase, including but not limited
+to the warranty expressed therein.
+
+Hyperlinks included in this datasheet may direct users to third-party websites. These links are provided as a convenience and
+for informational purposes only. Inclusion of these hyperlinks does not constitute an endorsement or an approval by Vishay of
+any of the products, services or opinions of the corporation, organization or individual associated with the third-party website.
+Vishay disclaims any and all liability and bears no responsibility for the accuracy, legality or content of the third-party website
+or for that of subsequent links.
+
+Vishay products are not designed for use in life-saving or life-sustaining applications or any application in which the failure of
+the Vishay product could result in personal injury or death unless specifically qualified in writing by Vishay. Customers using or
+selling Vishay products not expressly indicated for use in such applications do so at their own risk. Please contact authorized
+Vishay personnel to obtain written terms and conditions regarding products designed for such applications.
+
+No license, express or implied, by estoppel or otherwise, to any intellectual property rights is granted by this document or by
+any conduct of Vishay. Product names and markings noted herein may be trademarks of their respective owners.
+
+
+
+
+
+© 2026 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED
+
+Revision: 01-Jan-2026                                      1                                  Document Number: 91000
+
+
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000

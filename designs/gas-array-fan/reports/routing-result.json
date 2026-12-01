@@ -1,0 +1,89 @@
+{
+  "id": "e7e6acd4-4632-42a6-8922-70832b7308f4",
+  "status": "completed",
+  "phase": "checking",
+  "startedAt": "2026-11-30T21:40:01.992Z",
+  "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\.mcp-routing\\gas-array-e7e6acd4-4632-42a6-8922-70832b7308f4.ses",
+  "log": "2026-11-30 16:40:02.048 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)\r\n2026-11-30 16:40:02.051 INFO   Hardware: 16 CPU cores, 23675 MB RAM\r\n2026-11-30 16:40:02.089 INFO   Using the KiCad project 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\gas-array.kicad_pro': minimum track width 200.0 um, minimum connection width not set: default neck width is 200.0 um (unless overridden).\r\n2026-11-30 16:40:02.095 INFO   Using the 0 copper zones of the KiCad board 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\gas-array.kicad_pcb'.\r\n2026-11-30 16:40:02.352 INFO   [67749F\\48A73D] Loading board file 'gas-array.dsn'...\r\n2026-11-30 16:40:02.381 INFO   [67749F\\48A73D] KiCad project: no automatic narrowing below the minimum track width of 200.0 um.\r\n2026-11-30 16:40:02.381 INFO   [67749F\\48A73D] KiCad board 'gas-array.kicad_pcb': zone clearance and minimum width applied to 0 of 0 planes, pad connection to 187 pads.\r\n2026-11-30 16:40:02.382 INFO   [67749F\\48A73D] KiCad board 'gas-array.kicad_pcb': 1 copper drawings and text characters without net inserted as 1 obstacles (1 of them touching a pin, a trace or a via, an obstacle for the other nets only).\r\n2026-11-30 16:40:02.389 INFO   Applied drill-hole clearance override: 250.0 um (2500 board units), 16 hole keepouts reclassified.\r\n2026-11-30 16:40:02.389 INFO   The board's own vias decide: router.autorouter.via_touching_pad = true.\r\n2026-11-30 16:40:02.391 INFO   [67749F\\48A73D] Job '67749F\\48A73D' started at 2026-11-30T21:40:02.391260800Z.\r\n2026-11-30 16:40:02.417 INFO   [67749F\\48A73D] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.\r\n2026-11-30 16:40:02.426 INFO   [67749F\\48A73D] Auto-routing stage started on board 'cb5f9962074e97ede54841ec7f670803' with baseline score 80.81 for 145 unrouted items.\r\n2026-11-30 16:40:04.682 INFO   [67749F\\48A73D] Auto-routing pass #1 on board 'cb5f9962074e97ede54841ec7f670803' was completed in 2.23 seconds with score 870.71 (16 unrouted and 0 violations).\r\n2026-11-30 16:40:07.295 INFO   [67749F\\48A73D] Auto-routing pass #2 on board '4aba607f5bcfcb76a0bace1cbfded134' was completed in 2.59 seconds with score 983.84 (2 unrouted and 0 violations).\r\n2026-11-30 16:40:08.073 INFO   [67749F\\48A73D] Auto-routing pass #3 on board '9177c45335e60d36d0f222de68beabe5' was completed in 0.76 seconds with score 951.52 (6 unrouted and 0 violations).\r\n2026-11-30 16:40:09.703 INFO   [67749F\\48A73D] Auto-routing pass #4 on board '2a5182734f25668d406cfc300faca019' was completed in 1.61 seconds with score 983.84 (2 unrouted and 0 violations).\r\n2026-11-30 16:40:11.156 INFO   [67749F\\48A73D] Auto-routing pass #5 on board '9a48de463ea87d61b277f20b6b0818c0' was completed in 1.43 seconds with score 991.92 (1 unrouted and 0 violations).\r\n2026-11-30 16:40:12.526 INFO   [67749F\\48A73D] Auto-routing pass #6 on board '87d9d79366d59dff3e3a81f5ce396d14' was completed in 1.30 seconds with score 991.92 (1 unrouted and 0 violations).\r\n2026-11-30 16:40:13.174 INFO   [67749F\\48A73D] Auto-routing pass #7 on board 'eb52414e4c330f340d98cf01a15fbc34' was completed in 0.63 seconds with score 991.92 (1 unrouted and 0 violations).\r\n2026-11-30 16:40:13.213 INFO   [67749F\\48A73D] Auto-routing pass #8 on board 'dd5aa46a171b68c8ea158295b7966dd8' was completed in 0.02 seconds with score 991.92 (1 unrouted and 0 violations).\r\n2026-11-30 16:40:13.262 INFO   [67749F\\48A73D] Auto-routing pass #9 on board 'ec191df0a168c80ac413791fb3b851fe' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 0 violations).\r\n2026-11-30 16:40:13.301 INFO   [67749F\\48A73D] Auto-routing pass #10 on board '24a564e88af9a7e5f350cb515dbe4e87' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations).\r\n2026-11-30 16:40:13.349 INFO   [67749F\\48A73D] Auto-routing stage completed: started with 145 unrouted nets, completed in 10.92 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 74.2 MB peak heap usage.\r\n2026-11-30 16:40:13.373 INFO   [67749F\\48A73D] Optimization stage started on board '24a564e88af9a7e5f350cb515dbe4e87'. Baseline router score: 1000.00, optimizer score: 325.09, incomplete connections: 0, clearance violations: 0.\r\n2026-11-30 16:40:32.078 INFO   [67749F\\48A73D] Stopping optimization pass #1 early after 12 consecutive items could not be improved.\r\n2026-11-30 16:40:32.172 INFO   [67749F\\48A73D] Optimizer pass #1 on board '351932d1e86b8c05c18bfa5d5cf1f8b4' was completed in 18.73 seconds with the score of 330.89 (0 unrouted and 0 violations).\r\n2026-11-30 16:40:32.194 INFO   [67749F\\48A73D] Optimizer pass #1: optimizer score 325.09 -> 330.89 (IMPROVED, 1.7837%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.\r\n2026-11-30 16:40:32.194 INFO   [67749F\\48A73D] Stopping optimizer because the improvement in this pass (1.7837%) is below the threshold (2.50%).\r\n2026-11-30 16:40:32.536 INFO   [67749F\\48A73D] Step slide: 10 of 295 tried moves kept in 5 passes, trace length 720.84 -> 720.67 mm, bends 278 -> 278, vias 46 -> 46, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.34 seconds using 0.33 CPU seconds.\r\n2026-11-30 16:40:32.568 INFO   [67749F\\48A73D] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 325.09, final router score: 1000.00, final optimizer score: 331.23, completed in 19.19 seconds, using 34.27 total CPU seconds, 16.88 GB total allocated, and 120.0 MB peak heap usage.\r\n2026-11-30 16:40:32.572 INFO   [67749F\\48A73D] Job '67749F\\48A73D' finished with state: COMPLETED (elapsed: 30.18 seconds, finished at UTC: 2026-11-30T21:40:32.572115300Z).\r\n2026-11-30 16:40:32.612 INFO   Saving output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\.mcp-routing\\gas-array-e7e6acd4-4632-42a6-8922-70832b7308f4.ses' (SES)...\r\n2026-11-30 16:40:32.613 INFO   Successfully saved output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\.mcp-routing\\gas-array-e7e6acd4-4632-42a6-8922-70832b7308f4.ses' (46145 bytes).\r\n",
+  "imported": true,
+  "validation": {
+    "passed": false,
+    "summary": {
+      "errors": 2,
+      "warnings": 1,
+      "total": 3
+    },
+    "violations": [
+      {
+        "description": "Hole clearance violation (pad clearance 0.9000 mm; actual 0.5990 mm)",
+        "items": [
+          {
+            "description": "Track [/SCL] on B.Cu, length 5.6391 mm",
+            "pos": {
+              "x": 35.6348,
+              "y": 10.896
+            },
+            "uuid": "f7076509-0ea1-47da-b864-ed5fcfc555f9"
+          },
+          {
+            "description": "NPTH pad of H4",
+            "pos": {
+              "x": 36.4,
+              "y": 12.3
+            },
+            "uuid": "1c84904a-f3c7-4a86-a94d-8119b3cfb3e8"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Hole clearance violation (pad clearance 0.9000 mm; actual 0.5339 mm)",
+        "items": [
+          {
+            "description": "Track [/SCL] on B.Cu, length 2.5512 mm",
+            "pos": {
+              "x": 33.8308,
+              "y": 12.7
+            },
+            "uuid": "6c57ff28-71b8-4c25-af2d-65626b90cdba"
+          },
+          {
+            "description": "NPTH pad of H4",
+            "pos": {
+              "x": 36.4,
+              "y": 12.3
+            },
+            "uuid": "1c84904a-f3c7-4a86-a94d-8119b3cfb3e8"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance",
+        "category": "violations"
+      },
+      {
+        "description": "Track has unconnected end",
+        "items": [
+          {
+            "description": "Track [/V1V8] on F.Cu, length 0.3132 mm",
+            "pos": {
+              "x": 25.9685,
+              "y": 11.4102
+            },
+            "uuid": "4945b58e-e7ef-4924-82ab-abcab99449f0"
+          }
+        ],
+        "severity": "warning",
+        "type": "track_dangling",
+        "category": "violations"
+      }
+    ],
+    "stale": false,
+    "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\gas-array_drc.json",
+    "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array-fan\\hardware\\gas-array.kicad_pcb",
+    "schematicParityChecked": true,
+    "stdout": "Found 3 violations\r\nFound 0 unconnected items\r\nFound 0 schematic parity issues\r\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/gas-array-fan/hardware/gas-array_drc.json\r\n"
+  },
+  "completedAt": "2026-11-30T21:40:38.582Z"
+}

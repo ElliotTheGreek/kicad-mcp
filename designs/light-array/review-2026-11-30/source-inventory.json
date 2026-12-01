@@ -1,0 +1,152 @@
+[
+  {
+    "name": "ADS1115.pdf",
+    "pages": 57,
+    "sha256": "eefff4d412ce2dcd7e659f47238edc9b2fa02e5971f2625af730502033701834"
+  },
+  {
+    "name": "AP2112.pdf",
+    "pages": 18,
+    "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f"
+  },
+  {
+    "name": "AS7265x.pdf",
+    "pages": 63,
+    "sha256": "ddb6e719d5a2289e52952b6b466e0a9221aa59290ecceb2c974a2350cc77b9c2"
+  },
+  {
+    "name": "AS7343.pdf",
+    "pages": 58,
+    "sha256": "4f322d30ca6435a4c58ec09aa8633838cc8af35ba46bc67fa8eaeb386d65b102"
+  },
+  {
+    "name": "AT25SF041B.pdf",
+    "pages": 61,
+    "sha256": "ef12f0de6113d7f15ea326135b1ecc92fb315eb1e2b3c2e934ada423288a2a23"
+  },
+  {
+    "name": "BSS138.pdf",
+    "pages": 8,
+    "sha256": "7943c92f99dc880aa4a56c377e601f6df5483f57d05e044e557c2df666a71799"
+  },
+  {
+    "name": "CRCW0402.pdf",
+    "pages": 13,
+    "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7"
+  },
+  {
+    "name": "GRM1555C1H101JA01.pdf",
+    "pages": 33,
+    "sha256": "7e05616d3850d4beb6b86aec419c24fabece6fc1f96ff70ae415f7f4e60b2753"
+  },
+  {
+    "name": "GRM155R71H103KA88.pdf",
+    "pages": 33,
+    "sha256": "7f6df06f2f3de797c5a8a1a78e9554288f39d4eb167f0cc86fea91ac178960ab"
+  },
+  {
+    "name": "GRM185R61C475KE11.pdf",
+    "pages": 33,
+    "sha256": "a1fae75c91b10cf11558ec49fae351d5bacc9bfbcf6a38b614977b75ad0dd7b0"
+  },
+  {
+    "name": "GRM21BR61A226ME44.pdf",
+    "pages": 33,
+    "sha256": "75e59cf8f5d2a28844771ac23b55b1b62b97c4b9d5e80067275bcb5f921bd960"
+  },
+  {
+    "name": "InGaAs.pdf",
+    "pages": 5,
+    "sha256": "a55f7525c1468c8cd0d6c1086b318cd102a48504548a1664c736e81f339baf92"
+  },
+  {
+    "name": "LED1050.pdf",
+    "pages": 5,
+    "sha256": "e7f0f4b3e5297be06ea88bdccf0e72b173ff7f0baa00056fc43648947a9c0540"
+  },
+  {
+    "name": "LED1200.pdf",
+    "pages": 4,
+    "sha256": "fe648c65487557c85feffda36ab228fd80a06c9b4fe6b89044ce94def392059e"
+  },
+  {
+    "name": "LED1300.pdf",
+    "pages": 4,
+    "sha256": "0d129e3ef0d8359d0a65e68d51fba4ccb16df7d13356ae9855d3ab5f8156ddba"
+  },
+  {
+    "name": "LED1460.pdf",
+    "pages": 4,
+    "sha256": "5a5f0cea7f4842a0e60ef29b151b087d95e3c8c0687523797f731be984dad240"
+  },
+  {
+    "name": "LED1550.pdf",
+    "pages": 4,
+    "sha256": "4feb2e46cc2064fe2ed954a073a28a9dc3a3d47a4618ac30e90ecbaebc562b26"
+  },
+  {
+    "name": "LED1650.pdf",
+    "pages": 4,
+    "sha256": "fbc66faafd3f23026865b728ed5cd32b353de320ed6413fab934f7487b7d2352"
+  },
+  {
+    "name": "LTR390.pdf",
+    "pages": 34,
+    "sha256": "6b1ce555e1c7c9831f43607df77948f172635d54baf6ce9b287d204911fa03f6"
+  },
+  {
+    "name": "OPA2320.pdf",
+    "pages": 58,
+    "sha256": "914afcc6dc7a46c7286d4da71a3272d9275ac7dbd1b1f4afd889ef20dfb7068b"
+  },
+  {
+    "name": "PCA9306.pdf",
+    "pages": 38,
+    "sha256": "1cd97c734729f2bfca26ccaa93521c04c373568e4ebe6d892267dba2571e21e6"
+  },
+  {
+    "name": "SST25PF040C.pdf",
+    "pages": 48,
+    "sha256": "b973c8ca8c3c5410ab4d5d4af1694da6c04ecc6e561d6cacd9a65499099ae45c"
+  },
+  {
+    "name": "TLC59116.pdf",
+    "pages": 42,
+    "sha256": "76a3b191357c9ea65f33520884abe87080e18cec2456c94824e11830da7dde9d"
+  },
+  {
+    "name": "TNPW0402.pdf",
+    "pages": 16,
+    "sha256": "6f0508c568cb355aaf2accdd33fe3a780d3ea5ef207c4c9a71839a8acadc33a5"
+  },
+  {
+    "name": "VCNL4040.pdf",
+    "pages": 21,
+    "sha256": "bb692575a801725eb389730d28e6aa9ef443b374a17a8036e369778d565c78a1"
+  },
+  {
+    "name": "VLMU1610.pdf",
+    "pages": 9,
+    "sha256": "5d9310481405871e77403559cea55f04e78d8504a4168924ec9d5170443885ae"
+  },
+  {
+    "name": "VLMU3100.pdf",
+    "pages": 6,
+    "sha256": "7de5a36714e62648d1531005544f5f4a822fd1802cea7817fe848e1948429bce"
+  },
+  {
+    "name": "VSMY1850.pdf",
+    "pages": 6,
+    "sha256": "01ee384351984cbe881d93fffeff32af48bde8fb72dc68fd3faf591920f4ae37"
+  },
+  {
+    "name": "VSMY1940.pdf",
+    "pages": 7,
+    "sha256": "342571f0e20aa55b43e24f6c0969f1f1072c9424043af6b2a67ba99dc1389b70"
+  },
+  {
+    "name": "WhiteLED.pdf",
+    "pages": 8,
+    "sha256": "d69ede5a383858db0698b7a9f17bd1d41126869e55dffa2db1f706ac842566dd"
+  }
+]

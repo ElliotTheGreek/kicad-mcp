@@ -1,0 +1,89 @@
+{
+  "design": "Gas Array Rev C with protected 5V fan",
+  "generated_utc": "2026-12-01T01:52:12.957908+00:00",
+  "status": "CAD VERIFIED; READY FOR PROTOTYPE FABRICATION AND BENCH EVALUATION; PHYSICAL VALIDATION PENDING",
+  "supersedes": "Previously emailed Rev B archives",
+  "kicad": "10.0.8",
+  "erc_violations": 0,
+  "drc_violations": 0,
+  "unconnected_items": 0,
+  "schematic_parity_issues": 0,
+  "ignored_drc_categories": 0,
+  "independent_audit_checks": 400,
+  "deep_pin_spec_audit_checks": 409,
+  "logical_pins_reviewed": 185,
+  "physical_electrical_pads_reviewed": 187,
+  "mcp_tests": {
+    "passed": 108,
+    "failed": 0,
+    "skipped": 0
+  },
+  "fan_driver_host_cases": 13,
+  "sensor_host_cases": 9,
+  "crc_vectors": 3,
+  "board": {
+    "width_mm": 40,
+    "height_mm": 14,
+    "thickness_mm": 1,
+    "layers": 4,
+    "footprints": 66,
+    "purchased_parts": 53,
+    "bom_lines": 25,
+    "track_segments": 584,
+    "vias": 52,
+    "copper_pours": 4,
+    "via_only_rule_areas": 178
+  },
+  "3d_extent_mm": [
+    40.0,
+    14.0,
+    6.140000000000001
+  ],
+  "visual_review": [
+    "Native KiCad four-layer copper plots",
+    "Actual KiCad top/bottom renders",
+    "Schematic PDF",
+    "Top/bottom assembly PDFs",
+    "Manufacturing, deep-review and purchasing BOM PDFs"
+  ],
+  "inputs_sha256": {
+    "hardware\\gas-array.kicad_pcb": "a935477d7ea6345abf96a5e63be890c5b732d6f49999fa0f8712b43d5536726c",
+    "hardware\\gas-array.kicad_sch": "b1974358c58cae46e4b8f5c900816cb3bea7042c2176fcfae05c8f6479e972ba",
+    "hardware\\gas-array.kicad_pro": "6f9c59f7b3fec572b90e7c7594073859aed0c494f3e9c9f58eaefe3b2616eb19",
+    "reports\\actual-netlist.xml": "d34096b816bb03c10fa7df6cf1ac8078ea8102bd6eb78481c4888af63e17f66f"
+  },
+  "physical_validation": {
+    "performed": false,
+    "acceptance_procedure": "MANUFACTURING.txt",
+    "unresolved": [
+      "Actual fan startup and locked-rotor current",
+      "Total Qwiic current, source/cable drop and ringing",
+      "All sensor supply voltages including <=50mV Bosch VDD ripple",
+      "Boost PFM/no-load ripple, transients, negative turn-off spike, temperature and fault recovery",
+      "Sensor identities/self-test on assembled board",
+      "Gas calibration and temperature/airflow coupling; local sensor range 0-50C"
+    ]
+  },
+  "limitations": [
+    "CAD checks and typical capacitor models are not physical proof.",
+    "STL is a visualization assembly, not a watertight single printable object.",
+    "No watchdog: I2C loss can leave fan in its last state.",
+    "No binding supplier quote or order has been obtained."
+  ],
+  "package_verification": {
+    "passed": true,
+    "zip_crc_and_sha256_verified": true,
+    "fresh_extraction_checks": {
+      "erc": {
+        "passed": true,
+        "violations": 0
+      },
+      "drc": {
+        "passed": true,
+        "violations": 0
+      }
+    },
+    "extracted_CAD_matches_audited_sources": true,
+    "requires": "KiCad 10 plus standard libraries; custom symbols, footprints and models included"
+  }
+}

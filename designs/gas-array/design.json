@@ -1,0 +1,109 @@
+{
+  "name": "Gas Array Rev A",
+  "status": "CAD VERIFIED - READY FOR INSPECTION AND PROTOTYPE FABRICATION; PHYSICAL VALIDATION PENDING",
+  "confirmed": {
+    "width_mm": 40,
+    "height_mm": 14,
+    "mounting_screws": "M1.6",
+    "mounting_hole_diameter_mm": 1.8,
+    "qwiic_connectors": 2,
+    "sgp_part": "SGP41",
+    "maximum_screw_head_diameter_mm": 3.0
+  },
+  "architecture": {
+    "supply": "3.3 V through either Qwiic socket; sockets wired in parallel",
+    "regulated_supply": "1.8 V for ENS160 VDD and the four Bosch sensors' VDD; all VDDIO at 3.3 V",
+    "regulator": "AP2112K-1.8TRG1",
+    "translator": "LTC4316CDD#PBF; XORL=GND, XORH divider 1.00 Mohm upper / 392 kohm lower, both 1%; 7-bit XOR mask 0x40",
+    "default_bus_hz": 100000,
+    "target_layers": 4,
+    "target_thickness_mm": 1.0
+  },
+  "sensors": [
+    {
+      "reference": "U1",
+      "part": "BME688",
+      "native_address": "0x76",
+      "host_address": "0x76",
+      "bus": "main",
+      "position_mm": [
+        12,
+        4
+      ]
+    },
+    {
+      "reference": "U2",
+      "part": "BME688",
+      "native_address": "0x77",
+      "host_address": "0x77",
+      "bus": "main",
+      "position_mm": [
+        20,
+        4
+      ]
+    },
+    {
+      "reference": "U3",
+      "part": "BME688",
+      "native_address": "0x76",
+      "host_address": "0x36",
+      "bus": "translated",
+      "position_mm": [
+        28,
+        4
+      ]
+    },
+    {
+      "reference": "U4",
+      "part": "SGP41",
+      "native_address": "0x59",
+      "host_address": "0x59",
+      "bus": "main",
+      "position_mm": [
+        12,
+        10
+      ]
+    },
+    {
+      "reference": "U5",
+      "part": "ENS160",
+      "native_address": "0x52",
+      "host_address": "0x52",
+      "bus": "main",
+      "position_mm": [
+        20,
+        10
+      ]
+    },
+    {
+      "reference": "U6",
+      "part": "BME690",
+      "native_address": "0x77",
+      "host_address": "0x37",
+      "bus": "translated",
+      "position_mm": [
+        28,
+        10
+      ]
+    }
+  ],
+  "release_checks": [
+    "datasheet pin and footprint review",
+    "explicit exported pin/net audit",
+    "no ERC violations",
+    "no DRC violations including schematic parity",
+    "outline and M1.6 head clearance audit",
+    "real KiCad 3D and schematic visual review",
+    "Gerber/drill/BOM/placement export verification",
+    "power and pull-up calculations",
+    "documented ESP32 bring-up procedure"
+  ],
+  "physical_validation_required": [
+    "assembly inspection",
+    "power rails and startup droop",
+    "I2C edges and unique address acknowledgement",
+    "all six sensors communicate and return valid data",
+    "heater operation and thermal cross-coupling",
+    "gas response/recovery and classification training"
+  ]
+}

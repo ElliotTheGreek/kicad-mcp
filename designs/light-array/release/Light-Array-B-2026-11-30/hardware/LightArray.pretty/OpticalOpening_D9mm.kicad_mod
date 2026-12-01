@@ -1,0 +1,7 @@
+(footprint "OpticalOpening_D9mm" (version 20260206) (generator "kicad-mcp-server") (layer "F.Cu")
+ (descr "9.00 mm routed unplated central opening; 0.5 mm mechanical courtyard on both faces") (attr exclude_from_pos_files exclude_from_bom)
+ (property "Reference" "H5" (at 0 0) (layer "F.Fab") (effects (font (size 1 1) (thickness .1))))
+ (property "Value" "9mm CENTER OPENING" (at 0 0) (layer "F.Fab") (effects (font (size 1 1) (thickness .1)) hide))
+ (fp_circle (center 0 0) (end 4.5 0) (stroke (width .05) (type solid)) (fill none) (layer "Edge.Cuts"))
+ (fp_circle (center 0 0) (end 5 0) (stroke (width .05) (type solid)) (fill none) (layer "F.CrtYd"))
+ (fp_circle (center 0 0) (end 5 0) (stroke (width .05) (type solid)) (fill none) (layer "B.CrtYd")))

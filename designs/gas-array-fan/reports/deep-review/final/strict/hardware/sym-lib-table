@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "MCP_gas-array") (type KiCad) (uri "${KIPRJMOD}/MCP_gas-array.kicad_sym") (options "") (descr "Circuit builder symbols")))

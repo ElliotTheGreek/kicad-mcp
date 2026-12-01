@@ -1,0 +1,153 @@
+GAS ARRAY REV C - PROTOTYPE MANUFACTURING HANDOFF
+Prepared 2026-11-30. Request prices for ONE and TWO assembled boards.
+
+STATUS
+Rev C supersedes the previously emailed Rev B archives. Do not build Rev B.
+Read DEEP-REVIEW.txt for the corrections and the pin/specification audit.
+Electrical CAD and host software validation passed. No physical prototype has
+been powered or measured. This is a prototype release, not proven production.
+Please provide DFM/assembly review and exact turnkey price before fabrication.
+
+WHAT TO SEND
+gas-array-rev-c-fabrication.zip: bare PCB Gerbers and separate plated/unplated
+drills, drill maps and fabrication notes. Do not fabricate from assembly PDFs.
+gas-array-rev-c-manufacturing.zip: complete handoff, BOM, placement, schematics,
+assembly drawings, KiCad source, 3D STEP/STL, validation and test instructions.
+fabrication/purchasing-bom.csv: 25 unique MPNs, 53 placed components per board.
+fabrication/assembly-positions.csv: placement file for purchased parts only.
+fabrication/assembly-top.pdf and assembly-bottom.pdf: orientation references.
+reports/schematic.pdf: electrical schematic; hardware/ holds editable KiCad.
+fabrication/gas-array.step and gas-array-assembly.stl: assembly models.
+
+PCB ORDER SPECIFICATION
+40 x 14 mm finished outline; 1.0 mm nominal FR-4; four copper layers.
+F.Cu / In1.Cu / In2.Cu / B.Cu. Nominal 35 um copper per layer.
+In1 primarily 3.3 V; In2 primarily GND. Top/bottom ground pours.
+0.20 mm minimum trace; 0.15 mm clearance; 0.30 mm copper-to-edge.
+52 through vias: 0.60 mm lands / 0.30 mm drill.
+J3: TWO 0.80 mm plated fan-wire holes; 1.80 mm lands; 2.54 mm spacing.
+H1-H4: FOUR 1.80 mm NPTH mounting holes; M1.6 screws, head <=3.0 mm.
+ENIG preferred; green mask/white silk, both sides. Standard 1mm four-layer
+dielectric stack acceptable; no controlled impedance requirement.
+Electrical flying-probe test of bare boards requested.
+
+ASSEMBLY INSTRUCTIONS
+Turnkey sourcing and SMT assembly on BOTH sides, all 53 purchased parts.
+The bare PCB quantity may exceed the requested one/two populated units.
+Please quote returning remaining bare boards and surplus expensive parts.
+No installed MCU, no programming of this sensor board is needed.
+J3, JP1, TP1-TP7 and H1-H4 are bare-board features, not placed components.
+J3 wires/fan are not included in the BOM. Do not fit a connector body at J3.
+Keep the normally bridged JP1 copper jumper intact.
+No part substitutions without approval, especially U10 TPS2553DBVR-1
+(latch-off suffix is essential), Bosch sensor variants, feedback resistors,
+and L1 saturation rating/short-terminal orientation.
+R13=73.2k, R14=10k, both 0.1%; R12=37.4k 1%; R9/R10=1k 1%.
+R2=100k 1%, R3=39.2k 1%. C9/C10/C14=4.7uF 16V 0603, current
+Murata GRM188R61C475KE11D. C16/C20/C21=22uF 10V 0805.
+No drilled vias overlap component solder lands. TP7 is a bare test point
+with an intentional via. Filled/capped via-in-pad assembly is not required.
+L1 manufacturer short terminal/pin2 connects to U11 SW. Check its footprint
+and orientation against the Coilcraft drawing linked in the BOM.
+D1 cathode/bar pin1 goes to +5V; anode pin2 to GND.
+Check pin1 orientation of all sensors, translator and fan ICs against the
+schematic/netlist and assembly drawings. Pick-and-place rotation conventions
+must be confirmed by the assembler; bottom coordinates are not pre-mirrored.
+The C13 ground pad has a direct ground-zone connection by design.
+Use panel rails/fiducials and handling tooling as needed. Request a panel
+preview before production; keep tabs and depanelization stress away from
+sensor ports and critical lands. Finished unit must retain 40 x 14 mm outline.
+Do not alter board outline or sensor/connector centers to fit a panel.
+
+SENSOR HANDLING
+These are contamination-sensitive MOX gas sensors. Review all manufacturers'
+soldering/storage instructions before assembly. Use a qualified common profile.
+Use a 125 um stencil for this assembly (SGP41 permits 125-150 um).
+Smallest rectangular aperture area ratio is 0.773 at 125 um; the assembler
+must qualify paste release and exposed-pad coverage.
+SGP41: no-clean Type 3 paste; 245 C peak for up to
+30 seconds; sensor side in FINAL reflow pass. No manual/vapor-phase soldering
+for SGP41; do not wash or ultrasonically clean populated gas sensors.
+Keep ports open and free of adhesive, flux residue, coating and packaging dust.
+Shield SGP41 from direct light in the enclosure without obstructing gas flow.
+Request optical inspection plus X-ray review of hidden LGA/DFN/exposed joints.
+
+POWER AND WIRING
+J1/J2 Qwiic are parallel: 1 GND, 2 +3.3V, 3 SDA, 4 SCL. Never feed 5V there.
+Use ONE regulated 3.3V source with 1A available to THIS board plus separate
+budget for ESP32/other loads. Use short, current-rated 28 AWG Qwiic cable;
+a generic ESP32 3.3V pin is not automatically adequate. JST SH specifies
+1A with 28 AWG wire; this is the TOTAL chain current, not fan output current;
+the fan current-limit case plus estimated sensor transients approaches it.
+J3 square pad1 / 5V+ = RED fan lead; round pad2 / GND = BLACK fan lead.
+Output intended for a 5V 0.20A two-wire fan, ON/OFF only.
+Fan controller I2C address 0x41. Power-up enables are held low in hardware.
+No tachometer, PWM or communication-loss watchdog is provided.
+Loss of I2C can leave the last commanded state active. MCU reset alone does
+not reset the expander; constructing Fan(i2c) explicitly commands OFF.
+Do not back-feed J3 with another supply. Do not hot-plug fan wires.
+Start at room temperature. Intended local sensor range is 0-50 C, dry and
+non-condensing. Self-heating may lower the permitted enclosure ambient.
+Do not drive SDA/SCL from a powered host into an unpowered sensor board.
+
+PROTOTYPE ACCEPTANCE - NOT YET PERFORMED
+1. Inspect soldering and polarity; check shorts with power disconnected.
+2. Fan disconnected, current-limited 3.3V bench supply; verify fan remains OFF
+   at power-up, nominal 3.3V and 1.8V rails, and no unexplained heating.
+3. With chosen ESP32 and 100kHz I2C, construct Fan(i2c) to command OFF, then
+   run bringup.run(i2c). Expected addresses: 36 37 41 52 59 76 77 (7-bit hex).
+   The script checks sensor identities, SGP serial CRC and pixel self-test.
+4. Provide the rated 3.3V source before enabling the boost. First use an
+   electronic/resistive load up to 200mA at J3. Scope output ramp/ripple and
+   input/1.8V droop. Confirm about 5V loaded (target 4.75-5.25V) and 1.8V
+   remains 1.71-1.98V, with <=50mV peak-to-peak ripple at Bosch VDD pins.
+   Measure at sensor pins with short probe grounds, not only supply terminals.
+   Target board input 3.0-3.465V throughout start/heating/load transients.
+   Include OFF, no load, light load/PFM, full load and removal/start transients.
+   PWM feedback calculation is not a PFM or transient voltage guarantee.
+   Check J3 turn-off undershoot does not violate TPS61023 VOUT -0.3V limit.
+   Scope cable/input ringing at power connection and fan transitions; if the
+   input is not clean, qualify damping/bulk capacitance and re-test. TI suggests
+   bulk electrolytic/tantalum capacitance for long input cables.
+   Verify fan OFF and capacitor discharge after command.
+5. Connect the actual 0.2A fan with power removed. Measure startup/inrush,
+   repeat at least 100 starts and stops with all heaters active and the intended
+   cable. Require reliable startup, no latch trips or sensor/ESP resets.
+   A 0.2A nameplate does not specify startup/locked-rotor current. This is an
+   unresolved compatibility measurement, not a guaranteed motor-start rating.
+6. Using a controlled electronic-load overload (not a loose-wire short),
+   verify input limiting/latch-off, FAULTn reading and explicit off/on recovery.
+   Programmed input limit is approximately 0.630-0.771A over resistor tolerance.
+   Measure TOTAL Qwiic current with all heaters during startup, overload and
+   fault recovery; require <=1A and acceptable connector/cable temperature.
+   Estimated 0.939A fault-plus-sensor current uses some typical values and is
+   not a guaranteed worst case. Stop and revise power delivery if exceeded.
+7. Scope both I2C bus segments; log >=1000 readings per sensor, cold starts,
+   MCU-only resets and intentional communication loss. Require both segments
+   <=1us rise time at 100kHz and valid LOW levels at every receiving device.
+   Document state behavior. Do not assume the same chain supports 400kHz.
+8. Record temperatures and sensor baselines fan OFF/ON, all heaters OFF/ON,
+   in the intended enclosure. Validate gas response with controlled samples.
+   Check local temperatures remain 0-50C. Scope the 1.8V regulator through
+   cold start and heater steps: <=1.98V including overshoot is essential for ENS160.
+   This hardware has no trained gas classifier or gas-specific calibration.
+   Record instrument traces, board serial, source/cable/fan details and results.
+   A failed acceptance test blocks a production release and requires a fix.
+
+SOFTWARE
+Copy firmware/fan.py and bringup.py to MicroPython on the ESP32.
+Choose I2C pins for the actual ESP32 board; none are assumed here.
+  from fan import Fan
+  fan = Fan(i2c)       # commands OFF
+  import bringup
+  bringup.run(i2c)
+  fan.on()            # staged enable; raises on fault or I2C error
+  fan.poll()          # call regularly; fault triggers best-effort OFF
+  fan.off()
+Host simulations validate protocol handling, not physical fan rotation.
+
+3D FILE NOTES
+Models represent the populated assembly without fan, wires, screws or enclosure.
+STL is a visualization mesh of separate touching/overlapping solids, not a
+single watertight printable object. Use STEP for mechanical CAD. L1 and ENS160
+use simplified nominal envelopes. Check datasheet tolerances for enclosure fit.

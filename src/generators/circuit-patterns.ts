@@ -117,12 +117,13 @@ export const LED_DRIVER_LM317: CircuitPattern = {
   ],
   connections: [
     { from: { component: 'VIN', pin: '1' }, to: { component: 'C1', pin: '1' }, netName: 'VIN' },
-    { from: { component: 'C1', pin: '1' }, to: { component: 'U1', pin: 'IN' }, netName: 'VIN' },
+    { from: { component: 'C1', pin: '1' }, to: { component: 'U1', pin: 'VI' }, netName: 'VIN' },
     { from: { component: 'C1', pin: '2' }, to: { component: 'GND', pin: '1' }, netName: 'GND' },
-    { from: { component: 'U1', pin: 'OUT' }, to: { component: 'D1', pin: 'A' }, netName: 'LED_ANODE' },
-    { from: { component: 'D1', pin: 'K' }, to: { component: 'R1', pin: '1' }, netName: 'LED_CATHODE' },
-    { from: { component: 'R1', pin: '2' }, to: { component: 'U1', pin: 'ADJ' }, netName: 'SENSE' },
-    { from: { component: 'R1', pin: '2' }, to: { component: 'GND', pin: '1' }, netName: 'GND' },
+    // TI LM317 current regulator: OUT -> sense resistor -> ADJ/load -> ground.
+    { from: { component: 'U1', pin: 'VO' }, to: { component: 'R1', pin: '1' }, netName: 'REG_OUT' },
+    { from: { component: 'R1', pin: '2' }, to: { component: 'U1', pin: 'ADJ' }, netName: 'LED_ANODE' },
+    { from: { component: 'R1', pin: '2' }, to: { component: 'D1', pin: 'A' }, netName: 'LED_ANODE' },
+    { from: { component: 'D1', pin: 'K' }, to: { component: 'GND', pin: '1' }, netName: 'GND' },
   ],
   calculateValues: (params) => {
     const iLed = (params.ledCurrent || 350) / 1000; // mA to A
@@ -145,7 +146,7 @@ export const LINEAR_REGULATOR_78XX: CircuitPattern = {
   category: 'voltage_regulator',
   keywords: ['regulator', 'linear', '7805', '7812', '7833', 'fixed', 'voltage'],
   parameters: [
-    { name: 'outputVoltage', description: 'Output voltage', type: 'enum', options: ['3.3', '5', '9', '12'], default: '5' },
+    { name: 'outputVoltage', description: 'Output voltage', type: 'enum', options: ['5', '9', '12'], default: '5' },
     { name: 'inputVoltage', description: 'Input voltage', type: 'number', unit: 'V', default: 12 },
   ],
   components: [
@@ -170,7 +171,6 @@ export const LINEAR_REGULATOR_78XX: CircuitPattern = {
   calculateValues: (params) => {
     const voltage = params.outputVoltage || '5';
     const partMap: Record<string, string> = {
-      '3.3': 'L7833',
       '5': 'L7805',
       '9': 'L7809',
       '12': 'L7812',
@@ -196,10 +196,10 @@ export const LDO_REGULATOR: CircuitPattern = {
   ],
   connections: [
     { from: { component: 'VIN', pin: '1' }, to: { component: 'C1', pin: '1' }, netName: 'VIN' },
-    { from: { component: 'C1', pin: '1' }, to: { component: 'U1', pin: 'IN' }, netName: 'VIN' },
+    { from: { component: 'C1', pin: '1' }, to: { component: 'U1', pin: 'VI' }, netName: 'VIN' },
     { from: { component: 'C1', pin: '2' }, to: { component: 'GND', pin: '1' }, netName: 'GND' },
     { from: { component: 'U1', pin: 'GND' }, to: { component: 'GND', pin: '1' }, netName: 'GND' },
-    { from: { component: 'U1', pin: 'OUT' }, to: { component: 'C2', pin: '1' }, netName: 'VOUT' },
+    { from: { component: 'U1', pin: 'VO' }, to: { component: 'C2', pin: '1' }, netName: 'VOUT' },
     { from: { component: 'C2', pin: '2' }, to: { component: 'GND', pin: '1' }, netName: 'GND' },
   ],
   calculateValues: () => ({}),
@@ -243,8 +243,8 @@ export const ESD_PROTECTION: CircuitPattern = {
   ],
   connections: [
     { from: { component: 'SIG_IN', pin: '1' }, to: { component: 'R1', pin: '1' }, netName: 'SIG_IN' },
-    { from: { component: 'R1', pin: '2' }, to: { component: 'D1', pin: 'A' }, netName: 'SIG_PROTECTED' },
-    { from: { component: 'D1', pin: 'K' }, to: { component: 'GND', pin: '1' }, netName: 'GND' },
+    { from: { component: 'R1', pin: '2' }, to: { component: 'D1', pin: 'A1' }, netName: 'SIG_PROTECTED' },
+    { from: { component: 'D1', pin: 'A2' }, to: { component: 'GND', pin: '1' }, netName: 'GND' },
   ],
   calculateValues: () => ({}),
 };
@@ -359,10 +359,11 @@ export const LEVEL_SHIFTER: CircuitPattern = {
     { id: 'R2', type: 'resistor', symbol: 'Device:R', value: '10k', required: true, description: 'High side pull-up' },
   ],
   connections: [
-    { from: { component: 'VCC_LOW', pin: '1' }, to: { component: 'R1', pin: '1' }, netName: 'VCC_3V3' },
+    { from: { component: 'VCC_LOW', pin: '1' }, to: { component: 'R1', pin: '1' }, netName: 'VCC_LOW' },
     { from: { component: 'R1', pin: '2' }, to: { component: 'Q1', pin: 'S' }, netName: 'SIG_LOW' },
-    { from: { component: 'Q1', pin: 'S' }, to: { component: 'Q1', pin: 'G' }, netName: 'SIG_LOW' },
-    { from: { component: 'VCC_HIGH', pin: '1' }, to: { component: 'R2', pin: '1' }, netName: 'VCC_5V' },
+    // Nexperia AN10441: gate stays at the lower supply, not the signal/source.
+    { from: { component: 'VCC_LOW', pin: '1' }, to: { component: 'Q1', pin: 'G' }, netName: 'VCC_LOW' },
+    { from: { component: 'VCC_HIGH', pin: '1' }, to: { component: 'R2', pin: '1' }, netName: 'VCC_HIGH' },
     { from: { component: 'R2', pin: '2' }, to: { component: 'Q1', pin: 'D' }, netName: 'SIG_HIGH' },
   ],
   calculateValues: () => ({}),

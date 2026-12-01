@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "zip_crc_and_sha256_verified": true,
+  "fresh_extraction_checks": {
+    "erc": {
+      "passed": true,
+      "violations": 0
+    },
+    "drc": {
+      "passed": true,
+      "violations": 0
+    }
+  },
+  "extracted_CAD_matches_audited_sources": true,
+  "requires": "KiCad 10 plus standard libraries; custom symbols, footprints and models included"
+}

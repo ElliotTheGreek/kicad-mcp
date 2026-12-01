@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "scope": "Via annulus against conservative SMD-pad bounding boxes; intentional two thermal vias and unpopulated test pads exempt",
+  "minimum_other_pad_gap_mm": 0.1549999999999997,
+  "hits": [
+    {
+      "reference": "U8",
+      "pad": "33",
+      "net": "/GND",
+      "via_mm": [
+        34.425,
+        33.425
+      ],
+      "bbox_annulus_gap_mm": -0.275,
+      "allowed": true
+    },
+    {
+      "reference": "U8",
+      "pad": "33",
+      "net": "/GND",
+      "via_mm": [
+        35.575,
+        33.425
+      ],
+      "bbox_annulus_gap_mm": -0.275,
+      "allowed": true
+    },
+    {
+      "reference": "TP11",
+      "pad": "1",
+      "net": "/VCNL_INT",
+      "via_mm": [
+        30.4692,
+        34.025
+      ],
+      "bbox_annulus_gap_mm": -0.275,
+      "allowed": true
+    },
+    {
+      "reference": "TP12",
+      "pad": "1",
+      "net": "/LED_RESET",
+      "via_mm": [
+        38.0,
+        40.75
+      ],
+      "bbox_annulus_gap_mm": -0.275,
+      "allowed": true
+    }
+  ],
+  "unexpected": [],
+  "pcb_sha256": "2022f21be92650bd2935fab72a30888d504ca824a4667b77b163c384b796f56e"
+}

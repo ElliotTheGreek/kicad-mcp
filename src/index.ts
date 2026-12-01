@@ -26,6 +26,7 @@ async function main(): Promise<void> {
 
     process.on('SIGINT', () => shutdown('SIGINT'));
     process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.stdin.on('end', () => shutdown('stdin closed'));
 
   } catch (error) {
     logger.error('Failed to start server', {

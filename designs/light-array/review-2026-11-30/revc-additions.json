@@ -1,0 +1,95 @@
+{
+  "additions": [
+    {
+      "reference": "U12",
+      "value": "PCA9306DCTR",
+      "footprint": "LightArray:TI_DCT0008A_SSOP8",
+      "uuid": "9b631173-1a72-409d-9200-cdf0402aecdf",
+      "x": 32.2,
+      "y": 24,
+      "rotation": 0,
+      "nets": {
+        "1": "GND",
+        "2": "V1V8",
+        "3": "SCL_1V8",
+        "4": "SDA_1V8",
+        "5": "SDA",
+        "6": "SCL",
+        "7": "I2C_BIAS",
+        "8": "I2C_BIAS"
+      }
+    },
+    {
+      "reference": "R26",
+      "value": "200k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "uuid": "06357aea-dca3-43dc-a260-80361d6025a3",
+      "x": 35.5,
+      "y": 27,
+      "rotation": 0,
+      "nets": {
+        "1": "V3V3",
+        "2": "I2C_BIAS"
+      }
+    },
+    {
+      "reference": "R27",
+      "value": "1.5k 1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "uuid": "dbf0f563-5c24-48de-8e67-22d610ed2f91",
+      "x": 7,
+      "y": 31.75,
+      "rotation": 0,
+      "nets": {
+        "1": "V1V8",
+        "2": "GND"
+      }
+    },
+    {
+      "reference": "C26",
+      "value": "100pF C0G",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "uuid": "58d2288b-f86a-4d21-a6b2-58ac60e2281a",
+      "x": 35.5,
+      "y": 28.5,
+      "rotation": 0,
+      "nets": {
+        "1": "I2C_BIAS",
+        "2": "GND"
+      }
+    },
+    {
+      "reference": "C27",
+      "value": "1uF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "15a3e200-22f4-45a4-9d8a-079a0ee4db65",
+      "x": 31,
+      "y": 29.5,
+      "rotation": 0,
+      "nets": {
+        "1": "V1V8",
+        "2": "GND"
+      }
+    },
+    {
+      "reference": "C28",
+      "value": "4.7uF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "3250a04b-1089-4be4-a54f-e4358bc39fff",
+      "x": 10,
+      "y": 24,
+      "rotation": 0,
+      "nets": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    }
+  ],
+  "changes": {
+    "R8": "1.5k 1%",
+    "C23": "4.7uF",
+    "C24": "4.7uF",
+    "U7": "SST25PF040C-40I/SN"
+  },
+  "sheet_uuid": "3a26ef00-f5fa-464d-a24c-2b1c47679570"
+}

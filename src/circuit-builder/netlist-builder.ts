@@ -16,6 +16,7 @@ import {
 import { getSymbol, getComponent } from './session.js';
 import { getPinFromSymbol } from './symbol-builder.js';
 import { logger } from '../utils/logger.js';
+import { loadLibrarySymbol } from './library-loader.js';
 
 // ============================================================================
 // Pin Reference Parsing
@@ -26,7 +27,7 @@ import { logger } from '../utils/logger.js';
  */
 export function parsePinReference(ref: string): PinReference | null {
   // Format: "Component.Pin" or "Component.PinNumber"
-  const match = ref.match(/^([A-Za-z]+\d*)\.(.+)$/);
+  const match = ref.match(/^(#?[A-Za-z]+\d*)\.(.+)$/);
   if (!match) {
     logger.warn('Invalid pin reference format', { ref });
     return null;
@@ -35,8 +36,7 @@ export function parsePinReference(ref: string): PinReference | null {
   const [, component, pin] = match;
 
   // Try to parse pin as number
-  const pinNum = parseInt(pin, 10);
-  const pinValue = isNaN(pinNum) ? pin : pinNum;
+  const pinValue = pin; // Alphanumeric package pads (e.g. 1A) must remain intact.
 
   return {
     component,
@@ -101,11 +101,13 @@ export function resolvePin(
       }
     }
   } else {
-    // Library symbol - we don't have full pin info, but we can track the reference
-    // For library symbols, pin is used as-is
-    pinNumber = String(ref.pin);
-    pinName = String(ref.pin);
+    const pins = loadLibrarySymbol(component.symbol).pins;
+    const named = pins.filter(p => p.name === String(ref.pin));
+    pinDef = pins.find(p => String(p.number) === String(ref.pin)) || (named.length === 1 ? named[0] : null);
+    if (pinDef) { pinNumber = String(pinDef.number); pinName = pinDef.name; }
   }
+
+  if (!pinDef) return null;
 
   return {
     component,
@@ -130,6 +132,8 @@ export function validatePinReference(
   if (!component) {
     return { valid: false, error: `Component "${ref.component}" not found` };
   }
+
+  if (!resolvePin(session, ref)) return { valid: false, error: `Pin "${ref.pin}" not found on component "${ref.component}"` };
 
   // For custom symbols, verify the pin exists
   if (typeof component.symbol === 'string') {
@@ -163,8 +167,8 @@ export function connect(
   netName?: string
 ): Connection | null {
   // Parse references if strings
-  const fromRef = typeof from === 'string' ? parsePinReference(from) : from;
-  const toRef = typeof to === 'string' ? parsePinReference(to) : to;
+  let fromRef = typeof from === 'string' ? parsePinReference(from) : from;
+  let toRef = typeof to === 'string' ? parsePinReference(to) : to;
 
   if (!fromRef || !toRef) {
     logger.error('Invalid pin reference in connect', { from, to });
@@ -184,6 +188,9 @@ export function connect(
     return null;
   }
 
+  fromRef = { component: fromRef.component, pin: resolvePin(session, fromRef)!.pinNumber };
+  toRef = { component: toRef.component, pin: resolvePin(session, toRef)!.pinNumber };
+
   // Create the connection
   const connection: Connection = {
     from: fromRef,
@@ -192,6 +199,7 @@ export function connect(
   };
 
   session.connections.push(connection);
+  try { mergeConnectionsIntoNets(session); } catch (error) { session.connections.pop(); throw error; }
 
   // If netName is provided, also add to the named net
   if (netName) {
@@ -246,16 +254,16 @@ export function createNamedNet(
     const ref = typeof pin === 'string' ? parsePinReference(pin) : pin;
     if (!ref) {
       logger.warn('Invalid pin in net definition', { pin, netName: name });
-      continue;
+      return null;
     }
 
     const validation = validatePinReference(session, ref);
     if (!validation.valid) {
       logger.warn('Invalid pin reference in net', { ref: formatPinReference(ref), error: validation.error });
-      continue;
+      return null;
     }
 
-    nodes.push(ref);
+    nodes.push({ component: ref.component, pin: resolvePin(session, ref)!.pinNumber });
   }
 
   if (nodes.length === 0) {
@@ -263,6 +271,8 @@ export function createNamedNet(
     return null;
   }
 
+  if (!name.trim()) throw new Error("Net name must not be empty");
+  const oldNets = structuredClone(session.nets);
   // Create or update the net
   let net = session.nets.get(name);
   if (net) {
@@ -281,6 +291,8 @@ export function createNamedNet(
     session.nets.set(name, net);
   }
 
+  try { mergeConnectionsIntoNets(session); } catch (error) { session.nets = oldNets; throw error; }
+
   logger.debug('Named net created/updated', { name, nodeCount: net.nodes.length });
 
   return net;
@@ -295,67 +307,56 @@ export function createNamedNet(
  * This converts Connection[] into complete NetDefinition entries
  */
 export function mergeConnectionsIntoNets(session: CircuitSession): Map<string, NetDefinition> {
-  const netMap = new Map<string, NetDefinition>();
-  let autoNetCounter = 1;
-
-  // Start with existing named nets
-  for (const [name, net] of session.nets) {
-    netMap.set(name, { ...net, nodes: [...net.nodes] });
+  const parent = new Map<string, string>();
+  const refs = new Map<string, PinReference>();
+  const names = new Map<string, Set<string>>();
+  function key(ref: PinReference): string {
+    const resolved = resolvePin(session, ref);
+    if (!resolved) throw new Error(`Invalid pin: ${formatPinReference(ref)}`);
+    const canonical = { component: ref.component, pin: resolved.pinNumber };
+    const id = formatPinReference(canonical);
+    refs.set(id, canonical);
+    if (!parent.has(id)) parent.set(id, id);
+    return id;
   }
-
-  // Process each connection
+  function root(id: string): string {
+    const p = parent.get(id)!;
+    if (p === id) return id;
+    const r = root(p); parent.set(id, r); return r;
+  }
+  function union(a: string, b: string) { parent.set(root(b), root(a)); }
+  function label(id: string, name: string) {
+    if (!names.has(id)) names.set(id, new Set());
+    names.get(id)!.add(name);
+  }
+  for (const net of session.nets.values()) {
+    const ids = net.nodes.map(key);
+    ids.forEach(id => { union(ids[0], id); label(id, net.name); });
+  }
   for (const conn of session.connections) {
-    const fromKey = formatPinReference(conn.from);
-    const toKey = formatPinReference(conn.to);
-
-    // Find existing nets for these pins
-    let fromNet: string | null = null;
-    let toNet: string | null = null;
-
-    for (const [netName, net] of netMap) {
-      for (const node of net.nodes) {
-        const nodeKey = formatPinReference(node);
-        if (nodeKey === fromKey) fromNet = netName;
-        if (nodeKey === toKey) toNet = netName;
-      }
-    }
-
-    if (conn.netName) {
-      // Use specified net name
-      let net = netMap.get(conn.netName);
-      if (!net) {
-        net = { name: conn.netName, nodes: [] };
-        netMap.set(conn.netName, net);
-      }
-      addPinToNet(net, conn.from);
-      addPinToNet(net, conn.to);
-    } else if (fromNet && toNet && fromNet !== toNet) {
-      // Both pins already in different nets - merge them
-      const keepNet = netMap.get(fromNet)!;
-      const mergeNet = netMap.get(toNet)!;
-
-      for (const node of mergeNet.nodes) {
-        addPinToNet(keepNet, node);
-      }
-      netMap.delete(toNet);
-    } else if (fromNet) {
-      // Add 'to' pin to existing net
-      addPinToNet(netMap.get(fromNet)!, conn.to);
-    } else if (toNet) {
-      // Add 'from' pin to existing net
-      addPinToNet(netMap.get(toNet)!, conn.from);
-    } else {
-      // Create new auto-named net
-      const netName = `Net_${autoNetCounter++}`;
-      const net: NetDefinition = {
-        name: netName,
-        nodes: [conn.from, conn.to],
-      };
-      netMap.set(netName, net);
-    }
+    const a = key(conn.from), b = key(conn.to);
+    union(a, b);
+    if (conn.netName) label(a, conn.netName);
   }
-
-  return netMap;
+  const groups = new Map<string, { nodes: PinReference[]; names: Set<string> }>();
+  for (const [id, ref] of refs) {
+    const r = root(id);
+    if (!groups.has(r)) groups.set(r, { nodes: [], names: new Set() });
+    const group = groups.get(r)!;
+    group.nodes.push(ref);
+    for (const name of names.get(id) || []) group.names.add(name);
+  }
+  const result = new Map<string, NetDefinition>();
+  let auto = 1;
+  for (const group of groups.values()) {
+    if (group.names.size > 1) throw new Error(`Conflicting named nets are shorted: ${[...group.names].join(', ')}`);
+    let name = [...group.names][0];
+    if (!name) { do { name = `Net_${auto++}`; } while (session.nets.has(name) || result.has(name)); }
+    const existing = result.get(name);
+    if (existing) group.nodes.forEach(node => addPinToNet(existing, node));
+    else result.set(name, { ...session.nets.get(name), name, nodes: group.nodes });
+  }
+  return result;
 }
 
 /**
@@ -411,13 +412,11 @@ export function findNetForPin(
   const ref = typeof pin === 'string' ? parsePinReference(pin) : pin;
   if (!ref) return null;
 
-  const pinKey = formatPinReference(ref);
-
-  for (const net of session.nets.values()) {
-    const inNet = net.nodes.some((n) => formatPinReference(n) === pinKey);
-    if (inNet) {
-      return net;
-    }
+  const resolved = resolvePin(session, ref);
+  if (!resolved) return null;
+  const pinKey = `${ref.component}.${resolved.pinNumber}`;
+  for (const net of mergeConnectionsIntoNets(session).values()) {
+    if (net.nodes.some(n => formatPinReference(n) === pinKey)) return net;
   }
 
   return null;
@@ -450,24 +449,12 @@ export function findUnconnectedPins(session: CircuitSession): PinReference[] {
   const unconnected: PinReference[] = [];
 
   for (const component of session.components.values()) {
-    if (typeof component.symbol === 'string') {
-      const symbol = getSymbol(session, component.symbol);
-      if (symbol) {
-        for (const pin of symbol.pins) {
-          // Skip no-connect pins
-          if (pin.type === 'no_connect') continue;
-
-          const pinRef: PinReference = {
-            component: component.reference,
-            pin: pin.number,
-          };
-          if (!connectedPins.has(formatPinReference(pinRef))) {
-            unconnected.push(pinRef);
-          }
-        }
-      }
+    const pins = typeof component.symbol === 'string' ? getSymbol(session, component.symbol)?.pins || [] : loadLibrarySymbol(component.symbol).pins;
+    for (const pin of pins) {
+      if (pin.type === 'no_connect') continue;
+      const ref = { component: component.reference, pin: String(pin.number) };
+      if (!connectedPins.has(formatPinReference(ref))) unconnected.push(ref);
     }
-    // For library symbols, we can't enumerate pins without more info
   }
 
   return unconnected;

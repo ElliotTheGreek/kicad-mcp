@@ -1,395 +1,201 @@
 #!/usr/bin/env python3
-"""
-KiCad MCP Server - Python Bridge
-
-This bridge provides communication between the TypeScript MCP server
-and KiCad's IPC API (KiCad 9+). It runs as a subprocess and communicates
-via stdin/stdout JSON messages.
-
-Usage:
-    python -m kicad_bridge [--socket SOCKET] [--token TOKEN]
-"""
-
-import sys
-import json
+"""JSON-lines bridge to the real KiCad IPC API. stdout is protocol only."""
 import argparse
-import logging
-from typing import Any, Optional
-from dataclasses import dataclass, asdict
-
-# Configure logging to stderr (stdout is for IPC)
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s [%(levelname)s] %(message)s',
-    stream=sys.stderr
-)
-logger = logging.getLogger(__name__)
-
-
-@dataclass
-class BridgeResponse:
-    """Standard response format for bridge commands"""
-    success: bool
-    data: Optional[Any] = None
-    error: Optional[str] = None
+import json
+import math
+import os
+import pathlib
+import subprocess
+import sys
 
 
 class KiCadBridge:
-    """
-    Bridge between Node.js and KiCad IPC API.
-
-    This class handles communication with a running KiCad instance
-    via the IPC API introduced in KiCad 9.
-    """
-
-    def __init__(self, socket_path: Optional[str] = None, token: Optional[str] = None):
-        self.socket_path = socket_path
-        self.token = token
+    def __init__(self, socket_path=None, token=None):
+        self.socket_path, self.token = socket_path, token
         self.kicad = None
-        self.board = None
-        self.connected = False
 
-    def connect(self) -> BridgeResponse:
-        """Connect to KiCad IPC API"""
+    def connect(self, socket_path=None):
+        from kipy import KiCad
+        self.kicad = KiCad(socket_path=socket_path or self.socket_path,
+                           kicad_token=self.token or os.getenv('KICAD_API_TOKEN'),
+                           client_name='kicad-mcp-server', timeout_ms=10000)
+        version = self.kicad.get_version()  # Construction alone does not contact KiCad.
+        return {'connected': True, 'version': str(version)}
+
+    def board(self):
+        if self.kicad is None:
+            raise RuntimeError('Not connected to KiCad')
+        return self.kicad.get_board()  # Refresh the document; do not retain a stale board.
+
+    @staticmethod
+    def board_path(board):
+        return str(pathlib.Path(board.document.project.path) / board.name)
+
+    def get_board_info(self):
+        from kipy.board_types import BoardLayer
+        board = self.board()
+        edges = [s for s in board.get_shapes() if s.layer == BoardLayer.BL_Edge_Cuts]
+        points = [p for s in edges if hasattr(s, 'start') and hasattr(s, 'end') for p in (s.start, s.end)]
+        width = (max(p.x for p in points) - min(p.x for p in points)) / 1e6 if points else 0
+        height = (max(p.y for p in points) - min(p.y for p in points)) / 1e6 if points else 0
+        return {'path': self.board_path(board), 'width': width, 'height': height,
+                'layerCount': board.get_copper_layer_count(), 'componentCount': len(board.get_footprints()),
+                'netCount': len(board.get_nets()), 'trackCount': len(board.get_tracks())}
+
+    def get_components(self):
+        board = self.board()
+        return {'components': [
+            {'reference': fp.reference_field.text.value, 'value': fp.value_field.text.value,
+             'footprint': str(fp.definition.id), 'position': {'x': fp.position.x / 1e6, 'y': fp.position.y / 1e6},
+             'rotation': fp.orientation.degrees, 'layer': board.get_layer_name(fp.layer), 'locked': fp.locked}
+            for fp in board.get_footprints()]}
+
+    def get_nets(self):
+        board = self.board()
+        return {'nets': [{'name': net.name, 'code': net.code, 'nodes': [
+            {'reference': fp.reference_field.text.value, 'pin': pad.number}
+            for fp in board.get_footprints() for pad in fp.definition.pads if pad.net.name == net.name]}
+            for net in board.get_nets()]}
+
+    def footprint(self, board, reference):
+        matches = [fp for fp in board.get_footprints() if fp.reference_field.text.value == reference]
+        if len(matches) != 1:
+            raise ValueError(f'Expected one footprint {reference}, found {len(matches)}')
+        if matches[0].locked:
+            raise ValueError(f'Footprint {reference} is locked')
+        return matches[0]
+
+    def place_component(self, reference, x, y, rotation=0, layer='F.Cu'):
+        from kipy.geometry import Vector2, Angle
+        if not all(isinstance(v, (int, float)) and math.isfinite(v) for v in (x, y, rotation)):
+            raise ValueError('Coordinates and rotation must be finite numbers')
+        if layer not in ('F.Cu', 'B.Cu'):
+            raise ValueError('Footprints can only be placed on F.Cu or B.Cu')
+        board = self.board()
+        fp = self.footprint(board, reference)
+        commit = board.begin_commit()
         try:
-            # Import kipy (kicad-python)
-            from kipy import KiCad
+            if board.get_layer_name(fp.layer) != layer:
+                flipped = board.flip_items(fp)
+                if len(flipped) != 1:
+                    raise RuntimeError('KiCad did not flip the footprint')
+                fp = flipped[0]
+            fp.position = Vector2.from_xy_mm(x, y)
+            fp.orientation = Angle.from_degrees(rotation)
+            if len(board.update_items(fp)) != 1:
+                raise RuntimeError('KiCad did not update the footprint')
+            board.push_commit(commit, f'MCP: place {reference}')
+        except Exception:
+            board.drop_commit(commit)
+            raise
+        return {'reference': reference, 'position': {'x': x, 'y': y}, 'rotation': rotation, 'layer': layer}
 
-            # Connect to KiCad
-            if self.socket_path and self.token:
-                self.kicad = KiCad(
-                    socket_path=self.socket_path,
-                    kicad_token=self.token
-                )
-            else:
-                # Auto-detect running KiCad instance
-                self.kicad = KiCad()
+    def rotate_component(self, reference, angle):
+        board = self.board()
+        fp = self.footprint(board, reference)
+        return self.place_component(reference, fp.position.x / 1e6, fp.position.y / 1e6,
+                                    fp.orientation.degrees + angle, board.get_layer_name(fp.layer))
 
-            self.connected = True
-            logger.info("Connected to KiCad IPC API")
-
-            return BridgeResponse(
-                success=True,
-                data={"connected": True, "message": "Connected to KiCad IPC API"}
-            )
-
-        except ImportError:
-            return BridgeResponse(
-                success=False,
-                error="kicad-python (kipy) is not installed. Run: pip install kicad-python"
-            )
-        except Exception as e:
-            logger.error(f"Failed to connect to KiCad: {e}")
-            return BridgeResponse(
-                success=False,
-                error=f"Failed to connect to KiCad: {str(e)}"
-            )
-
-    def disconnect(self) -> BridgeResponse:
-        """Disconnect from KiCad"""
-        self.kicad = None
-        self.board = None
-        self.connected = False
-        return BridgeResponse(success=True, data={"connected": False})
-
-    def get_board(self) -> BridgeResponse:
-        """Get the current board from KiCad"""
-        if not self.connected or not self.kicad:
-            return BridgeResponse(success=False, error="Not connected to KiCad")
-
+    def setup_board(self, width, height, layers=None, originX=0, originY=0):
+        from kipy.board_types import BoardLayer, BoardSegment, is_copper_layer
+        from kipy.geometry import Vector2
+        board = self.board()
+        layers = layers if layers is not None else board.get_copper_layer_count()
+        if not (0 < width <= 2000 and 0 < height <= 2000 and layers in range(2, 33, 2)):
+            raise ValueError('Require positive dimensions <=2000 mm and an even layer count 2..32')
+        if layers < board.get_copper_layer_count():
+            raise ValueError('Refusing to remove existing copper layers; this can delete board content')
+        enabled = board.get_enabled_layers()
+        board.set_enabled_layers(layers, [layer for layer in enabled if not is_copper_layer(layer)])
+        commit = board.begin_commit()
         try:
-            self.board = self.kicad.get_board()
-            if self.board is None:
-                return BridgeResponse(
-                    success=False,
-                    error="No board is currently open in KiCad"
-                )
+            board.remove_items([s for s in board.get_shapes() if s.layer == BoardLayer.BL_Edge_Cuts])
+            points = [(originX, originY), (originX + width, originY),
+                      (originX + width, originY + height), (originX, originY + height)]
+            edges = []
+            for i in range(4):
+                edge = BoardSegment()
+                edge.start = Vector2.from_xy_mm(*points[i])
+                edge.end = Vector2.from_xy_mm(*points[(i + 1) % 4])
+                edge.layer = BoardLayer.BL_Edge_Cuts
+                edge.attributes.stroke.width = 50000
+                edges.append(edge)
+            if len(board.create_items(edges)) != 4:
+                raise RuntimeError('KiCad did not create the complete outline')
+            board.push_commit(commit, 'MCP: board outline')
+        except Exception:
+            board.drop_commit(commit)
+            raise
+        return self.get_board_info()
 
-            return BridgeResponse(
-                success=True,
-                data={"message": "Board loaded successfully"}
-            )
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
+    def save_board(self):
+        board = self.board()
+        board.save()
+        return {'path': self.board_path(board)}
 
-    def get_board_info(self) -> BridgeResponse:
-        """Get board information"""
-        if not self.board:
-            result = self.get_board()
-            if not result.success:
-                return result
+    def file_operation(self, command, **params):
+        board = self.board()
+        board.save()
+        binary = pathlib.Path(self.kicad.get_kicad_binary_path('kicad-cli'))
+        python = os.getenv('KICAD_PCB_PYTHON_PATH') or str(binary.parent / 'python.exe')
+        request = {'command': command, 'params': {'pcbPath': self.board_path(board), **params}}
+        result = subprocess.run([python, str(pathlib.Path(__file__).with_name('pcb_file.py'))],
+                                input=json.dumps(request), capture_output=True, text=True, timeout=120)
+        if result.returncode:
+            raise RuntimeError(result.stderr or result.stdout)
+        response = json.loads(result.stdout)
+        if not response['success']:
+            raise RuntimeError(response['error'])
+        if command == 'import_ses':
+            board.revert()
+        return response['data']
 
-        try:
-            # Get board bounding box
-            bbox = self.board.get_bounding_box()
+    def run_drc(self):
+        board = self.board()
+        board.save()
+        report = str(pathlib.Path(self.board_path(board)).with_suffix('.drc.json'))
+        cli = self.kicad.get_kicad_binary_path('kicad-cli')
+        subprocess.run([cli, 'pcb', 'drc', '--format', 'json', '--severity-all', '-o', report, self.board_path(board)],
+                       check=True, capture_output=True, text=True, timeout=120)
+        data = json.loads(pathlib.Path(report).read_text())
+        violations = data['violations'] + data['unconnected_items'] + data['schematic_parity']
+        return {'violations': violations, 'errorCount': sum(v['severity'] == 'error' for v in violations),
+                'warningCount': sum(v['severity'] == 'warning' for v in violations)}
 
-            info = {
-                "width": bbox.width / 1e6,  # Convert to mm
-                "height": bbox.height / 1e6,
-                "layer_count": len([l for l in self.board.get_layers() if l.is_copper]),
-                "component_count": len(list(self.board.get_footprints())),
-                "net_count": len(list(self.board.get_nets())),
-                "track_count": len(list(self.board.get_tracks())),
-            }
-
-            return BridgeResponse(success=True, data=info)
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
-
-    def get_components(self) -> BridgeResponse:
-        """Get all components on the board"""
-        if not self.board:
-            result = self.get_board()
-            if not result.success:
-                return result
-
-        try:
-            components = []
-            for fp in self.board.get_footprints():
-                pos = fp.position
-                components.append({
-                    "reference": fp.reference,
-                    "value": fp.value,
-                    "footprint": str(fp.library_link),
-                    "position": {"x": pos.x / 1e6, "y": pos.y / 1e6},
-                    "rotation": fp.orientation,
-                    "layer": str(fp.layer),
-                    "locked": fp.locked,
-                })
-
-            return BridgeResponse(success=True, data={"components": components})
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
-
-    def get_nets(self) -> BridgeResponse:
-        """Get all nets on the board"""
-        if not self.board:
-            result = self.get_board()
-            if not result.success:
-                return result
-
-        try:
-            nets = []
-            for net in self.board.get_nets():
-                nets.append({
-                    "name": net.name,
-                    "code": net.code,
-                })
-
-            return BridgeResponse(success=True, data={"nets": nets})
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
-
-    def place_component(
-        self,
-        reference: str,
-        x: float,
-        y: float,
-        rotation: float = 0,
-        layer: str = "F.Cu"
-    ) -> BridgeResponse:
-        """Place or move a component on the board"""
-        if not self.board:
-            result = self.get_board()
-            if not result.success:
-                return result
-
-        try:
-            # Find the footprint
-            fp = None
-            for footprint in self.board.get_footprints():
-                if footprint.reference == reference:
-                    fp = footprint
-                    break
-
-            if fp is None:
-                return BridgeResponse(
-                    success=False,
-                    error=f"Component {reference} not found on board"
-                )
-
-            # Update position (convert mm to nm)
-            fp.position = (int(x * 1e6), int(y * 1e6))
-            fp.orientation = rotation
-
-            # Commit changes
-            self.kicad.commit()
-
-            return BridgeResponse(
-                success=True,
-                data={
-                    "reference": reference,
-                    "position": {"x": x, "y": y},
-                    "rotation": rotation
-                }
-            )
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
-
-    def rotate_component(self, reference: str, angle: float) -> BridgeResponse:
-        """Rotate a component by a given angle"""
-        if not self.board:
-            result = self.get_board()
-            if not result.success:
-                return result
-
-        try:
-            fp = None
-            for footprint in self.board.get_footprints():
-                if footprint.reference == reference:
-                    fp = footprint
-                    break
-
-            if fp is None:
-                return BridgeResponse(
-                    success=False,
-                    error=f"Component {reference} not found"
-                )
-
-            fp.orientation = (fp.orientation + angle) % 360
-            self.kicad.commit()
-
-            return BridgeResponse(
-                success=True,
-                data={"reference": reference, "rotation": fp.orientation}
-            )
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
-
-    def run_drc(self) -> BridgeResponse:
-        """Run Design Rule Check"""
-        if not self.board:
-            result = self.get_board()
-            if not result.success:
-                return result
-
-        try:
-            # Note: DRC through IPC API may be limited
-            # Fallback to kicad-cli may be needed
-            violations = []
-
-            # This is a placeholder - actual DRC implementation
-            # will use kicad-cli or the IPC API when available
-
-            return BridgeResponse(
-                success=True,
-                data={
-                    "message": "DRC functionality requires kicad-cli",
-                    "violations": violations,
-                    "error_count": 0,
-                    "warning_count": 0
-                }
-            )
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
-
-    def export_dsn(self, output_path: str) -> BridgeResponse:
-        """Export board to Specctra DSN format"""
-        if not self.board:
-            result = self.get_board()
-            if not result.success:
-                return result
-
-        try:
-            # DSN export typically done via kicad-cli
-            return BridgeResponse(
-                success=True,
-                data={
-                    "message": "DSN export requires kicad-cli",
-                    "output_path": output_path
-                }
-            )
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
-
-    def import_ses(self, ses_path: str) -> BridgeResponse:
-        """Import routed Specctra session file"""
-        if not self.board:
-            result = self.get_board()
-            if not result.success:
-                return result
-
-        try:
-            # SES import typically done via kicad-cli
-            return BridgeResponse(
-                success=True,
-                data={
-                    "message": "SES import requires kicad-cli",
-                    "ses_path": ses_path
-                }
-            )
-        except Exception as e:
-            return BridgeResponse(success=False, error=str(e))
-
-    def handle_command(self, command: str, params: dict) -> dict:
-        """Handle a command from the Node.js process"""
-        handlers = {
-            "connect": lambda: self.connect(),
-            "disconnect": lambda: self.disconnect(),
-            "get_board": lambda: self.get_board(),
-            "get_board_info": lambda: self.get_board_info(),
-            "get_components": lambda: self.get_components(),
-            "get_nets": lambda: self.get_nets(),
-            "place_component": lambda: self.place_component(**params),
-            "rotate_component": lambda: self.rotate_component(**params),
-            "run_drc": lambda: self.run_drc(),
-            "export_dsn": lambda: self.export_dsn(**params),
-            "import_ses": lambda: self.import_ses(**params),
-        }
-
-        handler = handlers.get(command)
-        if not handler:
-            return asdict(BridgeResponse(
-                success=False,
-                error=f"Unknown command: {command}"
-            ))
-
-        try:
-            result = handler()
-            return asdict(result)
-        except Exception as e:
-            logger.error(f"Command {command} failed: {e}")
-            return asdict(BridgeResponse(success=False, error=str(e)))
+    def handle(self, command, params):
+        if command == 'disconnect':
+            self.kicad = None
+            return {'connected': False}
+        if command == 'get_board':
+            return self.get_board_info()
+        if command == 'export_dsn':
+            return self.file_operation(command, outputPath=params['output_path'])
+        if command == 'import_ses':
+            return self.file_operation(command, sesPath=params['ses_path'])
+        allowed = {'connect', 'get_board_info', 'get_components', 'get_nets', 'place_component',
+                   'rotate_component', 'run_drc', 'setup_board', 'save_board'}
+        if command not in allowed:
+            raise ValueError(f'Unknown command: {command}')
+        return getattr(self, command)(**params)
 
 
 def main():
-    """Main entry point for the bridge"""
-    parser = argparse.ArgumentParser(description="KiCad MCP Server Python Bridge")
-    parser.add_argument("--socket", help="KiCad IPC API socket path")
-    parser.add_argument("--token", help="KiCad IPC API token")
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--socket')
     args = parser.parse_args()
-
-    bridge = KiCadBridge(socket_path=args.socket, token=args.token)
-
-    logger.info("KiCad bridge started, waiting for commands...")
-
-    # Read commands from stdin, write responses to stdout
+    bridge = KiCadBridge(args.socket)
     for line in sys.stdin:
+        request = {}
         try:
-            request = json.loads(line.strip())
-            command = request.get("command", "")
-            params = request.get("params", {})
+            request = json.loads(line)
+            if not isinstance(request, dict) or not isinstance(request.get('params', {}), dict):
+                raise ValueError('Expected a request object with object params')
+            data = bridge.handle(request.get('command', ''), request.get('params', {}))
+            response = {'id': request.get('id'), 'success': True, 'data': data}
+        except Exception as error:
+            response = {'id': request.get('id') if isinstance(request, dict) else None,
+                        'success': False, 'error': str(error)}
+        print(json.dumps(response), flush=True)
 
-            logger.debug(f"Received command: {command}")
-            response = bridge.handle_command(command, params)
-
-            # Write response to stdout
-            print(json.dumps(response), flush=True)
-
-        except json.JSONDecodeError as e:
-            error_response = asdict(BridgeResponse(
-                success=False,
-                error=f"Invalid JSON: {e}"
-            ))
-            print(json.dumps(error_response), flush=True)
-        except Exception as e:
-            logger.error(f"Unexpected error: {e}")
-            error_response = asdict(BridgeResponse(
-                success=False,
-                error=f"Unexpected error: {e}"
-            ))
-            print(json.dumps(error_response), flush=True)
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

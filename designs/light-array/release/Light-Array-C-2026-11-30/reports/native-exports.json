@@ -1,0 +1,193 @@
+[
+  {
+    "args": [
+      "sch",
+      "export",
+      "pdf",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\schematic.pdf",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_sch"
+    ],
+    "output": "Plotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\schematic.pdf'.\r\nDone.\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "export",
+      "gerbers",
+      "--layers",
+      "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "Plotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-F_Cu.gtl'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-In1_Cu.g1'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-In2_Cu.g2'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-B_Cu.gbl'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-F_Paste.gtp'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-B_Paste.gbp'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-F_Silkscreen.gto'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-B_Silkscreen.gbo'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-F_Mask.gts'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-B_Mask.gbs'.\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-Edge_Cuts.gm1'.\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "export",
+      "drill",
+      "--excellon-separate-th",
+      "--generate-map",
+      "--generate-report",
+      "--report-path",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\reports\\drill-report.txt",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "Created file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-PTH.drl'\r\nCreated file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-NPTH.drl'\r\nCreated file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-PTH-drl_map.pdf'.\r\nCreated file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\pcb\\light-array-NPTH-drl_map.pdf'.\r\nDone.\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "export",
+      "pos",
+      "--format",
+      "csv",
+      "--units",
+      "mm",
+      "--side",
+      "both",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\positions-all.csv",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "Wrote position data to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\positions-all.csv'.\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "export",
+      "ipcd356",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\light-array.ipc",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "Successfully created IPC-D-356 file\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "export",
+      "step",
+      "--force",
+      "--subst-models",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\reports\\native-assembly.step",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "STEP file 'C:/Users/Arcade/kicad-mcp-server/designs/light-array/reports/native-assembly.step' created.\r\n\r\nExport time 1.700 s\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "export",
+      "dxf",
+      "--layers",
+      "Edge.Cuts",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\mechanical\\",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "\u001b[33;1mThis command has deprecated behavior as of KiCad 9.0, the default behavior of this command will change in a future release.\u001b[0m\r\n\u001b[33;1mThe new behavior will match --mode-multi\u001b[0m\r\nPlotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\mechanical\\light-array-Edge_Cuts.dxf'.\r\nDone.\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "export",
+      "pdf",
+      "--mode-single",
+      "--scale",
+      "0",
+      "--black-and-white",
+      "--layers",
+      "F.Fab,Edge.Cuts",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\assembly-top.pdf",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\reports\\assembly-board.kicad_pcb"
+    ],
+    "output": "Plotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\assembly-top.pdf'.\r\nDone.\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "export",
+      "pdf",
+      "--mode-single",
+      "--scale",
+      "0",
+      "--black-and-white",
+      "--mirror",
+      "--layers",
+      "B.Fab,Edge.Cuts",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\assembly-bottom.pdf",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\reports\\assembly-board.kicad_pcb"
+    ],
+    "output": "Plotted to 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\assembly-bottom.pdf'.\r\nDone.\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "render",
+      "--width",
+      "1500",
+      "--height",
+      "1300",
+      "--side",
+      "top",
+      "--background",
+      "opaque",
+      "--quality",
+      "high",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\board-top.png",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "Loading…\r\nBuild board outline\r\n\r\nCreate layers\r\nCreate tracks and vias\r\nCreate zones\r\nBuild Tech layers\r\nBuild Tech layer 11\r\nBuild Tech layer 9\r\nBuild Tech layer 15\r\nBuild Tech layer 13\r\nBuild Tech layer 7\r\nBuild Tech layer 5\r\nBuild Tech layer 3\r\nBuild Tech layer 1\r\nBuild Tech layer 17\r\nBuild Tech layer 19\r\nBuild Tech layer 21\r\nBuild Tech layer 23\r\nBuild Tech layer 39\r\nBuild Tech layer 41\r\nBuild Tech layer 43\r\nBuild Tech layer 45\r\nBuild Tech layer 47\r\nBuild Tech layer 49\r\nBuild Tech layer 51\r\nBuild Tech layer 53\r\nBuild Tech layer 55\r\nBuild Tech layer 57\r\nBuild Tech layer 59\r\nBuild Tech layer 61\r\nBuild Tech layer 63\r\nBuild Tech layer 65\r\nBuild Tech layer 67\r\nBuild Tech layer 69\r\nBuild Tech layer 71\r\nBuild Tech layer 73\r\nBuild Tech layer 75\r\nBuild Tech layer 77\r\nBuild Tech layer 79\r\nBuild Tech layer 81\r\nBuild Tech layer 83\r\nBuild Tech layer 85\r\nBuild Tech layer 87\r\nBuild Tech layer 89\r\nBuild Tech layer 91\r\nBuild Tech layer 93\r\nBuild Tech layer 95\r\nBuild Tech layer 97\r\nBuild Tech layer 99\r\nBuild Tech layer 101\r\nBuild Tech layer 103\r\nBuild Tech layer 105\r\nBuild Tech layer 107\r\nBuild Tech layer 109\r\nBuild Tech layer 111\r\nBuild Tech layer 113\r\nBuild Tech layer 115\r\nBuild Tech layer 117\r\nBuild Tech layer 119\r\nBuild Tech layer 121\r\nBuild Tech layer 123\r\nBuild Tech layer 125\r\nBuild Tech layer 127\r\nSimplifying copper layer polygons\r\nCalculating plated copper\r\nSimplify holes contours\r\nBuild BVH for holes and vias\r\nLoad Raytracing: board\r\nLoad Raytracing: layers\r\nLoading 3D models...\r\nReload time 0.334 s\r\nRendering: 4 \r\nRendering: 7 \r\nRendering: 9 \r\nRendering: 11 \r\nRendering: 14 \r\nRendering: 17 \r\nRendering: 20 \r\nRendering: 22 \r\nRendering: 25 \r\nRendering: 27 \r\nRendering: 29 \r\nRendering: 31 \r\nRendering: 33 \r\nRendering: 35 \r\nRendering: 37 \r\nRendering: 39 \r\nRendering: 41 \r\nRendering: 44 \r\nRendering: 46 \r\nRendering: 48 \r\nRendering: 53 \r\nRendering: 57 \r\nRendering: 59 \r\nRendering: 61 \r\nRendering: 64 \r\nRendering: 66 \r\nRendering: 70 \r\nRendering: 72 \r\nRendering: 75 \r\nRendering: 78 \r\nRendering: 80 \r\nRendering: 83 \r\nRendering: 85 \r\nRendering: 89 \r\nRendering: 91 \r\nRendering: 93 \r\nRendering: 96 \r\nRendering: 98 \r\nRendering: 100 \r\nRendering: Post processing shader\r\nRendering time 16.247 s\r\nSuccessfully created 3D render image\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "render",
+      "--width",
+      "1500",
+      "--height",
+      "1300",
+      "--side",
+      "bottom",
+      "--background",
+      "opaque",
+      "--quality",
+      "high",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\board-bottom.png",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "Loading…\r\nBuild board outline\r\n\r\nCreate layers\r\nCreate tracks and vias\r\nCreate zones\r\nBuild Tech layers\r\nBuild Tech layer 11\r\nBuild Tech layer 9\r\nBuild Tech layer 15\r\nBuild Tech layer 13\r\nBuild Tech layer 7\r\nBuild Tech layer 5\r\nBuild Tech layer 3\r\nBuild Tech layer 1\r\nBuild Tech layer 17\r\nBuild Tech layer 19\r\nBuild Tech layer 21\r\nBuild Tech layer 23\r\nBuild Tech layer 39\r\nBuild Tech layer 41\r\nBuild Tech layer 43\r\nBuild Tech layer 45\r\nBuild Tech layer 47\r\nBuild Tech layer 49\r\nBuild Tech layer 51\r\nBuild Tech layer 53\r\nBuild Tech layer 55\r\nBuild Tech layer 57\r\nBuild Tech layer 59\r\nBuild Tech layer 61\r\nBuild Tech layer 63\r\nBuild Tech layer 65\r\nBuild Tech layer 67\r\nBuild Tech layer 69\r\nBuild Tech layer 71\r\nBuild Tech layer 73\r\nBuild Tech layer 75\r\nBuild Tech layer 77\r\nBuild Tech layer 79\r\nBuild Tech layer 81\r\nBuild Tech layer 83\r\nBuild Tech layer 85\r\nBuild Tech layer 87\r\nBuild Tech layer 89\r\nBuild Tech layer 91\r\nBuild Tech layer 93\r\nBuild Tech layer 95\r\nBuild Tech layer 97\r\nBuild Tech layer 99\r\nBuild Tech layer 101\r\nBuild Tech layer 103\r\nBuild Tech layer 105\r\nBuild Tech layer 107\r\nBuild Tech layer 109\r\nBuild Tech layer 111\r\nBuild Tech layer 113\r\nBuild Tech layer 115\r\nBuild Tech layer 117\r\nBuild Tech layer 119\r\nBuild Tech layer 121\r\nBuild Tech layer 123\r\nBuild Tech layer 125\r\nBuild Tech layer 127\r\nSimplifying copper layer polygons\r\nCalculating plated copper\r\nSimplify holes contours\r\nBuild BVH for holes and vias\r\nLoad Raytracing: board\r\nLoad Raytracing: layers\r\nLoading 3D models...\r\nReload time 0.390 s\r\nRendering: 2 \r\nRendering: 5 \r\nRendering: 8 \r\nRendering: 9 \r\nRendering: 11 \r\nRendering: 13 \r\nRendering: 16 \r\nRendering: 18 \r\nRendering: 20 \r\nRendering: 21 \r\nRendering: 23 \r\nRendering: 25 \r\nRendering: 26 \r\nRendering: 28 \r\nRendering: 29 \r\nRendering: 31 \r\nRendering: 32 \r\nRendering: 34 \r\nRendering: 36 \r\nRendering: 38 \r\nRendering: 39 \r\nRendering: 41 \r\nRendering: 44 \r\nRendering: 46 \r\nRendering: 49 \r\nRendering: 52 \r\nRendering: 55 \r\nRendering: 58 \r\nRendering: 62 \r\nRendering: 65 \r\nRendering: 68 \r\nRendering: 71 \r\nRendering: 74 \r\nRendering: 78 \r\nRendering: 80 \r\nRendering: 83 \r\nRendering: 85 \r\nRendering: 90 \r\nRendering: 92 \r\nRendering: 94 \r\nRendering: 96 \r\nRendering: 99 \r\nRendering: 100 \r\nRendering: Post processing shader\r\nRendering time 17.706 s\r\nSuccessfully created 3D render image\r\n"
+  },
+  {
+    "args": [
+      "pcb",
+      "render",
+      "--width",
+      "1500",
+      "--height",
+      "1300",
+      "--side",
+      "top",
+      "--rotate",
+      "-35,0,25",
+      "--background",
+      "opaque",
+      "--quality",
+      "high",
+      "--output",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\fabrication\\board-perspective.png",
+      "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    ],
+    "output": "Loading…\r\nBuild board outline\r\n\r\nCreate layers\r\nCreate tracks and vias\r\nCreate zones\r\nBuild Tech layers\r\nBuild Tech layer 11\r\nBuild Tech layer 9\r\nBuild Tech layer 15\r\nBuild Tech layer 13\r\nBuild Tech layer 7\r\nBuild Tech layer 5\r\nBuild Tech layer 3\r\nBuild Tech layer 1\r\nBuild Tech layer 17\r\nBuild Tech layer 19\r\nBuild Tech layer 21\r\nBuild Tech layer 23\r\nBuild Tech layer 39\r\nBuild Tech layer 41\r\nBuild Tech layer 43\r\nBuild Tech layer 45\r\nBuild Tech layer 47\r\nBuild Tech layer 49\r\nBuild Tech layer 51\r\nBuild Tech layer 53\r\nBuild Tech layer 55\r\nBuild Tech layer 57\r\nBuild Tech layer 59\r\nBuild Tech layer 61\r\nBuild Tech layer 63\r\nBuild Tech layer 65\r\nBuild Tech layer 67\r\nBuild Tech layer 69\r\nBuild Tech layer 71\r\nBuild Tech layer 73\r\nBuild Tech layer 75\r\nBuild Tech layer 77\r\nBuild Tech layer 79\r\nBuild Tech layer 81\r\nBuild Tech layer 83\r\nBuild Tech layer 85\r\nBuild Tech layer 87\r\nBuild Tech layer 89\r\nBuild Tech layer 91\r\nBuild Tech layer 93\r\nBuild Tech layer 95\r\nBuild Tech layer 97\r\nBuild Tech layer 99\r\nBuild Tech layer 101\r\nBuild Tech layer 103\r\nBuild Tech layer 105\r\nBuild Tech layer 107\r\nBuild Tech layer 109\r\nBuild Tech layer 111\r\nBuild Tech layer 113\r\nBuild Tech layer 115\r\nBuild Tech layer 117\r\nBuild Tech layer 119\r\nBuild Tech layer 121\r\nBuild Tech layer 123\r\nBuild Tech layer 125\r\nBuild Tech layer 127\r\nSimplifying copper layer polygons\r\nCalculating plated copper\r\nSimplify holes contours\r\nBuild BVH for holes and vias\r\nLoad Raytracing: board\r\nLoad Raytracing: layers\r\nLoading 3D models...\r\nReload time 0.333 s\r\nRendering: 3 \r\nRendering: 5 \r\nRendering: 6 \r\nRendering: 8 \r\nRendering: 11 \r\nRendering: 12 \r\nRendering: 14 \r\nRendering: 17 \r\nRendering: 18 \r\nRendering: 19 \r\nRendering: 21 \r\nRendering: 23 \r\nRendering: 25 \r\nRendering: 27 \r\nRendering: 29 \r\nRendering: 30 \r\nRendering: 31 \r\nRendering: 33 \r\nRendering: 35 \r\nRendering: 38 \r\nRendering: 41 \r\nRendering: 44 \r\nRendering: 47 \r\nRendering: 50 \r\nRendering: 52 \r\nRendering: 58 \r\nRendering: 64 \r\nRendering: 69 \r\nRendering: 74 \r\nRendering: 80 \r\nRendering: 82 \r\nRendering: 86 \r\nRendering: 89 \r\nRendering: 91 \r\nRendering: 94 \r\nRendering: 95 \r\nRendering: 96 \r\nRendering: 98 \r\nRendering: 99 \r\nRendering: 100 \r\nRendering: Post processing shader\r\nRendering time 16.751 s\r\nSuccessfully created 3D render image\r\n"
+  }
+]

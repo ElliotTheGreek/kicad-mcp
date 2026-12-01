@@ -1,0 +1,57 @@
+{
+  "id": "14909819-8d82-49c7-93f6-f77d48f10ac9",
+  "status": "completed",
+  "phase": "checking",
+  "startedAt": "2026-11-30T19:20:46.161Z",
+  "outputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array\\hardware\\.mcp-routing\\gas-array-14909819-8d82-49c7-93f6-f77d48f10ac9.ses",
+  "log": "2026-11-30 14:20:46.215 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)\r\n2026-11-30 14:20:46.217 INFO   Hardware: 16 CPU cores, 23675 MB RAM\r\n2026-11-30 14:20:46.245 INFO   Using the KiCad project 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array\\hardware\\gas-array.kicad_pro': minimum track width 200.0 um, minimum connection width not set: default neck width is 200.0 um (unless overridden).\r\n2026-11-30 14:20:46.249 INFO   Using the 0 copper zones of the KiCad board 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array\\hardware\\gas-array.kicad_pcb'.\r\n2026-11-30 14:20:46.502 INFO   [F15A95\\9545F5] Loading board file 'gas-array.dsn'...\r\n2026-11-30 14:20:46.521 INFO   [F15A95\\9545F5] KiCad project: no automatic narrowing below the minimum track width of 200.0 um.\r\n2026-11-30 14:20:46.521 INFO   [F15A95\\9545F5] KiCad board 'gas-array.kicad_pcb': zone clearance and minimum width applied to 0 of 0 planes, pad connection to 133 pads.\r\n2026-11-30 14:20:46.521 INFO   [F15A95\\9545F5] KiCad board 'gas-array.kicad_pcb': 1 copper drawings and text characters without net inserted as 1 obstacles (1 of them touching a pin, a trace or a via, an obstacle for the other nets only).\r\n2026-11-30 14:20:46.525 INFO   Applied drill-hole clearance override: 250.0 um (2500 board units), 16 hole keepouts reclassified.\r\n2026-11-30 14:20:46.526 INFO   [F15A95\\9545F5] Job 'F15A95\\9545F5' started at 2026-11-30T19:20:46.526169Z.\r\n2026-11-30 14:20:46.532 INFO   [F15A95\\9545F5] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.\r\n2026-11-30 14:20:46.532 INFO   [F15A95\\9545F5] Auto-routing stage started on board 'faa4953279028a6d2ab8bc3e86f341d2' with baseline score 55.56 for 110 unrouted items.\r\n2026-11-30 14:20:47.786 INFO   [F15A95\\9545F5] Auto-routing pass #1 on board 'faa4953279028a6d2ab8bc3e86f341d2' was completed in 1.25 seconds with score 788.89 (19 unrouted and 0 violations).\r\n2026-11-30 14:20:48.500 INFO   [F15A95\\9545F5] Auto-routing pass #2 on board '0aa3f2e88a3e75a17ce7427b78e59dc6' was completed in 0.70 seconds with score 933.33 (6 unrouted and 0 violations).\r\n2026-11-30 14:20:48.865 INFO   [F15A95\\9545F5] Auto-routing pass #3 on board 'a8fc0b76f46d041faff1d9ec64134fb4' was completed in 0.36 seconds with score 944.44 (5 unrouted and 0 violations).\r\n2026-11-30 14:20:49.350 INFO   [F15A95\\9545F5] Auto-routing pass #4 on board '8d4227c80ad007d1843dbc15d06bbc1f' was completed in 0.47 seconds with score 966.67 (3 unrouted and 0 violations).\r\n2026-11-30 14:20:49.782 INFO   [F15A95\\9545F5] Auto-routing pass #5 on board '306348650be379971f7c9444aad27a60' was completed in 0.42 seconds with score 977.78 (2 unrouted and 0 violations).\r\n2026-11-30 14:20:50.266 INFO   [F15A95\\9545F5] Auto-routing pass #6 on board '23e648a594cff2accbca16f84842aa96' was completed in 0.47 seconds with score 988.89 (1 unrouted and 0 violations).\r\n2026-11-30 14:20:50.715 INFO   [F15A95\\9545F5] Auto-routing pass #7 on board '0d81671e932ac78278b376b744b55c86' was completed in 0.44 seconds with score 988.89 (1 unrouted and 0 violations).\r\n2026-11-30 14:20:51.184 INFO   [F15A95\\9545F5] Auto-routing pass #8 on board '7bc5b7d549793d7abab681f344236f53' was completed in 0.44 seconds with score 988.89 (1 unrouted and 0 violations).\r\n2026-11-30 14:20:51.651 INFO   [F15A95\\9545F5] Auto-routing pass #9 on board '5b7f3aca66d4876b01cc31da0bd9928d' was completed in 0.45 seconds with score 988.89 (1 unrouted and 0 violations).\r\n2026-11-30 14:20:52.111 INFO   [F15A95\\9545F5] Auto-routing pass #10 on board 'e8bad705cbc95d8e41d7fe39dbdf3c4c' was completed in 0.45 seconds with score 988.89 (1 unrouted and 0 violations).\r\n2026-11-30 14:20:52.574 INFO   [F15A95\\9545F5] Auto-routing pass #11 on board 'e9f55e504f40e3606bd499e0f298ded7' was completed in 0.45 seconds with score 988.89 (1 unrouted and 0 violations).\r\n2026-11-30 14:20:52.582 INFO   [F15A95\\9545F5] Last-mile rip-up removed 6 blocking trace(s) or via(s) around 1 remaining connection(s).\r\n2026-11-30 14:20:52.715 INFO   [F15A95\\9545F5] Auto-routing pass #12 on board 'a88f9c0385ceb30da84195077d0c2cf1' was completed in 0.11 seconds with score 1000.00 (0 unrouted and 0 violations).\r\n2026-11-30 14:20:52.737 INFO   [F15A95\\9545F5] Auto-routing pass #13 on board '3ccd97b516d6309cbec06b3e1475da52' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations).\r\n2026-11-30 14:20:52.765 INFO   [F15A95\\9545F5] Auto-routing stage completed: started with 110 unrouted nets, completed in 6.22 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 84.3 MB peak heap usage.\r\n2026-11-30 14:20:52.780 INFO   [F15A95\\9545F5] Optimization stage started on board '3ccd97b516d6309cbec06b3e1475da52'. Baseline router score: 1000.00, optimizer score: 347.06, incomplete connections: 0, clearance violations: 0.\r\n2026-11-30 14:20:56.773 INFO   [F15A95\\9545F5] Optimizer pass #1 on board '19db33a84625e100554e14450d7de010' was completed in 3.97 seconds with the score of 352.18 (0 unrouted and 0 violations).\r\n2026-11-30 14:20:56.782 INFO   [F15A95\\9545F5] Optimizer pass #1: optimizer score 347.06 -> 352.18 (IMPROVED, 1.4734%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.\r\n2026-11-30 14:20:56.782 INFO   [F15A95\\9545F5] Stopping optimizer because the improvement in this pass (1.4734%) is below the threshold (2.50%).\r\n2026-11-30 14:20:56.849 INFO   [F15A95\\9545F5] Step slide: 4 of 34 tried moves kept in 2 passes, trace length 514.70 -> 514.60 mm, bends 192 -> 190, vias 34 -> 34, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.06 seconds using 0.06 CPU seconds.\r\n2026-11-30 14:20:56.866 INFO   [F15A95\\9545F5] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 347.06, final router score: 1000.00, final optimizer score: 354.33, completed in 4.07 seconds, using 7.22 total CPU seconds, 5.54 GB total allocated, and 97.2 MB peak heap usage.\r\n2026-11-30 14:20:56.869 INFO   [F15A95\\9545F5] Job 'F15A95\\9545F5' finished with state: COMPLETED (elapsed: 10.34 seconds, finished at UTC: 2026-11-30T19:20:56.869686800Z).\r\n2026-11-30 14:20:56.898 INFO   Saving output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array\\hardware\\.mcp-routing\\gas-array-14909819-8d82-49c7-93f6-f77d48f10ac9.ses' (SES)...\r\n2026-11-30 14:20:56.898 INFO   Successfully saved output file 'C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array\\hardware\\.mcp-routing\\gas-array-14909819-8d82-49c7-93f6-f77d48f10ac9.ses' (33027 bytes).\r\n",
+  "imported": true,
+  "validation": {
+    "passed": false,
+    "summary": {
+      "errors": 0,
+      "warnings": 2,
+      "total": 2
+    },
+    "violations": [
+      {
+        "description": "Track has unconnected end",
+        "items": [
+          {
+            "description": "Track [/V3V3] on B.Cu, length 0.2570 mm",
+            "pos": {
+              "x": 29.01,
+              "y": 11.7
+            },
+            "uuid": "675bae51-86a8-4b17-a1b9-27ea0d321443"
+          }
+        ],
+        "severity": "warning",
+        "type": "track_dangling",
+        "category": "violations"
+      },
+      {
+        "description": "Track has unconnected end",
+        "items": [
+          {
+            "description": "Track [/V1V8] on F.Cu, length 0.0001 mm",
+            "pos": {
+              "x": 18.19,
+              "y": 5.18875
+            },
+            "uuid": "e998163c-8cd7-415c-ac7f-11dc3e7a4d50"
+          }
+        ],
+        "severity": "warning",
+        "type": "track_dangling",
+        "category": "violations"
+      }
+    ],
+    "stale": false,
+    "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array\\hardware\\gas-array_drc.json",
+    "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\gas-array\\hardware\\gas-array.kicad_pcb",
+    "schematicParityChecked": true,
+    "stdout": "Found 2 violations\r\nFound 0 unconnected items\r\nFound 0 schematic parity issues\r\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/gas-array/hardware/gas-array_drc.json\r\n"
+  },
+  "completedAt": "2026-11-30T19:21:01.153Z"
+}

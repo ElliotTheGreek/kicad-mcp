@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "archive_crc_and_sha256": true,
+  "fresh_extraction_checks": {
+    "erc": {
+      "passed": true,
+      "violations": 0,
+      "native_output": "Found 0 violations\nSaved ERC Report to C:/Users/Arcade/kicad-mcp-server/.qa/gas-array-package-_ea_irgm/package-erc.json"
+    },
+    "drc": {
+      "passed": true,
+      "violations": 0,
+      "native_output": "Found 0 violations\nFound 0 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/.qa/gas-array-package-_ea_irgm/package-drc.json"
+    }
+  },
+  "extracted_cad_matches_audited_sources": true,
+  "requires": "KiCad 10 with standard libraries installed; project-local custom symbols/footprints/models included"
+}

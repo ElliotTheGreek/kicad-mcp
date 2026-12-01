@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "LightArray") (type "KiCad") (uri "${KIPRJMOD}/LightArray.pretty") (options "") (descr "Light Array datasheet-checked footprints")))

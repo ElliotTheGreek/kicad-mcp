@@ -1,0 +1,735 @@
+[
+  {
+    "name": "run_drc",
+    "arguments": {
+      "pcbPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb"
+    },
+    "result": {
+      "passed": false,
+      "summary": {
+        "errors": 19,
+        "warnings": 16,
+        "total": 35
+      },
+      "violations": [
+        {
+          "description": "Courtyards overlap",
+          "items": [
+            {
+              "description": "Footprint R23",
+              "pos": {
+                "x": 36,
+                "y": 25.5
+              },
+              "uuid": "80d2d8c2-aae0-444b-a3ea-e18c89308ed7"
+            },
+            {
+              "description": "Footprint TP10",
+              "pos": {
+                "x": 37,
+                "y": 24.5
+              },
+              "uuid": "8ba81886-c6e7-446e-b99f-7a83c9438232"
+            }
+          ],
+          "severity": "error",
+          "type": "courtyards_overlap",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/SCL_PRIVATE] on In2.Cu, length 1.1289 mm",
+              "pos": {
+                "x": 19.0835,
+                "y": 11.4204
+              },
+              "uuid": "484c0272-5dac-4fbe-9f91-f45ebdbcc725"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Via is not connected or connected on only one layer",
+          "items": [
+            {
+              "description": "Via [/SCL] on F.Cu - B.Cu",
+              "pos": {
+                "x": 19.7,
+                "y": 11.7
+              },
+              "uuid": "6cc79c53-772c-4d4c-9c91-747cbffd7937"
+            }
+          ],
+          "severity": "warning",
+          "type": "via_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/SDA] on In1.Cu, length 1.1787 mm",
+              "pos": {
+                "x": 30.2,
+                "y": 32.0381
+              },
+              "uuid": "b23e9687-eeb2-49f2-b657-09c9403c83b3"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/SDA] on In1.Cu, length 0.7864 mm",
+              "pos": {
+                "x": 31.0335,
+                "y": 35.2211
+              },
+              "uuid": "d110294b-fbb8-42a5-8eef-cd55b9c5ef21"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/V3V3] on F.Cu, length 0.7071 mm",
+              "pos": {
+                "x": 32.2125,
+                "y": 32.7
+              },
+              "uuid": "2de36369-275d-4ca8-ac39-59d9c473fb2d"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/V5_LED] on F.Cu, length 0.3094 mm",
+              "pos": {
+                "x": 38.5372,
+                "y": 27.5
+              },
+              "uuid": "5f0f5889-e6ef-4c21-a902-27ad6cb0a431"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/V5_LED] on B.Cu, length 0.1024 mm",
+              "pos": {
+                "x": 38.9776,
+                "y": 30.1776
+              },
+              "uuid": "c51fc6da-33c2-4b2e-b145-4721d88a4034"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/VCNL_VDD] on F.Cu, length 0.7127 mm",
+              "pos": {
+                "x": 31.7593,
+                "y": 32.0782
+              },
+              "uuid": "cb7a509a-6696-4471-9574-c4b06e77d2dc"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Via is not connected or connected on only one layer",
+          "items": [
+            {
+              "description": "Via [/LED_1460nm] on F.Cu - B.Cu",
+              "pos": {
+                "x": 35.7,
+                "y": 30.1
+              },
+              "uuid": "b21479f7-70ac-49d5-ad3a-aa39ce1299b5"
+            }
+          ],
+          "severity": "warning",
+          "type": "via_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Via is not connected or connected on only one layer",
+          "items": [
+            {
+              "description": "Via [/LED_1550nm] on F.Cu - B.Cu",
+              "pos": {
+                "x": 36.25,
+                "y": 30.65
+              },
+              "uuid": "23ddb053-3546-49af-9114-e46b403aaabb"
+            }
+          ],
+          "severity": "warning",
+          "type": "via_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Via is not connected or connected on only one layer",
+          "items": [
+            {
+              "description": "Via [/LED_White] on F.Cu - B.Cu",
+              "pos": {
+                "x": 31.55,
+                "y": 33.5
+              },
+              "uuid": "f446bf11-1a26-43c2-be0e-f8029f2ed529"
+            }
+          ],
+          "severity": "warning",
+          "type": "via_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/UV_INT] on B.Cu, length 1.0093 mm",
+              "pos": {
+                "x": 34.9212,
+                "y": 26.1712
+              },
+              "uuid": "2d669ed4-b58c-49d5-9c06-60828690a33b"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Via is not connected or connected on only one layer",
+          "items": [
+            {
+              "description": "Via [/LED_1300nm] on F.Cu - B.Cu",
+              "pos": {
+                "x": 34.3,
+                "y": 30.1
+              },
+              "uuid": "72ac8cbe-f473-4d3e-8b99-5ee2c49342f3"
+            }
+          ],
+          "severity": "warning",
+          "type": "via_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Via is not connected or connected on only one layer",
+          "items": [
+            {
+              "description": "Via [/LED_1200nm] on F.Cu - B.Cu",
+              "pos": {
+                "x": 33.75,
+                "y": 30.65
+              },
+              "uuid": "626d33f2-8622-4157-958b-2a97a0141e95"
+            }
+          ],
+          "severity": "warning",
+          "type": "via_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/LED_850nm] on B.Cu, length 0.1424 mm",
+              "pos": {
+                "x": 32.4787,
+                "y": 26.9088
+              },
+              "uuid": "fe851cf8-533f-41ed-9cf1-2424272aa618"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Track has unconnected end",
+          "items": [
+            {
+              "description": "Track [/LED_850nm] on In1.Cu, length 0.2028 mm",
+              "pos": {
+                "x": 32.3353,
+                "y": 26.7654
+              },
+              "uuid": "a21229b6-6d30-4f08-9f64-a886455d5ad3"
+            }
+          ],
+          "severity": "warning",
+          "type": "track_dangling",
+          "category": "violations"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/SCL_PRIVATE] on B.Cu, length 1.1935 mm",
+              "pos": {
+                "x": 23.15,
+                "y": 11.3317
+              },
+              "uuid": "29dede2c-ceab-4677-8a22-caa90aca6c96"
+            },
+            {
+              "description": "Track [/SCL_PRIVATE] on In2.Cu, length 1.1289 mm",
+              "pos": {
+                "x": 19.0835,
+                "y": 11.4204
+              },
+              "uuid": "484c0272-5dac-4fbe-9f91-f45ebdbcc725"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Pad 11 [/SCL] of U1 on F.Cu",
+              "pos": {
+                "x": 18.925,
+                "y": 11.2
+              },
+              "uuid": "eb960a56-d840-4fb2-a936-699cb4a6070c"
+            },
+            {
+              "description": "Track [/SCL] on In1.Cu, length 10.6376 mm",
+              "pos": {
+                "x": 10,
+                "y": 17.8354
+              },
+              "uuid": "fd61db11-ffa6-41dc-86d3-cab62d832942"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/SDA] on In1.Cu, length 1.1787 mm",
+              "pos": {
+                "x": 30.2,
+                "y": 32.0381
+              },
+              "uuid": "b23e9687-eeb2-49f2-b657-09c9403c83b3"
+            },
+            {
+              "description": "Track [/SDA] on In1.Cu, length 0.7864 mm",
+              "pos": {
+                "x": 31.0335,
+                "y": 35.2211
+              },
+              "uuid": "d110294b-fbb8-42a5-8eef-cd55b9c5ef21"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/V3V3] on F.Cu, length 0.7071 mm",
+              "pos": {
+                "x": 32.2125,
+                "y": 32.7
+              },
+              "uuid": "2de36369-275d-4ca8-ac39-59d9c473fb2d"
+            },
+            {
+              "description": "Via [/V3V3] on F.Cu - B.Cu",
+              "pos": {
+                "x": 30.4809,
+                "y": 33.525
+              },
+              "uuid": "6f705dc8-2613-4901-ab64-3ed0b8ed7020"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Via [/V3V3] on F.Cu - B.Cu",
+              "pos": {
+                "x": 35.49,
+                "y": 25.5029
+              },
+              "uuid": "c31ed6e5-3488-4620-b61d-376383f51a9d"
+            },
+            {
+              "description": "Pad 1 [/V3V3] of C10 on B.Cu",
+              "pos": {
+                "x": 38.65,
+                "y": 27
+              },
+              "uuid": "4654eff4-612d-4303-bc5f-387165027193"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/V5_LED] on F.Cu, length 0.3094 mm",
+              "pos": {
+                "x": 38.5372,
+                "y": 27.5
+              },
+              "uuid": "5f0f5889-e6ef-4c21-a902-27ad6cb0a431"
+            },
+            {
+              "description": "Pad 2 [/V5_LED] of D7 on F.Cu",
+              "pos": {
+                "x": 38,
+                "y": 26.25
+              },
+              "uuid": "452980aa-663e-49cd-bfd5-37b452e1ba57"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/V5_LED] on F.Cu, length 0.3094 mm",
+              "pos": {
+                "x": 38.5372,
+                "y": 27.5
+              },
+              "uuid": "5f0f5889-e6ef-4c21-a902-27ad6cb0a431"
+            },
+            {
+              "description": "Track [/V5_LED] on In1.Cu, length 8.4461 mm",
+              "pos": {
+                "x": 38.756,
+                "y": 36.1649
+              },
+              "uuid": "c552eb63-71ac-4e09-b7e9-ed1a1b5f8a2a"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/V5_LED] on B.Cu, length 0.1024 mm",
+              "pos": {
+                "x": 38.9776,
+                "y": 30.1776
+              },
+              "uuid": "c51fc6da-33c2-4b2e-b145-4721d88a4034"
+            },
+            {
+              "description": "Track [/V5_LED] on F.Cu, length 0.3094 mm",
+              "pos": {
+                "x": 38.5372,
+                "y": 27.5
+              },
+              "uuid": "5f0f5889-e6ef-4c21-a902-27ad6cb0a431"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/VCNL_VDD] on F.Cu, length 0.7127 mm",
+              "pos": {
+                "x": 31.7593,
+                "y": 32.0782
+              },
+              "uuid": "cb7a509a-6696-4471-9574-c4b06e77d2dc"
+            },
+            {
+              "description": "Pad 2 [/VCNL_VDD] of R6 on B.Cu",
+              "pos": {
+                "x": 33.76,
+                "y": 28.5
+              },
+              "uuid": "dbae27ce-7c88-44cd-9988-d7a33a6be674"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Pad 2 [/VCNL_VDD] of R6 on B.Cu",
+              "pos": {
+                "x": 33.76,
+                "y": 28.5
+              },
+              "uuid": "dbae27ce-7c88-44cd-9988-d7a33a6be674"
+            },
+            {
+              "description": "Pad 1 [/VCNL_VDD] of C9 on B.Cu",
+              "pos": {
+                "x": 33.225,
+                "y": 27
+              },
+              "uuid": "9fdfca58-fdbb-4e78-a78b-f4bc6a53b158"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/VCNL_INT] on B.Cu, length 0.8391 mm",
+              "pos": {
+                "x": 31.26,
+                "y": 31.9109
+              },
+              "uuid": "a8111ad9-3e2c-49c4-a3a7-c602f132133f"
+            },
+            {
+              "description": "Track [/VCNL_INT] on B.Cu, length 0.0473 mm",
+              "pos": {
+                "x": 30.5,
+                "y": 34.4527
+              },
+              "uuid": "632fa143-6b3e-4de6-9f0b-cdf640c5e5f3"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Pad 1 [/LED_1460nm] of D9 on F.Cu",
+              "pos": {
+                "x": 24.75,
+                "y": 40
+              },
+              "uuid": "0dcf2fb6-e673-481f-a195-cafb180d3463"
+            },
+            {
+              "description": "Track [/LED_1460nm] on B.Cu, length 0.4625 mm",
+              "pos": {
+                "x": 35.75,
+                "y": 31.5625
+              },
+              "uuid": "ac3da64c-a845-4a15-9d39-958b373a224c"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Pad 1 [/LED_1550nm] of D10 on F.Cu",
+              "pos": {
+                "x": 16.75,
+                "y": 40
+              },
+              "uuid": "750e0fcf-1f29-4900-a4c1-7e275b6c989b"
+            },
+            {
+              "description": "Track [/LED_1550nm] on B.Cu, length 0.9125 mm",
+              "pos": {
+                "x": 36.25,
+                "y": 31.5625
+              },
+              "uuid": "88f85edb-6743-4404-a5ba-2ebf246ad040"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Pad 1 [/LED_White] of D3 on F.Cu",
+              "pos": {
+                "x": 21.7125,
+                "y": 5
+              },
+              "uuid": "b042d62e-c3df-48ff-95af-c766c7acfb17"
+            },
+            {
+              "description": "Track [/LED_White] on B.Cu, length 0.5148 mm",
+              "pos": {
+                "x": 32,
+                "y": 33.75
+              },
+              "uuid": "a1e7ce79-c730-4359-ab6a-ab321c522ea2"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/UV_INT] on B.Cu, length 1.0617 mm",
+              "pos": {
+                "x": 35.7593,
+                "y": 24.4669
+              },
+              "uuid": "30cd0ed5-2a4f-41a5-bac3-36f0a2a05177"
+            },
+            {
+              "description": "Pad 1 [/UV_INT] of TP10 on B.Cu",
+              "pos": {
+                "x": 37,
+                "y": 24.5
+              },
+              "uuid": "593a9e9d-580c-44ab-b0d2-67a3ccec809b"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Pad 1 [/LED_1300nm] of D8 on F.Cu",
+              "pos": {
+                "x": 31.75,
+                "y": 39
+              },
+              "uuid": "2a9758f4-7067-4649-823e-4e8b91a0152f"
+            },
+            {
+              "description": "Track [/LED_1300nm] on B.Cu, length 0.4625 mm",
+              "pos": {
+                "x": 34.25,
+                "y": 31.5625
+              },
+              "uuid": "53ca2e2e-37ec-434b-8413-06c6b0d5845c"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Pad 1 [/LED_1200nm] of D7 on F.Cu",
+              "pos": {
+                "x": 38,
+                "y": 29.75
+              },
+              "uuid": "5170936a-d73c-460c-a541-45299a87b9d7"
+            },
+            {
+              "description": "Via [/LED_1200nm] on F.Cu - B.Cu",
+              "pos": {
+                "x": 33.75,
+                "y": 30.65
+              },
+              "uuid": "626d33f2-8622-4157-958b-2a97a0141e95"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        },
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [/LED_850nm] on In1.Cu, length 0.2028 mm",
+              "pos": {
+                "x": 32.3353,
+                "y": 26.7654
+              },
+              "uuid": "a21229b6-6d30-4f08-9f64-a886455d5ad3"
+            },
+            {
+              "description": "Track [/LED_850nm] on B.Cu, length 0.1424 mm",
+              "pos": {
+                "x": 32.4787,
+                "y": 26.9088
+              },
+              "uuid": "fe851cf8-533f-41ed-9cf1-2424272aa618"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items",
+          "category": "unconnected_items"
+        }
+      ],
+      "stale": false,
+      "reportPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array_drc.json",
+      "inputPath": "C:\\Users\\Arcade\\kicad-mcp-server\\designs\\light-array\\hardware\\light-array.kicad_pcb",
+      "schematicParityChecked": true,
+      "stdout": "Found 17 violations\r\nFound 18 unconnected items\r\nFound 0 schematic parity issues\r\nSaved DRC Report to C:/Users/Arcade/kicad-mcp-server/designs/light-array/hardware/light-array_drc.json\r\n"
+    }
+  }
+]

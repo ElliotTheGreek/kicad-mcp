@@ -14,9 +14,10 @@ import {
   PinReference,
 } from '../types/circuit-builder.js';
 import { getSymbol } from './session.js';
-import { mergeConnectionsIntoNets } from './netlist-builder.js';
+import { mergeConnectionsIntoNets, resolvePin } from './netlist-builder.js';
 import { generateUUID } from '../utils/kicad-validator.js';
 import { logger } from '../utils/logger.js';
+import { loadLibrarySymbol, unitOffset } from './library-loader.js';
 
 // ============================================================================
 // Constants
@@ -67,7 +68,15 @@ export function getComponentBounds(
     }
   }
 
-  // Default size for library symbols
+  if (typeof component.symbol !== 'string') {
+    const pins = loadLibrarySymbol(component.symbol).pins;
+    const angle = (component.rotation || 0) * Math.PI / 180;
+    const points = pins.map(p => ({
+      x: unitOffset(p.unit).x + (p.position!.x * Math.cos(angle) - p.position!.y * Math.sin(angle)) * (component.mirror ? -1 : 1),
+      y: unitOffset(p.unit).y - (p.position!.x * Math.sin(angle) + p.position!.y * Math.cos(angle)),
+    }));
+    return { width: Math.max(DEFAULT_SYMBOL_SIZE.width, ...points.map(p => 2 * Math.abs(p.x) + 10.16)), height: Math.max(DEFAULT_SYMBOL_SIZE.height, ...points.map(p => 2 * Math.abs(p.y) + 15.24)) };
+  }
   return { ...DEFAULT_SYMBOL_SIZE };
 }
 
@@ -354,39 +363,15 @@ export function getPinPosition(
     return null;
   }
 
-  // Get pin offset from symbol
-  let pinOffset = { x: 0, y: 0 };
-
-  if (typeof component.symbol === 'string') {
-    const symbol = getSymbol(session, component.symbol);
-    if (symbol) {
-      const pin = symbol.pins.find(
-        (p) => String(p.number) === String(ref.pin) || p.name === String(ref.pin)
-      );
-      if (pin?.position) {
-        pinOffset = pin.position;
-      }
-    }
-  }
-
-  // Apply rotation to pin offset
+  const pin = resolvePin(session, ref)?.pin;
+  if (!pin?.position) return null;
+  const offset = { ...pin.position };
+  const unit = unitOffset(pin.unit);
   const rotation = (component.rotation || 0) * Math.PI / 180;
-  const cos = Math.cos(rotation);
-  const sin = Math.sin(rotation);
-
-  const rotatedOffset = {
-    x: pinOffset.x * cos - pinOffset.y * sin,
-    y: pinOffset.x * sin + pinOffset.y * cos,
-  };
-
-  // Apply mirror
-  if (component.mirror) {
-    rotatedOffset.x = -rotatedOffset.x;
-  }
-
+  const cos = Math.cos(rotation), sin = Math.sin(rotation);
   return {
-    x: component.position.x + rotatedOffset.x,
-    y: component.position.y + rotatedOffset.y,
+    x: component.position.x + unit.x + (offset.x * cos - offset.y * sin) * (component.mirror ? -1 : 1),
+    y: component.position.y + unit.y - (offset.x * sin + offset.y * cos),
   };
 }
 

@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "GasArray") (type "KiCad") (uri "${KIPRJMOD}/GasArray.pretty") (options "") (descr "Gas Array verified custom footprints")))

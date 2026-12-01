@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "exact_union_matches_full_archive": true,
+  "archives": [
+    {
+      "name": "Light-Array-C-2026-11-30-Build-files.zip",
+      "bytes": 5536019,
+      "sha256": "9eb95e3330ca443722b870862932eca1617a3a9994f5dcfd20e5fd7742d05432",
+      "files": 121
+    },
+    {
+      "name": "Light-Array-C-2026-11-30-Datasheets-1.zip",
+      "bytes": 19885328,
+      "sha256": "d4d2ae2684fbe8611d08bc19bf67c88bb24f78990f072bddd81b2377753c5c97",
+      "files": 16
+    },
+    {
+      "name": "Light-Array-C-2026-11-30-Datasheets-2.zip",
+      "bytes": 19889693,
+      "sha256": "2b1329511216fd87342d69e7fe6397f9ebb3ae7204f6bddf665c644604ba4dc3",
+      "files": 15
+    }
+  ],
+  "standalone_stl": {
+    "filename": "Light-Array-C-9mm-wreath.stl",
+    "bytes": 2536384,
+    "sha256": "302788c53ac8f85942ff5952ddfbf5412aa76d27c2596d8ee063a03ee49f92f5"
+  }
+}

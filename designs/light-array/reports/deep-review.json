@@ -1,0 +1,837 @@
+{
+  "revision": "C",
+  "date": "2026-11-30",
+  "status": "CAD_REVIEW_PASS_WITH_PROCUREMENT_HOLD",
+  "scope": "Manufacturer-source, saved-CAD and simulated-protocol review for a first prototype; no physical qualification",
+  "cad_sha256": {
+    "light-array.kicad_pcb": "2022f21be92650bd2935fab72a30888d504ca824a4667b77b163c384b796f56e",
+    "light-array.kicad_pro": "3962062b2beb948bac890df16c96d38808d519d6c402edfe8df4203fa08d3f0d",
+    "light-array.kicad_sch": "f77657e4e3007129a1adf32313604c1ff73c9c195bee67c1be88e7205f376684"
+  },
+  "bom_MPN_lines": 45,
+  "populated_parts": 84,
+  "independent_checks": 1070,
+  "analysis": [
+    {
+      "topic": "1.8V domain",
+      "finding": "The old BSS138 circuit relied on threshold margin that the datasheet did not guarantee:1.773V rail minus AS7343 VOL0.4V gives VGS1.373V, below BSS138 maximum threshold1.5V at its specified test current. PCA9306 replaces it; both low-side pullups connect to1.8V only."
+    },
+    {
+      "topic": "LDO and translator bias",
+      "finding": "AP2112 requires at least1mA load for its stated regulation condition. The AS7343 active current alone is only about280uA. R27 now guarantees approximately1.17mA resistor current at minimum nominal rail/tolerance; even subtracting the conservative17.5uA maximum possible bias injection leaves more than1mA. The drop from3.135V input to1.827V output exceeds the specified0.7V worst dropout. Line/load/temperature and transient behavior still require measurement."
+    },
+    {
+      "topic": "LED current and power",
+      "finding": "Nominal ILED=1.26*(127/128)*15/1690=11.096mA. A15% engineering allowance divided by0.99 resistor tolerance gives12.89mA. This is NOT a manufacturer-guaranteed11mA current tolerance: the datasheet8% absolute error is specified at26mA. A conservative full5.25V drop bound is67.7mW, below white70mW at25C. Thermal derating still applies. Measure every channel; investigate>13mA and restrict provisional local ambient to5-40C."
+    },
+    {
+      "topic": "Rails and power budget",
+      "finding": "Required externally regulated supplies:3.3V +/-5%,250mA available;5V +/-5%,300mA available. Triad uses3.3V, AS7343 only1.8V, all other logic3.3V, only externalLEDanodes use5V. TLC static logic consumption can be tens of milliamps and VCNL emitter pulses add load. No regulator here creates3.3V from5V. No reverse-polarity, overvoltage or powered-host/unpowered-board qualification is claimed."
+    },
+    {
+      "topic": "I2C integrity",
+      "finding": "Six unique host addresses39/48/49/53/60/61 hexadecimal. Triad slaves reside on a physically separate bus. TLCAllCall68 is disabled; reset6B is unshared. Start100kHz with total bus capacitance<=200pF and effective pullups>=2.2k. With4.7k/200pF,30-70% rise time is approximately0.80us; confirm scope waveforms on both translator sides."
+    },
+    {
+      "topic": "Analog headroom",
+      "finding": "PD is nominally zero-biased; TIA uses100k//100pF and buffered midrail. Equivalent ADC step0.625nA is a quantization step, not a sensitivity or noise-floor guarantee. The amplifier can rail before ADS1115 full-scale; the driver now flags supply-relative headroom separately.100mV warning margin is engineering guidance. Check physical stability, dark offset, leakage, settling and SWIR signal/noise."
+    },
+    {
+      "topic": "Assembly geometry",
+      "finding": "D2 uses manufacturer1=A/2=K numbering. D2-D5 solder lands now follow manufacturer drawings. D6 polarity dot means cathode; D7-D10 mark means anode; D11 chamfer means anode. Native DRC and isolated-unused-pin checks pass. Ordinary SMD pads have no via-annulus overlap; two intentionally exposed U8 thermal vias require assembler paste/wicking review."
+    },
+    {
+      "topic": "Mechanics and optics",
+      "finding": "45x45x1.2mm board,9mm clear central hole,22.6mm optical package-center circle. STEP solid validity, bore clearance, STL board bounds and sampled empty hole were checked. Nominal models are not toleranced supplier CAD. Parallel sensor fields do not automatically view one microscopic spot; validate overlap, enclosure lip, reflection/fluorescence and dark/white calibration on hardware."
+    }
+  ],
+  "limits": [
+    "PROCUREMENT HOLD: U5 LTR-390UV-01 is obsolete/discontinued. A verified source of genuine traceable bare parts is required before assembly. No unreviewed UV-sensor substitution.",
+    "No assembled hardware was powered in this work. I2C ACKs, firmware boot, all18Triad channels and other sensor channels, all11LED emissions, thermal behavior, analog stability and accuracy are not physically proven.",
+    "C23/C24 effective capacitance, cold UVLED headroom, whiteLED thermal/current limits, boot/readback and all sensor responses are first-article acceptance items.",
+    "CAD DRC ignores only configured categories listed in native reports: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, track_not_centered_on_via and tuning_profile_track_geometries. Copper connectivity/clearance and schematic parity checks are enabled; no per-item exclusions.",
+    "The included16 protocol tests use simulated transports; they exercise framing, errors and control flow rather than semiconductor operation. They also pass with Python optimization enabled.",
+    "Some exact capacitor and connector specifications were reviewed on manufacturer web pages when PDF downloads were unavailable. Those references are listed explicitly. Cached AT25SF041B and BSS138 PDFs are historical and no longer represent BOM parts."
+  ],
+  "coverage": [
+    {
+      "references": [
+        "U1"
+      ],
+      "mpn": "AS72651-BLGT",
+      "source": "AS7265x",
+      "section": "PDF pp4-8; Figure56 flash list and application circuit",
+      "review": "I2C supply2.7-3.6V;3.3V host. Pins14/17 supply,16 ground;8 high selects I2C;3-6 SPI flash;9/10 private slave bus;11/12 host. Slave resets driven from1/20.",
+      "evidence": {
+        "name": "AS7265x",
+        "url": "https://cdn.sparkfun.com/assets/c/2/9/0/a/AS7265x_Datasheet.pdf",
+        "pages": 63,
+        "sha256": "ddb6e719d5a2289e52952b6b466e0a9221aa59290ecceb2c974a2350cc77b9c2",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "C1",
+        "C3",
+        "C5",
+        "C7",
+        "C8",
+        "C11",
+        "C12",
+        "C14",
+        "C18",
+        "C21"
+      ],
+      "mpn": "GRM155R71E104KE14D",
+      "source": "Murata100nF",
+      "section": "Exact product specification; cached Murata sheets p2 where available",
+      "review": "X7R 25V 10%. Package size agrees with BOM footprint. All nominal voltage ratings exceed their connected rail (highest rail5.25V). MLCC capacitance under DC bias is not its nominal value; C23/C24 effective capacitance must stay>=1uF. C15/C26 use C0G for feedback/bias stability.",
+      "evidence": {
+        "name": "Murata exact product specification",
+        "url": "https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM155R71E104KE14D%22%5D&partnumbers=%5B%22GRM155R71E104KE14%22%5D&rgear=zzo&rgearinfo=eu-en",
+        "evidence": "Official web specification viewed; PDF not archived where server rejected download. Generic KiCad connector envelopes are nominal, not certified supplier CAD."
+      }
+    },
+    {
+      "references": [
+        "C2",
+        "C4",
+        "C6",
+        "C9",
+        "C16",
+        "C27"
+      ],
+      "mpn": "C1608X7R1C105K080AC",
+      "source": "TDK1uF",
+      "section": "Exact product specification; cached Murata sheets p2 where available",
+      "review": "X7R 16V 10%. Package size agrees with BOM footprint. All nominal voltage ratings exceed their connected rail (highest rail5.25V). MLCC capacitance under DC bias is not its nominal value; C23/C24 effective capacitance must stay>=1uF. C15/C26 use C0G for feedback/bias stability.",
+      "evidence": {
+        "name": "TDK exact product specification",
+        "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+        "evidence": "Official web specification viewed; PDF not archived where server rejected download. Generic KiCad connector envelopes are nominal, not certified supplier CAD."
+      }
+    },
+    {
+      "references": [
+        "U2"
+      ],
+      "mpn": "AS72652-BLGT",
+      "source": "AS7265x",
+      "section": "PDF pp4-8; package/application sections",
+      "review": "AS72652 has a DIFFERENT NC table from master. Only reset2, private bus9/10, power14/17/16 and optional interrupt13 used. Unused LED sinks and reserved pins isolated.",
+      "evidence": {
+        "name": "AS7265x",
+        "url": "https://cdn.sparkfun.com/assets/c/2/9/0/a/AS7265x_Datasheet.pdf",
+        "pages": 63,
+        "sha256": "ddb6e719d5a2289e52952b6b466e0a9221aa59290ecceb2c974a2350cc77b9c2",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "U3"
+      ],
+      "mpn": "AS72653-BLGT",
+      "source": "AS7265x",
+      "section": "PDF pp4-8; package/application sections",
+      "review": "AS72653 slave pinout independently checked. Separate reset and common private bus; no host address conflict.",
+      "evidence": {
+        "name": "AS7265x",
+        "url": "https://cdn.sparkfun.com/assets/c/2/9/0/a/AS7265x_Datasheet.pdf",
+        "pages": 63,
+        "sha256": "ddb6e719d5a2289e52952b6b466e0a9221aa59290ecceb2c974a2350cc77b9c2",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R1",
+        "R2",
+        "R18",
+        "R19",
+        "R21",
+        "R22"
+      ],
+      "mpn": "CRCW04024K70FKED",
+      "source": "CRCW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 1%, >=0.063W. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "CRCW0402",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "pages": 13,
+        "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R9",
+        "R20",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "mpn": "CRCW040210K0FKED",
+      "source": "CRCW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 1%, >=0.063W. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "CRCW0402",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "pages": 13,
+        "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "U4"
+      ],
+      "mpn": "AS7343-DLGM",
+      "source": "AS7343",
+      "section": "PDF pp7,10; application circuit p50; package drawing",
+      "review": "1.7-1.98V VDD;1.8V dedicated rail and PCA9306 translation. Correct pin1VDD,2SCL,3GND,5PGND,7INT,8SDA. LDR/GPIO unused and not driven. Local100nF plus1uF.",
+      "evidence": {
+        "name": "AS7343",
+        "url": "https://look.ams-osram.com/m/5f2d27fff9a874d2/original/AS7343-DS001046.pdf",
+        "pages": 58,
+        "sha256": "4f322d30ca6435a4c58ec09aa8633838cc8af35ba46bc67fa8eaeb386d65b102",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "U5"
+      ],
+      "mpn": "LTR-390UV-01",
+      "source": "LTR390",
+      "section": "PDF pp3-5; electrical and I2C sections",
+      "review": "1.7-3.6V supply;3.3V host,0x53. Pin1VDD,2NC,3GND,4SCL,5INT,6SDA. Top/bottom drawing mirrored correctly. Local100nF plus4.7uF. PROCUREMENT HOLD: obsolete/discontinued.",
+      "evidence": {
+        "name": "LTR390",
+        "url": "https://akizukidenshi.com/goodsaffix/LTR390UV_V1_1.pdf",
+        "pages": 34,
+        "sha256": "6b1ce555e1c7c9831f43607df77948f172635d54baf6ce9b287d204911fa03f6",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "U6"
+      ],
+      "mpn": "VCNL4040M3OE",
+      "source": "VCNL4040",
+      "section": "PDF pp2,14; electrical/application sections",
+      "review": "2.5-3.6V supply;0x60. Pin3 filtered VDD,4 internal LED anode,2/5 common cathode driver,1GND,6INT,7SDA,8SCL.10ohm supply filter,1uF and10uF reservoir. Internal emitter controlled separately; J4 does not remove its3.3V.",
+      "evidence": {
+        "name": "VCNL4040",
+        "url": "https://www.vishay.com/docs/84274/vcnl4040.pdf",
+        "pages": 21,
+        "sha256": "bb692575a801725eb389730d28e6aa9ef443b374a17a8036e369778d565c78a1",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R6",
+        "R13"
+      ],
+      "mpn": "CRCW040210R0FKED",
+      "source": "CRCW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 1%, >=0.063W. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "CRCW0402",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "pages": 13,
+        "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "C10",
+        "C13"
+      ],
+      "mpn": "GRM21BR61C106KE15L",
+      "source": "Murata10uF",
+      "section": "Exact product specification; cached Murata sheets p2 where available",
+      "review": "X5R 16V 10%. Package size agrees with BOM footprint. All nominal voltage ratings exceed their connected rail (highest rail5.25V). MLCC capacitance under DC bias is not its nominal value; C23/C24 effective capacitance must stay>=1uF. C15/C26 use C0G for feedback/bias stability.",
+      "evidence": {
+        "name": "Murata exact product specification",
+        "url": "https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM21BR61C106KE15L%22%5D&partnumbers=%5B%22GRM21BR61C106KE15%22%5D&rgear=jomoqke&rgearinfo=com",
+        "evidence": "Official web specification viewed; PDF not archived where server rejected download. Generic KiCad connector envelopes are nominal, not certified supplier CAD."
+      }
+    },
+    {
+      "references": [
+        "U7"
+      ],
+      "mpn": "SST25PF040C-40I/SN",
+      "source": "SST25PF040C",
+      "section": "PDF pp4-5 pinout, p20 Table5-3; AS7265x Figure56",
+      "review": "2.3-3.6V,4Mbit single SPI mode0/3. Exact family listed by ams. Pin3WP and7HOLD high. JEDEC response62 06 13 00. Program262144-byte complete Gen2 image at0 and verify readback/protection. Actual master/slave boot remains a bench test.",
+      "evidence": {
+        "name": "SST25PF040C",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/SST25PF040C-4-Mbit-3.3V-SPI-Serial-Flash-Data-Sheet-DS20005397E.pdf",
+        "pages": 48,
+        "sha256": "b973c8ca8c3c5410ab4d5d4af1694da6c04ecc6e561d6cacd9a65499099ae45c",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "J5"
+      ],
+      "mpn": "FTS-104-01-L-D",
+      "source": "FTS8",
+      "section": "Exact product page/FTS series",
+      "review": "1.27mm2x4 posts,3.3V SPI programmer pin map independently audited. Pin1MISO,2V3V3,3SCK,4MOSI,5CS,6GND,7RESET,8MODE. Do not connect competing power sources.",
+      "evidence": {
+        "name": "Samtec exact product selection",
+        "url": "https://www.samtec.com/jp/products/fts-104-01-l-d",
+        "evidence": "Official web specification viewed; PDF not archived where server rejected download. Generic KiCad connector envelopes are nominal, not certified supplier CAD."
+      }
+    },
+    {
+      "references": [
+        "U8"
+      ],
+      "mpn": "TLC59116IRHBR",
+      "source": "TLC59116",
+      "section": "PDF pp4-7 pin/electrical tables; current-setting/application sections",
+      "review": "RHB QFN32 numbering reviewed,33EP ground. AddressA3:A0=0001 gives0x61.3.0-5.5V logic supply and up to17V sink outputs. Only LED anodes carry5V. Reset high, unused outputs isolated. DefaultAllCall0x68 disabled; reset0x6B unshared. Absolute current error8% is specified at26mA, not at our11.1mA setpoint.",
+      "evidence": {
+        "name": "TLC59116",
+        "url": "https://www.ti.com/lit/ds/symlink/tlc59116.pdf",
+        "pages": 42,
+        "sha256": "76a3b191357c9ea65f33520884abe87080e18cec2456c94824e11830da7dde9d",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R8"
+      ],
+      "mpn": "CRCW04021K69FKED",
+      "source": "CRCW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 1%, >=0.063W Rev C sets external LED peak current to approximately11.1mA; do not substitute lower resistance. Prototype local ambient 5-40C.. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "CRCW0402",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "pages": 13,
+        "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D1"
+      ],
+      "mpn": "VLMU1610-365-135",
+      "source": "VLMU1610",
+      "section": "Electrical table and package/land drawing",
+      "review": "365nm;60mA maximum, VF max4.0V at20mA.11.1mA nominal. At4.75V supply, verify UV sink compliance at temperature; cold forward-voltage limit is not fully established by the room-temperature table. Top-view cathode orientation checked.",
+      "evidence": {
+        "name": "VLMU1610",
+        "url": "https://www.vishay.com/docs/84374/vlmu1610-365-135.pdf",
+        "pages": 9,
+        "sha256": "5d9310481405871e77403559cea55f04e78d8504a4168924ec9d5170443885ae",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D2"
+      ],
+      "mpn": "VLMU3100-GS08",
+      "source": "VLMU3100",
+      "section": "PDF p3 polarity and land drawing; electrical table",
+      "review": "405nm;30mA maximum, VF max3.8V at20mA. Manufacturer1=ANODE,2=CATHODE corrected in symbol/footprint. Lands1.25x2.4mm,3.2mm center pitch.",
+      "evidence": {
+        "name": "VLMU3100",
+        "url": "https://www.vishay.com/docs/82556/vlmu3100.pdf",
+        "pages": 6,
+        "sha256": "7de5a36714e62648d1531005544f5f4a822fd1802cea7817fe848e1948429bce",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D3"
+      ],
+      "mpn": "VLMW1300-GS08",
+      "source": "WhiteLED",
+      "section": "Electrical table, thermal derating graph and package drawing",
+      "review": "White;20mA and70mW maxima at25C, current derates as ambient rises. Cathode dot. Lands0.8x0.8mm,1.5mm pitch. Use measured current/power/temperature;5-40C provisional local ambient and one LED at a time.",
+      "evidence": {
+        "name": "WhiteLED",
+        "url": "https://www.vishay.com/docs/82435/vlmw1300.pdf",
+        "pages": 8,
+        "sha256": "d69ede5a383858db0698b7a9f17bd1d41126869e55dffa2db1f706ac842566dd",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D4"
+      ],
+      "mpn": "VSMY1850X01",
+      "source": "VSMY1850",
+      "section": "Electrical and bottom-view package/land drawing",
+      "review": "850nm;100mA maximum, VF max1.9V at100mA. Manufacturer lands1.0x1.2mm,1.6mm pitch. Bottom-view drawing converted to component-side polarity.",
+      "evidence": {
+        "name": "VSMY1850",
+        "url": "https://www.vishay.com/docs/83317/vsmy1850x01.pdf",
+        "pages": 6,
+        "sha256": "01ee384351984cbe881d93fffeff32af48bde8fb72dc68fd3faf591920f4ae37",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D5"
+      ],
+      "mpn": "VSMY1940X01",
+      "source": "VSMY1940",
+      "section": "Electrical and bottom-view package/land drawing",
+      "review": "940nm;100mA maximum,VF max1.8V at100mA. Same reviewed1.0x1.2mm lands and1.6mm pitch. Final local reroute restores clearance around rotated pads.",
+      "evidence": {
+        "name": "VSMY1940",
+        "url": "https://www.vishay.com/docs/84214/vsmy1940x01.pdf",
+        "pages": 7,
+        "sha256": "342571f0e20aa55b43e24f6c0969f1f1072c9424043af6b2a67ba99dc1389b70",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D6"
+      ],
+      "mpn": "MTSM5010-199-IR",
+      "source": "LED1050",
+      "section": "PDF pp1-2 electrical and package",
+      "review": "1050nm;50mA maximum,VF max1.5V at50mA. Physical mark is CATHODE.1.5mm square lands at3.5mm pitch.",
+      "evidence": {
+        "name": "LED1050",
+        "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM5010-199-IR.pdf",
+        "pages": 5,
+        "sha256": "e7f0f4b3e5297be06ea88bdccf0e72b173ff7f0baa00056fc43648947a9c0540",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D7"
+      ],
+      "mpn": "MTSM0012-194-IR",
+      "source": "LED1200",
+      "section": "PDF pp1-2 electrical and package",
+      "review": "1200nm;50mA maximum,VF max1.5V. Physical mark is ANODE.1.5mm square lands at3.5mm pitch.",
+      "evidence": {
+        "name": "LED1200",
+        "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM0012-194-IR.pdf",
+        "pages": 4,
+        "sha256": "fe648c65487557c85feffda36ab228fd80a06c9b4fe6b89044ce94def392059e",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D8"
+      ],
+      "mpn": "MTSM0013-194-IR",
+      "source": "LED1300",
+      "section": "PDF pp1-2 electrical and package",
+      "review": "1300nm;50mA maximum,VF typical1.1V, no maximum claimed from a typical value. Physical mark is ANODE.1.5mm square lands at3.5mm pitch.",
+      "evidence": {
+        "name": "LED1300",
+        "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM0013-194-IR.pdf",
+        "pages": 4,
+        "sha256": "0d129e3ef0d8359d0a65e68d51fba4ccb16df7d13356ae9855d3ab5f8156ddba",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D9"
+      ],
+      "mpn": "MTSM6014-194-IR",
+      "source": "LED1460",
+      "section": "PDF pp1-2 electrical and package",
+      "review": "1460nm;50mA maximum,VF max1.5V. Physical mark is ANODE.1.5mm square lands at3.5mm pitch.",
+      "evidence": {
+        "name": "LED1460",
+        "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM6014-194-IR.pdf",
+        "pages": 4,
+        "sha256": "5a5f0cea7f4842a0e60ef29b151b087d95e3c8c0687523797f731be984dad240",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D10"
+      ],
+      "mpn": "MTSM5015-194-IR",
+      "source": "LED1550",
+      "section": "PDF pp1-2 electrical and package",
+      "review": "1550nm;50mA maximum,VF typical1.05V. Physical mark is ANODE.1.5mm square lands at3.5mm pitch.",
+      "evidence": {
+        "name": "LED1550",
+        "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM5015-194-IR.pdf",
+        "pages": 4,
+        "sha256": "4feb2e46cc2064fe2ed954a073a28a9dc3a3d47a4618ac30e90ecbaebc562b26",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "D11"
+      ],
+      "mpn": "MTSM5116MT2-BK",
+      "source": "LED1650",
+      "section": "PDF pp1-2 electrical and package",
+      "review": "1650nm;100mA maximum, VF typical0.85V at20mA. Pad1=CATHODE,2=ANODE; physical chamfer is ANODE side. Nominal envelope slightly conservatively enlarged in3D model.",
+      "evidence": {
+        "name": "LED1650",
+        "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM5116MT2-BK.pdf",
+        "pages": 4,
+        "sha256": "fbc66faafd3f23026865b728ed5cd32b353de320ed6413fab934f7487b7d2352",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "J3"
+      ],
+      "mpn": "TSW-102-07-G-S",
+      "source": "TSW",
+      "section": "Exact orderable product page and TSW series specification",
+      "review": "2.54mm pitch,2 contacts,0.635mm square posts;3.3A+ series capacity exceeds300mA rail.1=5V,2GND. Bare unkeyed header; polarity must be enforced by wiring/fixture.",
+      "evidence": {
+        "name": "Samtec exact product selection",
+        "url": "https://www.samtec.com/products/tsw-102-07-g-s",
+        "evidence": "Official web specification viewed; PDF not archived where server rejected download. Generic KiCad connector envelopes are nominal, not certified supplier CAD."
+      }
+    },
+    {
+      "references": [
+        "J4"
+      ],
+      "mpn": "FTS-102-01-L-S",
+      "source": "FTS2",
+      "section": "Exact product page/FTS series",
+      "review": "1.27mm pitch,2 contacts; passive series loop in5V LED rail. Mechanical lid switch required for hardware cutoff. Connector model is a nominal KiCad header envelope.",
+      "evidence": {
+        "name": "Samtec exact product selection",
+        "url": "https://www.samtec.com/products/fts-102-01-l-s",
+        "evidence": "Official web specification viewed; PDF not archived where server rejected download. Generic KiCad connector envelopes are nominal, not certified supplier CAD."
+      }
+    },
+    {
+      "references": [
+        "PD1"
+      ],
+      "mpn": "MTSM1346SMF1-100",
+      "source": "InGaAs",
+      "section": "PDF pp1-2 electrical and bottom-view package",
+      "review": "Broad600-1750nm,70pF atzero bias.1V maximum reverse bias; this circuit operates nominally atzero bias aroundVREF. Pin2anode,5cathode;1/3/4/6 case grounded. Bottom-view drawing mirrored for top-view PCB.",
+      "evidence": {
+        "name": "InGaAs",
+        "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM1346SMF1-100.pdf",
+        "pages": 5,
+        "sha256": "a55f7525c1468c8cd0d6c1086b318cd102a48504548a1664c736e81f339baf92",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "U9"
+      ],
+      "mpn": "OPA2320AIDGKR",
+      "source": "OPA2320",
+      "section": "PDF p4 pinout; electrical and transimpedance sections",
+      "review": "Dual DGK8 mapping verified.1.8-5.5V RRIO supply, analog3.3V rail. ChannelA TIA with100k//100pF feedback; channelB buffers half-supply. Output swing and amplifier stability require bench confirmation with actual photodiode/copper capacitance.",
+      "evidence": {
+        "name": "OPA2320",
+        "url": "https://www.ti.com/lit/ds/symlink/opa2320.pdf",
+        "pages": 58,
+        "sha256": "914afcc6dc7a46c7286d4da71a3272d9275ac7dbd1b1f4afd889ef20dfb7068b",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R10"
+      ],
+      "mpn": "TNPW0402100KBEED",
+      "source": "TNPW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 thin film 0.1%, <=25ppm/C. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "TNPW0402",
+        "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+        "pages": 16,
+        "sha256": "6f0508c568cb355aaf2accdd33fe3a780d3ea5ef207c4c9a71839a8acadc33a5",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "C15",
+        "C26"
+      ],
+      "mpn": "GRM1555C1H101JA01D",
+      "source": "GRM1555C1H101JA01",
+      "section": "Exact product specification; cached Murata sheets p2 where available",
+      "review": "C0G 50V 5%. Package size agrees with BOM footprint. All nominal voltage ratings exceed their connected rail (highest rail5.25V). MLCC capacitance under DC bias is not its nominal value; C23/C24 effective capacitance must stay>=1uF. C15/C26 use C0G for feedback/bias stability.",
+      "evidence": {
+        "name": "GRM1555C1H101JA01",
+        "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM1555C1H101JA01-01A.pdf",
+        "pages": 33,
+        "sha256": "7e05616d3850d4beb6b86aec419c24fabece6fc1f96ff70ae415f7f4e60b2753",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R11",
+        "R12"
+      ],
+      "mpn": "TNPW040210K0BEED",
+      "source": "TNPW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 thin film 0.1%, <=25ppm/C. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "TNPW0402",
+        "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+        "pages": 16,
+        "sha256": "6f0508c568cb355aaf2accdd33fe3a780d3ea5ef207c4c9a71839a8acadc33a5",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "C17",
+        "C23",
+        "C24",
+        "C28"
+      ],
+      "mpn": "GRM185R61C475KE11D",
+      "source": "GRM185R61C475KE11",
+      "section": "Exact product specification; cached Murata sheets p2 where available",
+      "review": "X5R 16V 10%; effective capacitance at operating bias >=1uF for C23/C24. Package size agrees with BOM footprint. All nominal voltage ratings exceed their connected rail (highest rail5.25V). MLCC capacitance under DC bias is not its nominal value; C23/C24 effective capacitance must stay>=1uF. C15/C26 use C0G for feedback/bias stability.",
+      "evidence": {
+        "name": "GRM185R61C475KE11",
+        "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM185R61C475KE11-01A.pdf",
+        "pages": 33,
+        "sha256": "a1fae75c91b10cf11558ec49fae351d5bacc9bfbcf6a38b614977b75ad0dd7b0",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "U10"
+      ],
+      "mpn": "ADS1115IDGSR",
+      "source": "ADS1115",
+      "section": "PDF p3 pinout; recommended limits, input circuit and configuration sections",
+      "review": "DGS10 mapping verified.2.0-5.5V supply. ADDR grounded0x48. AIN0/1 measure TIA-VREF,AIN2 analog rail/2,AIN3 grounded. PGA +/-2.048V does not permit analog inputs beyond supply rails.100ohm/10nF input filtering.",
+      "evidence": {
+        "name": "ADS1115",
+        "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+        "pages": 57,
+        "sha256": "eefff4d412ce2dcd7e659f47238edc9b2fa02e5971f2625af730502033701834",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R14",
+        "R15"
+      ],
+      "mpn": "CRCW0402100RFKED",
+      "source": "CRCW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 1%, >=0.063W. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "CRCW0402",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "pages": 13,
+        "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "C19",
+        "C20",
+        "C22"
+      ],
+      "mpn": "GRM155R71H103KA88D",
+      "source": "GRM155R71H103KA88",
+      "section": "Exact product specification; cached Murata sheets p2 where available",
+      "review": "X7R 50V 10%. Package size agrees with BOM footprint. All nominal voltage ratings exceed their connected rail (highest rail5.25V). MLCC capacitance under DC bias is not its nominal value; C23/C24 effective capacitance must stay>=1uF. C15/C26 use C0G for feedback/bias stability.",
+      "evidence": {
+        "name": "GRM155R71H103KA88",
+        "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM155R71H103KA88-01A.pdf",
+        "pages": 33,
+        "sha256": "7f6df06f2f3de797c5a8a1a78e9554288f39d4eb167f0cc86fea91ac178960ab",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R16",
+        "R17"
+      ],
+      "mpn": "CRCW0402100KFKED",
+      "source": "CRCW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 1%, >=0.063W. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "CRCW0402",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "pages": 13,
+        "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "U11"
+      ],
+      "mpn": "AP2112K-1.8TRG1",
+      "source": "AP2112",
+      "section": "PDF p5 electrical table; typical application and SOT25 drawing",
+      "review": "AP2112K-1.8TRG1: pin1IN,2GND,3EN high,4NC,5OUT. Minimum specified load1mA is now met by mandatory1.5k bleed.4.7uF input/output selected to retain>=1uF effective capacitance. Static1.8V +/-1.5% is not an all-temperature board qualification.",
+      "evidence": {
+        "name": "AP2112",
+        "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+        "pages": 18,
+        "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "J1",
+        "J2"
+      ],
+      "mpn": "SM04B-SRSS-TB(LF)(SN)",
+      "source": "JST",
+      "section": "SH series PDF pp1,3; exact MPN",
+      "review": "1mm pitch,4 contacts;1A/50V series rating exceeds prototype supplies.1GND,2V3V3,3SDA,4SCL. Grounded mounting tabs. Use exact side-entry SH part and verify mating cable orientation.",
+      "evidence": {
+        "name": "JST SH series specification and drawing",
+        "url": "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf",
+        "evidence": "Official web specification viewed; PDF not archived where server rejected download. Generic KiCad connector envelopes are nominal, not certified supplier CAD."
+      }
+    },
+    {
+      "references": [
+        "C25"
+      ],
+      "mpn": "GRM21BR61A226ME44L",
+      "source": "GRM21BR61A226ME44",
+      "section": "Exact product specification; cached Murata sheets p2 where available",
+      "review": "X5R 10V 20%. Package size agrees with BOM footprint. All nominal voltage ratings exceed their connected rail (highest rail5.25V). MLCC capacitance under DC bias is not its nominal value; C23/C24 effective capacitance must stay>=1uF. C15/C26 use C0G for feedback/bias stability.",
+      "evidence": {
+        "name": "GRM21BR61A226ME44",
+        "url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR61A226ME44-01A.pdf",
+        "pages": 33,
+        "sha256": "75e59cf8f5d2a28844771ac23b55b1b62b97c4b9d5e80067275bcb5f921bd960",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "U12"
+      ],
+      "mpn": "PCA9306DCTR",
+      "source": "PCA9306",
+      "section": "PDF p4 pinout; pp14-15 section8.1.7; application; p29 DCT lands",
+      "review": "DCT8 only.1GND,2VREF1=1.8V,3SCL1,4SDA1,5SDA2,6SCL2,7VREF2,8EN.7/8 join through200k to3.3V with100pF toground. R27 absorbs reference injection so LDO need not sink current. Recommended DCT lands1.1x0.4mm at0.65pitch used.",
+      "evidence": {
+        "name": "PCA9306",
+        "url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
+        "pages": 38,
+        "sha256": "1cd97c734729f2bfca26ccaa93521c04c373568e4ebe6d892267dba2571e21e6",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R26"
+      ],
+      "mpn": "CRCW0402200KFKED",
+      "source": "CRCW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 1%, >=0.063W. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "CRCW0402",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "pages": 13,
+        "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7",
+        "retrieved": "2026-11-30"
+      }
+    },
+    {
+      "references": [
+        "R27"
+      ],
+      "mpn": "CRCW04021K50FKED",
+      "source": "CRCW0402",
+      "section": "Series electrical table, order-code and dimensional sections",
+      "review": "0402 1%, >=0.063W Required regulator minimum load and PCA9306 bias-current bleed; do not omit.. Code/value and0402 package reviewed.63mW/50V-class ratings exceed normal rail stresses. R27 dissipates about2.2mW; R8 sets current, R10 TIA gain, R11/R12 midpoint ratio. External current limiting is required for faults; these resistors are not fuses.",
+      "evidence": {
+        "name": "CRCW0402",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "pages": 13,
+        "sha256": "0424d2a6cb162d947ccf54434fee9dbfcbdf309b0b672ba1431e4a4235515cf7",
+        "retrieved": "2026-11-30"
+      }
+    }
+  ],
+  "procurement_evidence": [
+    "https://shop.schukat.com/de/en/EUR/Lite-On/LTR-390UV-01/p/47009",
+    "https://www.digikey.com/en/products/detail/lite-on-inc/LTR-390UV-01/7322497"
+  ],
+  "external_specifications": {
+    "TDK1uF": [
+      "TDK exact product specification",
+      "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC"
+    ],
+    "Murata100nF": [
+      "Murata exact product specification",
+      "https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM155R71E104KE14D%22%5D&partnumbers=%5B%22GRM155R71E104KE14%22%5D&rgear=zzo&rgearinfo=eu-en"
+    ],
+    "Murata10uF": [
+      "Murata exact product specification",
+      "https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM21BR61C106KE15L%22%5D&partnumbers=%5B%22GRM21BR61C106KE15%22%5D&rgear=jomoqke&rgearinfo=com"
+    ],
+    "JST": [
+      "JST SH series specification and drawing",
+      "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+    ],
+    "TSW": [
+      "Samtec exact product selection",
+      "https://www.samtec.com/products/tsw-102-07-g-s"
+    ],
+    "FTS2": [
+      "Samtec exact product selection",
+      "https://www.samtec.com/products/fts-102-01-l-s"
+    ],
+    "FTS8": [
+      "Samtec exact product selection",
+      "https://www.samtec.com/jp/products/fts-104-01-l-d"
+    ]
+  }
+}

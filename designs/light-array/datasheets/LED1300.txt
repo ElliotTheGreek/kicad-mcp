@@ -1,0 +1,122 @@
+
+=== PDF PAGE 1 ===
+                                                    Infrared Emitter
+                                                                                       Product No: MTSM0013-194-IR
+
+
+
+                                                                 Description
+ Peak Emission Wavelength: 1300nm
+                                                                                                  - Size 1206: 3.2 (L) x 1.6 (W) x 1.2 (H) mm
+                                                                                                  - Circuit substrate: glass laminated epoxy
+                                                                                                  - Devices are RoHS conform
+                                                                                                  - Lead free solderable, soldering pads: gold plated
+                                                                                                  - Marking at anode
+                                                                                                  - High radiation intensity types
+
+
+
+
+ Absolute Maximum Ratings (Ta=25ºC)
+
+  ITEMS                    SYMBOL         RATINGS        UNIT
+
+
+  Forward DC Current                              If               50          mA
+  Peak Forward Current *                  Ifp             100         mA
+  Reverse Voltage                    Vr              5            V
+  Reverse Current                                  Ir              100           uA
+  Operating Temperature           Top             -40 to +85       ºC
+  Storage Temperature                  Tst              -55 to +85       ºC
+  Thermal Resistance                 RthJA           450           K/W
+
+
+                                                 * tp<_ 100 us, T=1ms
+
+  Electrical & Optical Characteristics (Ta = 25ºC)
+
+  ITEMS                    SYMBOL       CONDITION         MIN           TYP          MAX            UNIT
+  Forward Voltage                     Vf           If=50mA              --                 1.1                 --            V
+  Peak Wavelength                 λp           If=50mA              --              1300               --           nm
+  Radiant Power                Φe           If=50mA              --              11                  --        mW
+   Spectral Bandwidth                 Δλ0.5        If=50mA              --              78                  --           nm
+  Viewing Angle               φ            If=50mA              --              40                  --             deg
+
+
+
+
+
+                                                                                                                                   2025-09-09
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       1
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 2 ===
+                                                    Infrared Emitter
+                                                                                      Product No: MTSM0013-194-IR
+
+
+
+Package Dimensions
+
+
+
+
+
+         Recommended Soldering Pattern
+
+
+
+
+
+                                                                                                                                  2025-09-09
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       2
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 3 ===
+                                                    Infrared Emitter
+
+                                                                                       Product No: MTSM0013-194-IR
+
+
+
+
+
+                                                                                                                      Typical spectrum at 50 mA
+                Max. forward current vs. ambient temperaturte
+
+
+
+
+
+                                   Radiation pattern
+
+
+
+
+
+                                                                                                                                  2025-09-09
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       3
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com
+
+=== PDF PAGE 4 ===
+                                                    Infrared Emitter
+                                                                                       Product No: MTSM0013-194-IR
+
+
+
+
+
+                               Recommended reflow soldering profile
+
+
+
+
+
+The information contained herein is subject to change without notice.
+                                                                                                                                  2025-09-09
+
+Global Headquarters, 3 Northway Lane North, Latham, NY 12110, USA  www.marktechopto.com                       4
+TOLL FREE: 1-800-984-5337 • PHONE: 518-956-2980 • FAX: 518-785-4725 • EMAIL: info@marktechopto.com

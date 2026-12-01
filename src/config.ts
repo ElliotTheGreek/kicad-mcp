@@ -8,6 +8,7 @@ import path from 'path';
 import os from 'os';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { parseSExpr, children, child, atom } from './utils/sexpr.js';
 
 // Get the directory of this file to find the .env file
 const __filename = fileURLToPath(import.meta.url);
@@ -15,7 +16,7 @@ const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 
 // Load environment variables from project root .env file
-dotenvConfig({ path: path.join(projectRoot, '.env') });
+dotenvConfig({ path: path.join(projectRoot, '.env'), quiet: true });
 
 // Configuration schema
 const ConfigSchema = z.object({
@@ -69,11 +70,11 @@ function getDefaultKiCadUserDir(): string {
 
   switch (platform) {
     case 'win32':
-      return path.join(homeDir, 'Documents', 'KiCad', '9.0');
+      return path.join(process.env.APPDATA || path.join(homeDir, 'AppData', 'Roaming'), 'kicad', '10.0');
     case 'darwin':
-      return path.join(homeDir, 'Documents', 'KiCad', '9.0');
+      return path.join(homeDir, 'Library', 'Preferences', 'kicad', '10.0');
     case 'linux':
-      return path.join(homeDir, '.config', 'kicad', '9.0');
+      return path.join(homeDir, '.config', 'kicad', '10.0');
     default:
       return path.join(homeDir, '.kicad');
   }
@@ -89,6 +90,8 @@ function getDefaultKiCadAppPath(): string {
     case 'win32':
       // Check common installation paths
       const windowsPaths = [
+        path.join(process.env.LOCALAPPDATA || '', 'Programs', 'KiCad', '10.0', 'bin'),
+        'C:\\Program Files\\KiCad\\10.0\\bin',
         'C:\\Program Files\\KiCad\\9.0\\bin',
         'C:\\Program Files (x86)\\KiCad\\9.0\\bin',
       ];
@@ -103,6 +106,32 @@ function getDefaultKiCadAppPath(): string {
     default:
       return '/usr/bin';
   }
+}
+
+/** Interpreter belonging to this checkout or KiCad, never a developer-specific path. */
+export function getPythonPath(): string {
+  if (process.env.KICAD_PYTHON_PATH) return process.env.KICAD_PYTHON_PATH;
+  const candidates = [
+    path.join(projectRoot, 'python', '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python'),
+    path.join(getConfig().kicad.appPath || '', 'python.exe'),
+  ];
+  return candidates.find(p => fs.existsSync(p)) || (process.platform === 'win32' ? 'python' : 'python3');
+}
+
+export function getLibraryPaths(kind: 'symbols' | 'footprints'): string[] {
+  const config = getConfig();
+  const supplied = kind === 'symbols' ? config.libraries.symbolPaths : config.libraries.footprintPaths;
+  return [...supplied, path.join(config.kicad.userDir!, 'libraries'), path.resolve(config.kicad.appPath || '', '../share/kicad', kind), `/usr/share/kicad/${kind}`];
+}
+
+/** Resolve registered nicknames, including libraries installed in custom locations. */
+export function getLibraryTable(kind: 'symbols' | 'footprints'): Record<string, string> {
+  const config = getConfig();
+  const filename = path.join(config.kicad.userDir!, kind === 'symbols' ? 'sym-lib-table' : 'fp-lib-table');
+  if (!fs.existsSync(filename)) return {};
+  const table = parseSExpr(fs.readFileSync(filename, 'utf8'));
+  const base = path.resolve(config.kicad.appPath!, '../share/kicad');
+  return Object.fromEntries(children(table, 'lib').map(lib => [atom(child(lib, 'name')?.[1]), atom(child(lib, 'uri')?.[1]).replace(/\$\{([^}]+)\}/g, (match, key: string) => process.env[key] || (/^KICAD\d+_SYMBOL_DIR$/.test(key) ? path.join(base, 'symbols') : /^KICAD\d+_FOOTPRINT_DIR$/.test(key) ? path.join(base, 'footprints') : match))]));
 }
 
 /**

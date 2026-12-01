@@ -76,7 +76,7 @@ export const placeComponentHandler: ToolHandler = async (args, context) => {
   }
 
   // Validate layer name
-  if (!isValidLayer(layer)) {
+  if (!isValidLayer(layer) || !['F.Cu', 'B.Cu'].includes(layer)) {
     const suggestion = suggestLayerName(layer);
     return {
       success: false,
@@ -325,8 +325,9 @@ export const getNetsHandler: ToolHandler = async (args, context) => {
         count: nets.length,
         nets: nets.slice(0, 50).map((n) => ({
           name: n.name,
-          id: n.id,
-          padCount: n.pads?.length || 0,
+          id: n.code,
+          nodes: n.nodes,
+          padCount: n.nodes.length,
         })),
         note: nets.length > 50 ? `Showing first 50 of ${nets.length} nets` : undefined,
       },
@@ -348,6 +349,7 @@ export const autoPlaceComponentsTool: ToolDefinition = {
     properties: {
       strategy: {
         type: 'string',
+        enum: ['grid', 'clustered', 'functional'],
         description: 'Placement strategy: "grid", "clustered", or "functional"',
         default: 'grid',
       },
@@ -377,10 +379,10 @@ export const autoPlaceComponentsTool: ToolDefinition = {
 
 export const autoPlaceComponentsHandler: ToolHandler = async (args, context) => {
   const strategy = (args.strategy as string) || 'grid';
-  const startX = (args.startX as number) || 10;
-  const startY = (args.startY as number) || 10;
-  const spacing = (args.spacing as number) || 10;
-  const maxWidth = (args.maxWidth as number) || 100;
+  const startX = (args.startX as number) ?? 10;
+  const startY = (args.startY as number) ?? 10;
+  const spacing = (args.spacing as number) ?? 10;
+  const maxWidth = (args.maxWidth as number) ?? 100;
 
   if (!context.kicadConnected) {
     return {
@@ -409,7 +411,32 @@ export const autoPlaceComponentsHandler: ToolHandler = async (args, context) => 
 
   try {
     const client = getKiCadClient();
-    const components = await client.getComponents();
+    let components = await client.getComponents();
+    if (components.some(c => c.locked)) throw new Error('Unlock components before automatic placement');
+    if (maxWidth < startX || !isValidCoordinate(maxWidth)) throw new Error('maxWidth must be a valid right boundary at or beyond startX');
+    if (strategy === 'functional') {
+      // Breadth-first order follows signal connectivity; shared supplies do not join every group.
+      const adjacency = new Map(components.map(c => [c.reference, new Set<string>()]));
+      for (const net of await client.getNets()) {
+        if (!net.name || /(?:GND|VCC|VDD|VSS|VBUS|VBAT|\+\d+V)/i.test(net.name)) continue;
+        const refs = [...new Set(net.nodes.map(n => n.reference))];
+        for (const a of refs) for (const b of refs) if (a !== b) adjacency.get(a)?.add(b);
+      }
+      const ordered: typeof components = [];
+      const seen = new Set<string>();
+      for (const seed of components) {
+        const queue = [seed.reference];
+        while (queue.length) {
+          const ref = queue.shift()!;
+          if (seen.has(ref)) continue;
+          seen.add(ref);
+          const component = components.find(c => c.reference === ref);
+          if (component) ordered.push(component);
+          queue.push(...adjacency.get(ref) || []);
+        }
+      }
+      components = ordered;
+    }
 
     if (components.length === 0) {
       return {
@@ -446,8 +473,8 @@ export const autoPlaceComponentsHandler: ToolHandler = async (args, context) => 
           const success = await client.placeComponent(
             comp.reference,
             { x: currentX, y: currentY },
-            0,
-            'F.Cu'
+            comp.rotation,
+            comp.layer
           );
 
           placements.push({
@@ -473,8 +500,8 @@ export const autoPlaceComponentsHandler: ToolHandler = async (args, context) => 
         const success = await client.placeComponent(
           comp.reference,
           { x: currentX, y: currentY },
-          0,
-          'F.Cu'
+          comp.rotation,
+          comp.layer
         );
 
         placements.push({
@@ -604,6 +631,7 @@ export const alignComponentsHandler: ToolHandler = async (args, context) => {
     const selected = components.filter((c) =>
       references.includes(c.reference)
     );
+    if (selected.some(c => c.locked)) throw new Error('Unlock selected components before alignment');
 
     if (selected.length !== references.length) {
       const found = selected.map((c) => c.reference);

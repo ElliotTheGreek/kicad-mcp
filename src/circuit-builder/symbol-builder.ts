@@ -13,6 +13,7 @@ import {
   ComponentInstance,
 } from '../types/circuit-builder.js';
 import { generateUUID, escapeKicadString } from '../utils/kicad-validator.js';
+import { loadLibrarySymbol } from './library-loader.js';
 
 // ============================================================================
 // Constants
@@ -58,23 +59,23 @@ export const STANDARD_LIBRARY_SYMBOLS: Record<string, LibrarySymbolReference> = 
   diode: { library: 'Device', symbol: 'D' },
   diode_schottky: { library: 'Device', symbol: 'D_Schottky' },
   diode_zener: { library: 'Device', symbol: 'D_Zener' },
-  transistor_npn: { library: 'Device', symbol: 'Q_NPN_BCE' },
-  transistor_pnp: { library: 'Device', symbol: 'Q_PNP_BCE' },
-  mosfet_n: { library: 'Device', symbol: 'Q_NMOS_GDS' },
-  mosfet_p: { library: 'Device', symbol: 'Q_PMOS_GDS' },
+  transistor_npn: { library: 'Transistor_BJT', symbol: 'Q_NPN_BCE' },
+  transistor_pnp: { library: 'Transistor_BJT', symbol: 'Q_PNP_BCE' },
+  mosfet_n: { library: 'Transistor_FET', symbol: 'Q_NMOS_GDS' },
+  mosfet_p: { library: 'Transistor_FET', symbol: 'Q_PMOS_GDS' },
   opamp: { library: 'Amplifier_Operational', symbol: 'LM358' },
-  opamp_single: { library: 'Amplifier_Operational', symbol: 'TLV9001' },
+  opamp_single: { library: 'Amplifier_Operational', symbol: 'TLV9001IDCK' },
   regulator_78xx: { library: 'Regulator_Linear', symbol: 'L7805' },
   regulator_ldo: { library: 'Regulator_Linear', symbol: 'AMS1117-3.3' },
   regulator_lm317: { library: 'Regulator_Linear', symbol: 'LM317_TO-220' },
-  connector_1pin: { library: 'Connector', symbol: 'Conn_01x01' },
-  connector_2pin: { library: 'Connector', symbol: 'Conn_01x02' },
-  connector_3pin: { library: 'Connector', symbol: 'Conn_01x03' },
-  connector_4pin: { library: 'Connector', symbol: 'Conn_01x04' },
-  connector_5pin: { library: 'Connector', symbol: 'Conn_01x05' },
-  connector_6pin: { library: 'Connector', symbol: 'Conn_01x06' },
-  connector_8pin: { library: 'Connector', symbol: 'Conn_01x08' },
-  connector_10pin: { library: 'Connector', symbol: 'Conn_01x10' },
+  connector_1pin: { library: 'Connector_Generic', symbol: 'Conn_01x01' },
+  connector_2pin: { library: 'Connector_Generic', symbol: 'Conn_01x02' },
+  connector_3pin: { library: 'Connector_Generic', symbol: 'Conn_01x03' },
+  connector_4pin: { library: 'Connector_Generic', symbol: 'Conn_01x04' },
+  connector_5pin: { library: 'Connector_Generic', symbol: 'Conn_01x05' },
+  connector_6pin: { library: 'Connector_Generic', symbol: 'Conn_01x06' },
+  connector_8pin: { library: 'Connector_Generic', symbol: 'Conn_01x08' },
+  connector_10pin: { library: 'Connector_Generic', symbol: 'Conn_01x10' },
   crystal: { library: 'Device', symbol: 'Crystal' },
   fuse: { library: 'Device', symbol: 'Fuse' },
   button: { library: 'Switch', symbol: 'SW_Push' },
@@ -133,7 +134,8 @@ export function createSymbolDefinition(
 ): SymbolDefinition {
   // Calculate symbol size based on pin count
   const pinCount = pins.length;
-  const height = Math.max(10.16, Math.ceil(pinCount / 2) * 2.54 + 5.08);
+  if (!pinCount || new Set(pins.map(p => String(p.number))).size !== pinCount) throw new Error('Symbol requires unique pin numbers');
+  const height = Math.max(10.16, pinCount * 2.54 + 5.08);
   const width = 15.24;
 
   // Auto-position pins if not specified
@@ -364,7 +366,7 @@ function generatePinDefinition(pin: PinDefinition): string {
   const kicadType = mapPinType(pin.type);
 
   // Map pin style
-  const styleStr = pin.style && pin.style !== 'line' ? ` (shape ${pin.style})` : '';
+  const styleStr = ` ${pin.style || 'line'}`;
 
   // Hide options
   const hideName = pin.hideName ? ' hide' : '';
@@ -373,8 +375,8 @@ function generatePinDefinition(pin: PinDefinition): string {
   const lines = [
     `        (pin ${kicadType}${styleStr} (at ${x.toFixed(2)} ${y.toFixed(2)} ${rotation})`,
     `          (length ${length})`,
-    `          (name "${escapeKicadString(pin.name)}"${hideName} (effects (font (size 1.27 1.27))))`,
-    `          (number "${String(pin.number)}"${hideNumber} (effects (font (size 1.27 1.27))))`,
+    `          (name "${escapeKicadString(pin.name)}" (effects (font (size 1.27 1.27))${hideName}))`,
+    `          (number "${String(pin.number)}" (effects (font (size 1.27 1.27))${hideNumber}))`,
     '        )',
   ];
 
@@ -427,11 +429,13 @@ export function createComponentFromLibrary(
     ? STANDARD_LIBRARY_SYMBOLS[libraryRef] || { library: 'Device', symbol: libraryRef }
     : libraryRef;
 
+  const definition = loadLibrarySymbol(symbol);
+
   return {
     reference,
     symbol,
     value,
-    footprint: options?.footprint,
+    footprint: options?.footprint || definition.footprint,
     position: options?.position,
     rotation: options?.rotation,
     mirror: options?.mirror,

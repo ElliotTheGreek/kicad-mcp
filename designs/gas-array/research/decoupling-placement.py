@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('scripts/gas-array-build.mjs');s=p.read_text(encoding='utf-8-sig')
+s=s.replace("C,x-2.9,y-.8,'V1V8','GND',0,'F.Cu'", "C,x-2.9,y+1.19,'V1V8','GND',180,'F.Cu'")
+s=s.replace("C,x-2.9,y+.8,'V3V3','GND',0,'F.Cu'", "C,i===6?30.1:x+.4,i===6?11.4:y+2.9,'V3V3','GND',i===6?0:270,i===6?'B.Cu':'F.Cu'")
+s=s.replace("C,21.3,4.8,'V3V3','GND',90", "C,21.3,6,'V3V3','GND',180")
+s=s.replace("C,9.1,10.2,'SGP_VDD','GND',0", "C,9.1,10.2,'SGP_VDD','GND',180")
+s=s.replace("[3,21,7,'V1V8']", "[3,22,9,'V1V8']")
+p.write_text(s,encoding='utf8')
+p=Path('scripts/gas-array-route.mjs');s=p.read_text(encoding='utf-8-sig');s=s.replace(" const start=await call('auto_route_board'", " const board=await call('inspect_pcb',{pcbPath:pcb});\n const pad=(ref,n)=>{const p=board.components.find(c=>c.reference===ref).pads.find(p=>p.number===String(n));return {x:p.x,y:p.y};};\n const segments=[];\n for(const [u,c] of [['U1','C1'],['U2','C3'],['U3','C5'],['U6','C7']]) segments.push({net:'/V1V8',start:pad(u,8),end:pad(c,1),width:.25});\n for(const [u,c] of [['U1','C2'],['U2','C4'],['U3','C6']]) segments.push({net:'/V3V3',start:pad(u,6),end:pad(c,1),width:.25});\n await call('add_vias',{pcbPath:pcb,vias:[{net:'/V3V3',x:28.4,y:12,diameter:.6,drill:.3}]});\n segments.push({net:'/V3V3',start:pad('U6',6),end:{x:28.4,y:12},width:.25},{net:'/V3V3',start:{x:28.4,y:12},end:pad('C8',1),width:.25,layer:'B.Cu'});\n await call('add_tracks',{pcbPath:pcb,segments});\n const preflight=await call('run_drc',{pcbPath:pcb});\n assert.equal(preflight.violations.filter(v=>v.category!=='unconnected_items').length,0,JSON.stringify(preflight));\n const start=await call('auto_route_board'")
+p.write_text(s,encoding='utf8')

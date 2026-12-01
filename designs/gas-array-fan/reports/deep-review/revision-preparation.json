@@ -1,0 +1,33 @@
+{
+  "capacitors_changed": [
+    "C9",
+    "C10",
+    "C20",
+    "C21"
+  ],
+  "vias_removed": [
+    {
+      "uuid": "9f57c38b-edae-435a-a033-ba71c91747f1",
+      "net": "/GND",
+      "pads": [
+        "C23.2"
+      ]
+    },
+    {
+      "uuid": "c3f1096a-e521-4485-86d3-0a3d68319249",
+      "net": "/GND",
+      "pads": [
+        "C3.2",
+        "U11.4"
+      ]
+    },
+    {
+      "uuid": "cb2e4853-6b85-4f60-8510-03b3b1fde2de",
+      "net": "/GND",
+      "pads": [
+        "C20.2"
+      ]
+    }
+  ],
+  "via_only_rule_areas": 178
+}

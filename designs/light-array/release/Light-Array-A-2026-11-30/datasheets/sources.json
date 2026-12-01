@@ -1,0 +1,156 @@
+[
+  {
+    "name": "VSMY1940",
+    "url": "https://www.vishay.com/docs/84214/vsmy1940x01.pdf",
+    "pages": 7,
+    "sha256": "342571f0e20aa55b43e24f6c0969f1f1072c9424043af6b2a67ba99dc1389b70",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "VSMY1850",
+    "url": "https://www.vishay.com/docs/83317/vsmy1850x01.pdf",
+    "pages": 6,
+    "sha256": "01ee384351984cbe881d93fffeff32af48bde8fb72dc68fd3faf591920f4ae37",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "LTR390",
+    "url": "https://akizukidenshi.com/goodsaffix/LTR390UV_V1_1.pdf",
+    "pages": 34,
+    "sha256": "6b1ce555e1c7c9831f43607df77948f172635d54baf6ce9b287d204911fa03f6",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "AS7265x",
+    "url": "https://cdn.sparkfun.com/assets/c/2/9/0/a/AS7265x_Datasheet.pdf",
+    "pages": 63,
+    "sha256": "ddb6e719d5a2289e52952b6b466e0a9221aa59290ecceb2c974a2350cc77b9c2",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "AS7343",
+    "url": "https://look.ams-osram.com/m/5f2d27fff9a874d2/original/AS7343-DS001046.pdf",
+    "pages": 58,
+    "sha256": "4f322d30ca6435a4c58ec09aa8633838cc8af35ba46bc67fa8eaeb386d65b102",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "VCNL4040",
+    "url": "https://www.vishay.com/docs/84274/vcnl4040.pdf",
+    "pages": 21,
+    "sha256": "bb692575a801725eb389730d28e6aa9ef443b374a17a8036e369778d565c78a1",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "VLMU1610",
+    "url": "https://www.vishay.com/docs/84374/vlmu1610-365-135.pdf",
+    "pages": 9,
+    "sha256": "5d9310481405871e77403559cea55f04e78d8504a4168924ec9d5170443885ae",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "TLC59116",
+    "url": "https://www.ti.com/lit/ds/symlink/tlc59116.pdf",
+    "pages": 42,
+    "sha256": "76a3b191357c9ea65f33520884abe87080e18cec2456c94824e11830da7dde9d",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "VLMU3100",
+    "url": "https://www.vishay.com/docs/82556/vlmu3100.pdf",
+    "pages": 6,
+    "sha256": "7de5a36714e62648d1531005544f5f4a822fd1802cea7817fe848e1948429bce",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "OPA2320",
+    "url": "https://www.ti.com/lit/ds/symlink/opa2320.pdf",
+    "pages": 58,
+    "sha256": "914afcc6dc7a46c7286d4da71a3272d9275ac7dbd1b1f4afd889ef20dfb7068b",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "InGaAs",
+    "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM1346SMF1-100.pdf",
+    "pages": 5,
+    "sha256": "a55f7525c1468c8cd0d6c1086b318cd102a48504548a1664c736e81f339baf92",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "LED1050",
+    "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM5010-199-IR.pdf",
+    "pages": 5,
+    "sha256": "e7f0f4b3e5297be06ea88bdccf0e72b173ff7f0baa00056fc43648947a9c0540",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "LED1200",
+    "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM0012-194-IR.pdf",
+    "pages": 4,
+    "sha256": "fe648c65487557c85feffda36ab228fd80a06c9b4fe6b89044ce94def392059e",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "LED1300",
+    "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM0013-194-IR.pdf",
+    "pages": 4,
+    "sha256": "0d129e3ef0d8359d0a65e68d51fba4ccb16df7d13356ae9855d3ab5f8156ddba",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "LED1460",
+    "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM6014-194-IR.pdf",
+    "pages": 4,
+    "sha256": "5a5f0cea7f4842a0e60ef29b151b087d95e3c8c0687523797f731be984dad240",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "LED1550",
+    "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM5015-194-IR.pdf",
+    "pages": 4,
+    "sha256": "4feb2e46cc2064fe2ed954a073a28a9dc3a3d47a4618ac30e90ecbaebc562b26",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "ADS1115",
+    "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+    "pages": 57,
+    "sha256": "eefff4d412ce2dcd7e659f47238edc9b2fa02e5971f2625af730502033701834",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "LED1650",
+    "url": "https://specs.marktechopto.com/pdf/products/datasheet/MTSM5116MT2-BK.pdf",
+    "pages": 4,
+    "sha256": "fbc66faafd3f23026865b728ed5cd32b353de320ed6413fab934f7487b7d2352",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "WhiteLED",
+    "url": "https://www.vishay.com/docs/82435/vlmw1300.pdf",
+    "pages": 8,
+    "sha256": "d69ede5a383858db0698b7a9f17bd1d41126869e55dffa2db1f706ac842566dd",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "AP2112",
+    "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+    "pages": 18,
+    "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "AT25SF041B",
+    "url": "https://www.renesas.com/en/document/dst/at25sf041b-datasheet",
+    "pages": 61,
+    "sha256": "ef12f0de6113d7f15ea326135b1ecc92fb315eb1e2b3c2e934ada423288a2a23",
+    "retrieved": "2026-11-30"
+  },
+  {
+    "name": "BSS138",
+    "url": "https://www.onsemi.com/pdf/datasheet/bss138-d.pdf",
+    "pages": 8,
+    "sha256": "7943c92f99dc880aa4a56c377e601f6df5483f57d05e044e557c2df666a71799",
+    "retrieved": "2026-11-30"
+  }
+]

@@ -1,0 +1,21 @@
+test_adc_signed_big_endian_and_configuration (test_protocol.ProtocolTests.test_adc_signed_big_endian_and_configuration) ... ok
+test_all_eleven_dc_leds_independent (test_protocol.ProtocolTests.test_all_eleven_dc_leds_independent) ... ok
+test_as7343_atomic_latch_and_saturation (test_protocol.ProtocolTests.test_as7343_atomic_latch_and_saturation) ... ok
+test_bad_sensor_id_aborts_with_emitters_off (test_protocol.ProtocolTests.test_bad_sensor_id_aborts_with_emitters_off) ... ok
+test_exception_turns_off_leds (test_protocol.ProtocolTests.test_exception_turns_off_leds) ... ok
+test_led_readback_failure_attempts_shutdown (test_protocol.ProtocolTests.test_led_readback_failure_attempts_shutdown) ... ok
+test_low_analog_supply_rejects_photodiode_reading (test_protocol.ProtocolTests.test_low_analog_supply_rejects_photodiode_reading) ... ok
+test_proximity_is_separate_and_shutdown (test_protocol.ProtocolTests.test_proximity_is_separate_and_shutdown) ... ok
+test_pwm_and_argument_validation (test_protocol.ProtocolTests.test_pwm_and_argument_validation) ... ok
+test_shutdown_attempts_remaining_banks_after_bus_error (test_protocol.ProtocolTests.test_shutdown_attempts_remaining_banks_after_bus_error) ... ok
+test_tia_clipping_is_detected_before_adc_full_scale (test_protocol.ProtocolTests.test_tia_clipping_is_detected_before_adc_full_scale) ... ok
+test_timeout_is_bounded_and_stops_spectral_engine (test_protocol.ProtocolTests.test_timeout_is_bounded_and_stops_spectral_engine) ... ok
+test_triad_stuck_busy_is_bounded (test_protocol.ProtocolTests.test_triad_stuck_busy_is_bounded) ... ok
+test_unique_host_addresses (test_protocol.ProtocolTests.test_unique_host_addresses) ... ok
+test_uv_and_als_switching_little_endian (test_protocol.ProtocolTests.test_uv_and_als_switching_little_endian) ... ok
+test_virtual_protocol_and_slave_selection (test_protocol.ProtocolTests.test_virtual_protocol_and_slave_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.008s
+
+OK

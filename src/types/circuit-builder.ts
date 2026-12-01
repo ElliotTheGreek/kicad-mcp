@@ -44,6 +44,8 @@ export type PinStyle =
  * Pin definition for custom symbols
  */
 export interface PinDefinition {
+  /** Library unit containing this package pin (0 means common to all units). */
+  unit?: number;
   /** Pin number (as shown on footprint) */
   number: string | number;
   /** Pin name (functional name) */
@@ -120,6 +122,7 @@ export interface ComponentInstance {
   value: string;
   /** Footprint override */
   footprint?: string;
+  excludeFromBom?: boolean;
   /** Position on schematic (in mm) */
   position?: { x: number; y: number };
   /** Rotation in degrees */
@@ -353,6 +356,7 @@ export interface ExportOptions {
   outputPath: string;
   /** Auto-layout components */
   autoLayout?: boolean;
+  labelStubs?: boolean;
   /** Grid spacing for auto-layout (mm) */
   gridSpacing?: number;
   /** Paper size */

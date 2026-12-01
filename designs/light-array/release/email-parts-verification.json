@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "exact_union_matches_full_archive": true,
+  "archives": [
+    {
+      "name": "Light-Array-A-2026-11-30-Build-files.zip",
+      "bytes": 4775532,
+      "sha256": "4a3d8c71f0a2084f4641faeb7f5d3ff8dd6230bf424f7a4bc308d3899ddcda39",
+      "files": 117
+    },
+    {
+      "name": "Light-Array-A-2026-11-30-Datasheets-1.zip",
+      "bytes": 14787217,
+      "sha256": "05bdf3b271177d56ecbac5dbf4a73eb7f8093f4551a42d09626fdcfad9aa08cd",
+      "files": 11
+    },
+    {
+      "name": "Light-Array-A-2026-11-30-Datasheets-2.zip",
+      "bytes": 14784257,
+      "sha256": "484655bd7242719ae154745817bb1a1a24cd1f4a1a093ed5096d6a16c294af33",
+      "files": 12
+    }
+  ]
+}

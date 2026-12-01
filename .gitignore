@@ -1,11 +1,15 @@
 # Dependencies
 node_modules/
-python/__pycache__/
-python/*.pyc
-python/.venv/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
 
 # Build output
 dist/
+*.tsbuildinfo
 
 # Environment files
 .env
@@ -15,22 +19,41 @@ dist/
 # Logs
 *.log
 npm-debug.log*
-kicad-mcp*.log
 
-# IDE
+# IDE / editor
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
 
 # OS files
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Test coverage
+# Test coverage / caches
 coverage/
-
-# Cache
 .cache/
-*.tsbuildinfo
 .qa/
+
+# KiCad temp/local files
+*.lck
+*-backups/
+_autosave-*
+fp-info-cache
+*.kicad_prl
+*.bak
+*.mcp-backup
+
+# Freerouting intermediates
+.mcp-routing/
+*.ses
+
+# Design artifacts that are derived or third-party
+designs/**/release-verification/
+designs/**/release/*.zip
+designs/**/reference/sparkfun-triad/
+
+# KiCad local history (nested git repos)
+.history/

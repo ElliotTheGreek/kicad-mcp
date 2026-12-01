@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "pcb_sha256": "2022f21be92650bd2935fab72a30888d504ca824a4667b77b163c384b796f56e",
+  "hole_diameter_mm": 9.0,
+  "center_mm": [
+    22.5,
+    22.5
+  ],
+  "optical_center_diameter_mm": 22.6,
+  "optical_package_count": 18,
+  "sensor_package_count": 7,
+  "LED_count": 11,
+  "minimum_courtyard_gap_mm": 0.23490745665513812,
+  "closest_pair": [
+    "D4",
+    "D5"
+  ],
+  "minimum_courtyard_to_hole_edge_mm": 4.025007053342887,
+  "LEDs_between_neighboring_sensors": [
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2
+  ],
+  "clockwise_order_from_bottom": [
+    "PD1",
+    "D10",
+    "D9",
+    "U6",
+    "D8",
+    "U5",
+    "D1",
+    "D2",
+    "U1",
+    "D3",
+    "U2",
+    "D4",
+    "D5",
+    "U3",
+    "D6",
+    "U4",
+    "D7",
+    "D11"
+  ],
+  "all_optical_packages_front": true
+}

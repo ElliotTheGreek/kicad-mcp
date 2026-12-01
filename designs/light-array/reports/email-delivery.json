@@ -1,0 +1,32 @@
+{
+  "status": "SENT_AND_ATTACHMENTS_VERIFIED",
+  "to": "supercontraption@gmail.com",
+  "method": "Gmail UI attachment upload and send; FlowDot sent-message read verification",
+  "date": "2026-11-30",
+  "messages": [
+    {
+      "id": "1a22ec1af2d5ed6e",
+      "subject": "Light Array A - fabrication package, schematics and Blender model (1 of 3)",
+      "attachments": [
+        "Light-Array-A-2026-11-30-Build-files.zip",
+        "schematic.pdf",
+        "Verification-summary.pdf",
+        "light-array-assembly.stl"
+      ]
+    },
+    {
+      "id": "1a22ec3171eeae17",
+      "subject": "Light Array A - manufacturer datasheets, set 1 (2 of 3)",
+      "attachments": [
+        "Light-Array-A-2026-11-30-Datasheets-1.zip"
+      ]
+    },
+    {
+      "id": "1a22ec4708ef6e7c",
+      "subject": "Light Array A - manufacturer datasheets, set 2 (3 of 3)",
+      "attachments": [
+        "Light-Array-A-2026-11-30-Datasheets-2.zip"
+      ]
+    }
+  ]
+}

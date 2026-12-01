@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "case_count": 13,
+  "cases": [
+    {
+      "case": "Boot programs OFF before output direction",
+      "passed": true
+    },
+    {
+      "case": "Input charges before boost starts",
+      "passed": true
+    },
+    {
+      "case": "OFF disables both stages",
+      "passed": true
+    },
+    {
+      "case": "MCU-only restart commands existing fan OFF",
+      "passed": true
+    },
+    {
+      "case": "Start fault shuts down and propagates",
+      "passed": true
+    },
+    {
+      "case": "Runtime fault poll shuts down",
+      "passed": true
+    },
+    {
+      "case": "Explicit nack failure",
+      "passed": true
+    },
+    {
+      "case": "Explicit shortwrite failure",
+      "passed": true
+    },
+    {
+      "case": "Explicit shortread failure",
+      "passed": true
+    },
+    {
+      "case": "Explicit mismatch failure",
+      "passed": true
+    },
+    {
+      "case": "Expander reset detected without enabling fan",
+      "passed": true
+    },
+    {
+      "case": "on attempts OFF on late status failure",
+      "passed": true
+    },
+    {
+      "case": "poll attempts OFF on late status failure",
+      "passed": true
+    }
+  ],
+  "hardware_tested": false
+}

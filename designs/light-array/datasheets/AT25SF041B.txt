@@ -1,0 +1,3823 @@
+
+=== PDF PAGE 1 ===
+                                                     Datasheet
+
+AT25SF041B
+
+4 M-bit SPI Serial Flash Memory with Dual I/O and Quad I/O Support
+
+
+Features
+
+▪Two supply voltage options:                   ▪JEDEC Standard Manufacturer and Device ID
+   •  2.7 V - 3.6 V                            ▪Memory protection support
+   •  2.5 V - 3.6 V                                                        •  User-definable protected area at start or end of
+▪Serial Peripheral Interface (SPI) Compatible              memory array
+   •  Supports SPI modes 0 and 3                                   •  Enable/disable protection with WP pin
+   •  Supports dual output operations (1,1,2)         ▪3 x 256-byte One-Time Programmable (OTP)
+                                                                security registers   •  Supports quad output operations (1-1-4)
+                                                     ▪Serial Flash Discoverable Parameters (SFDP)   •  Supports quad I/O / XiP operations (1-4-4, 0-4-4)
+                                                                  register
+▪108 MHz maximum operating frequency
+                                      ▪Low power dissipation
+▪Read operations
+                                                                              •  Standby current: 13.3 µA (typical)
+   •  Fast read up to 108 MHz
+                                                                              • Deep power-down current: 1.2 µA (typical)
+   •  Continuous read (with 8/16/32/64-byte wrap)
+                                                ▪Endurance: 100,000 program/erase cycles
+▪Flexible erase architecture and time
+                                           ▪Data retention: 20 Years
+   •  Block erase 4 kB: 60 ms (typical)
+                                                ▪Temperature range: -40 oC to 85 oC
+   •  Block erase 32 kB and 64 kB: 120 ms and
+                                                    ▪Industry standard green (Pb/Halide-free/RoHS    200 ms (typical)
+                                                           compliant) package options
+   •  Full chip erase: 1.5 seconds (typical)
+                                                                              •  8-pin narrow body SOIC (150-mil)
+▪Flexible programming and time
+                                                                              •  8-pin wide body SOIC (208-mil)
+   •  Page/byte program: from 1 to 256 bytes
+                                                                              •  8-pad DFN (5 x 6 x 0.6 mm)
+   • Page program time: 0.4 ms (typical)
+                                                                              •  8-pad DFN (2 x 3 x 0.6 mm)
+▪Erase program suspend resume
+                                                                              •  Die Wafer Form
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 1
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 2 ===
+AT25SF041B Datasheet
+
+
+Contents
+
+Features  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .1
+Figures  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+1. Product Overview  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+2. Pin Descriptions and Package Pinouts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .7
+3. Block Diagram  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+4. Memory Array   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .10
+5. Device Operation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+     5.1 Dual Output Read (1-1-2)   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+     5.2 Dual I/O Read (1-2-2)   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+     5.3 Quad Output Read (1-1-4) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+     5.4 Quad I/O Read (1-4-4) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .12
+6. Commands and Addressing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13
+7. Read Commands  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+     7.1 Read Array (0Bh and 03h) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+     7.2 Dual-Output Read Array (3Bh)   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .16
+     7.3 Dual-I/O Fast Read Array (BBh)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+     7.4 Quad Output Fast Read Array (6Bh)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+     7.5 Quad-I/O Fast Read Array (EBh)   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .19
+     7.6 Quad-I/O Word Fast Read (E7h) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .22
+     7.7 Read Serial Flash Discoverable Parameter (5Ah) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .23
+8. Program and Erase Commands . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .24
+     8.1 Byte/Page Program (02h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .24
+     8.2 Quad Page Program (32h)   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .25
+     8.3 Block Erase (20h, 52h, or D8h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .26
+     8.4 Chip Erase (60h or C7h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .27
+     8.5 Program/Erase Suspend (75h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .28
+     8.6 Program/Erase Resume (7Ah)   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .28
+9. Protection Commands and Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .30
+     9.1 Write Enable (06h) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .30
+     9.2 Write Disable (04h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .30
+     9.3 Non-Volatile Protection  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .31
+     9.4 Protected States and the Write Protect Pin  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .32
+     9.5 Enable Reset (66h) and Reset Device (99h) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .33
+10. Security Register Commands   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .34
+    10.1 Read Unique ID Number (4Bh)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .34
+    10.2 Erase Security Registers (44h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .35
+    10.3 Program Security Registers (42h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .36
+    10.4 Read Security Registers (48h)   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .37
+11. Status Register Commands  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .38
+    11.1 Read Status Register (05h and 35h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .38
+    11.2 Write Status Register (01h and 31h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .41
+    11.3 Write Enable for Volatile Status Register (50h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .42
+12. Other Commands and Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .43
+    12.1 Read Manufacturer and Device ID (9Fh) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .43
+    12.2 Read ID (Legacy Command) (90h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .44
+    12.3 Dual I/O Read Manufacture ID/ Device ID (92h)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .45
+    12.4 Quad I/O Read Manufacture ID / Device ID (94h) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .46
+    12.5 Deep Power-Down (B9h) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .47
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 2
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 3 ===
+AT25SF041B Datasheet
+
+
+    12.6 Resume from Deep Power-Down (ABh)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .48
+    12.7 Hold Function   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .49
+13. Electrical Specifications  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .50
+    13.1 Absolute Maximum Ratings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .50
+    13.2 DC and AC Operating Range   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .50
+    13.3 DC Characteristics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .50
+    13.4 AC Characteristics - Maximum Clock Frequencies  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .51
+    13.5 AC Characteristics - All Other Parameters   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .51
+    13.6 Program and Erase Characteristics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .52
+    13.7 Power-Up Conditions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .52
+    13.8 Input Test Waveforms and Measurement Levels   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .52
+    13.9 Output Test Load . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .53
+14. AC Waveforms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .53
+15. Ordering Information   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .55
+    15.1 8-Lead, 150-mil Narrow JEDEC SOIC   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .56
+    15.2 8-Lead, 208-mil Wide EIAJ SOIC   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .57
+    15.3 8-Pad, 2 x 3 x 0.6 DFN   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .58
+    15.4 8-Pad, 5 x 6 DFN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .59
+16. Revision History   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .60
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 3
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 4 ===
+AT25SF041B Datasheet
+
+
+Figures
+Figure 1.8-SOIC (0.150” and 0.208”) — Top View. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Figure 2.8-DFN (5 x 6 and 2 x 3) — Top View . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Figure 3.Block Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Figure 4.SPI Mode 0 and 3  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Figure 5.Read Array - 03h Opcode  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Figure 6.Read Array - 0Bh Opcode . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Figure 7.Dual-Output Read Array. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Figure 8.Dual-I/O Fast Read Array (Initial command or previous M5, M4 ¹ 1,0)  . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Figure 9.Dual-I/O Fast Read Array (Previous command set M5, M4 = 1,0). . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Figure 10.Quad-Output Fast Read Array . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Figure 11.Quad-I/O Read Array (Initial command or previous M5, M4 ≠ 1,0) . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Figure 12.Quad I/O Read Array with Continuous Read Mode (Previous Command Set M5, M4 = 1,0) . . . . . . . 20
+Figure 13.Set Burst with Wrap Timing (SPI Mode)  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Figure 14.Quad I/O Word Fast Read Timing (Initial Command Set M5, M4 ≠ 1,0) SPI Mode . . . . . . . . . . . . . . . 22
+Figure 15.Quad I/O Word Fast Read Timing (Previous Command Set M5, M4 = 1,0) SPI Mode . . . . . . . . . . . . 22
+Figure 16.Read Serial Flash Discoverable Parameter Command Sequence Diagram . . . . . . . . . . . . . . . . . . . . 23
+Figure 17.Byte Program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+Figure 18.Page Program  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Figure 19.Quad Page Program (32h) Timing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Figure 20.Block Erase Timing  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Figure 21.Chip Erase Timing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+Figure 22.Erase/Program Suspend Timing  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Figure 23.Erase/Program Resume Command Timing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+Figure 24.Write Enable Timing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Figure 25.Write Disable Timing  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Figure 26.Enable Reset (66h) and Reset Device (99h) Command Timing (SPI Mode). . . . . . . . . . . . . . . . . . . . 33
+Figure 27.Read Unique ID Timing (SPI Mode). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Figure 28.Erase Security Register Page  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Figure 29.Program Security Registers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Figure 30.Read Security Registers  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Figure 31.Read Status Register 1  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Figure 32.Read Status Register 2  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Figure 33.Write Status Register . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Figure 34.Write Enable for Volatile Status Register. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+Figure 35.Read Manufacturer and Device ID. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Figure 36.Read ID (Legacy Command) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Figure 37.Dual I/O Read Manufacture ID/ Device ID Timing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+Figure 38.Quad I/O Read Manufacture ID / Device ID Sequence Diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Figure 39.Deep Power-Down. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+Figure 40.Resume from Deep Power-Down  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Figure 41.Resume from Deep Power-Down and Read Device ID Timing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Figure 42.Power-Up Timing and Voltage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Figure 43.Serial Input Timing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Figure 44.Serial Output Timing  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Figure 45.WP Timing for Write Status Register Command When BPL = 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Figure 46.HOLD Timing – Serial Input . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Figure 47.HOLD Timing – Serial Output  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 4
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 5 ===
+AT25SF041B Datasheet
+
+
+Tables
+Table 1. Pin Descriptions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Table 2. Memory Architecture Diagram: Block Erase Detail  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Table 3: AT25SF041B Device Block Memory Map — Page Program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Table 4: AT25SF041B Command Table  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Table 5: Set Burst with Wrap Command Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Table 6: Memory Array with CMP = 0  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Table 7: Memory Array Protection with CMP = 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+Table 8: Security Register Addresses for Erase Security Register Page Command . . . . . . . . . . . . . . . . . . . . . . 35
+Table 9: Security Register Addresses for Program Security Registers Command  . . . . . . . . . . . . . . . . . . . . . . . 36
+Table 10: Security Register Addresses for Read Security Registers Command . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Table 11: Status Register 1 Bit Assignments. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Table 12: Status Register 2 Bit Assignments. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Table 13: Status Register Protection Table . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Table 14: Write Status Register 1  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Table 15: Write Status Register 2  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Table 16: Manufacturer and Device ID Information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+Table 17: Manufacturer and Device ID Information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+Table 18: Manufacturer and Device ID Details. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 5
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 6 ===
+AT25SF041B Datasheet
+
+1.  Product Overview
+
+The AT25SF041B is a Serial Peripheral Interface (SPI) Flash memory device designed for use in a wide variety of
+high-volume industrial, consumer and connected applications.
+
+It can be used for storing program memory that is booted from Flash memory into embedded or external RAM; it
+can also be used for directly executing the program code from the Flash memory (execute in place [XiP]).
+
+XiP is specifically supported by features which enhance read speed:
+
+▪Quad-SPI, which allows reading four bits in one clock cycle.
+▪Continuous read mode (0-4-4 command format), which removes the need to send a command opcode.
+▪High SPI clock frequency.
+These features allow fast response from the Flash memory whenever the host must fetch commands or data from
+it.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 6
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 7 ===
+AT25SF041B Datasheet
+
+2.  Pin Descriptions and Package Pinouts
+
+                                           Table 1. Pin Descriptions
+
+                                                                                        Asserted
+   Symbol                         Name and Function                                         Type
+                                                                                                  State
+
+            CHIP SELECT
+               Asserting the CS pin selects the device. When the CS pin is deasserted, the device is
+              deselected and normally be placed in standby mode.
+          A high-to-low transition on the CS pin is required to start an operation; a low-to-high
+    CS       transition is required to end an operation. When ending an internally self-timed operation,    Low         Input
+             such as a program or erase cycle, the device does not enter the standby mode until the
+               operation is complete.
+             To ensure correct power-up sequencing, it is recommended to add a 10k Ohm pull-up
+                 resistor from CS to VCC. This ensures CS ramps together with VCC during power-up.
+           SERIAL CLOCK
+               This pin provides a clock to the device. Command, address, and input data present on the   SCK                                                                                                                                       -           Input
+               SI pin is latched in on the rising edge of SCK, while output data on the SO pin is clocked
+               out on the falling edge of SCK.
+
+           SERIAL INPUT
+            The SI pin is used for all data input, including command and address sequences. Data on
+               the SI pin is always latched in on the rising edge of SCK.
+              With the Dual-Output and Quad-Output Read commands, the SI pin becomes an output
+   SI (I/O0)                                                                                                                                    -       Input/Output
+                pin (I/O0) in conjunction with other pins to allow two or four bits of data (on I/O3-0) to be
+              clocked in on every falling edge of SCK.
+             Data present on the SI pin is ignored whenever the device is deselected (CS is
+               deasserted).
+
+           SERIAL OUTPUT
+             Data on the SO pin is clocked out on the falling edge of SCK.
+              With the Dual-Output Read commands, the SO pin remains an output pin (I/O0) in
+  SO (I/O1)   conjunction with other pins to allow two bits of data (on I/O1-0) to be clocked in on every           -       Input/Output
+                   falling edge of SCK.
+            The SO pin is in a high-impedance state whenever the device is deselected (CS is
+               deasserted).
+
+           WRITE PROTECT
+               This pin is used either for write-protection, in which case it is referred to as WP, or as one
+                 of the quad-SPI I/O pins, in which case it is referred to as IO2.
+           When the Quad Enable (QE) bit of Status Register 2 is 0, and the SRP1 and SRP0 bits are
+             0 and 1, respectively, the pin can be used for write-protection. It then can be asserted
+ WP (I/O2)                                                                                                                                   -       Input/Output                (driven low) to protect the Status Registers from modification.
+           When the Quad Enable (QE) bit of Status Register 2 is 1, quad-SPI communication is
+              enabled, and the pin is used as I/O pin IO2 in any command that makes use of quad-SPI.
+                 In this setting, do not use the pin for write-protection.
+            The WP pin is internally pulled-high and can be left floating if not used.
+
+          HOLD
+               This pin is used either for pausing communication, in which case it is referred to as HOLD,
+                or as one of the quad-SPI I/O pins, in which case it is referred to as IO3.
+           When the Quad Enable (QE) bit of Status Register 2 is 0, this pin is used as a HOLD pin.
+           When the QE bit of Status Register 2 is 1, quad-SPI communication is enabled, and the
+                pin is used as I/O pin IO3 in any command that makes use of quad-SPI. In this setting, do HOLD (I/O3)                                                                                                                                  -       Input/Output               not use the pin for pausing communication.
+            The HOLD pin is used to pause a SPI sequence without resetting the clocking sequence.
+             To enable the HOLD mode, the CS must be low. The HOLD mode effect is on with the
+                   falling edge of the HOLD signal with SCK being low. The HOLD mode ends on the rising
+             edge of HOLD signal with SCK being low.
+            The HOLD/IO3 pin is internally pulled-high and can be left floating if not used.
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 7
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 8 ===
+AT25SF041B Datasheet
+
+
+
+                                       Table 1. Pin Descriptions (Cont.)
+
+                                                                                        Asserted
+   Symbol                         Name and Function                                         Type
+                                                                                                  State
+
+           DEVICE POWER SUPPLY
+    VCC                                                                                                                                       -        Power
+            The VCC pin supplies the source voltage to the device.
+         GROUND
+   GND                                                                                                                                       -        Power
+            The ground reference for the power supply. Connect GND to the system ground.
+
+
+
+
+
+           CS    1        8   VCC                              CS 1        8 VCC
+       SO (IO1)    2        7   HOLD (IO3)                      SO (IO1) 2        7 HOLD (IO3)
+      WP (IO2)    3        6   SCK                       WP (IO2) 3        6 SCK
+         GND    4        5     SI (IO0)                          GND 4        5 SI (IO0)
+
+
+
+    Figure 1. 8-SOIC (0.150” and 0.208”) — Top View            Figure 2. 8-DFN (5 x 6 and 2 x 3) — Top View
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 8
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 9 ===
+AT25SF041B Datasheet
+
+3.  Block Diagram
+
+
+
+
+
+                                                         Control and                              I/O Buffers
+                                                        Protection Logic                      and Latches
+        CS
+
+
+
+                                                                   SRAM
+                                                                                          Data Buffer
+       SCK
+                              Interface
+                             Control
+      SI (I/O0)            And
+                             Logic                            Y-Decoder                    Y-Gating
+   SO (I/O1)
+                                                                                                                         Latch                                                                                              Flash
+                                                                           Memory
+   WP (I/O2)                                             X-Decoder                      Array                                                                                                                                                                         Address
+  HOLD (I/O3)
+
+
+
+
+ Note: I/O3-0 pin naming convention is used for Dual-I/O and Quad-I/O commands.
+
+                                           Figure 3. Block Diagram
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                         Page 9
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 10 ===
+AT25SF041B Datasheet
+
+4.  Memory Array
+
+To provide the greatest flexibility, the memory array of the AT25SF041B can be erased in four levels of granularity,
+including a full-chip erase. The size of the erase blocks is optimized for both code and data storage applications,
+allowing both code and data segments to reside in their own erase regions. The Memory Architecture Diagram
+illustrates each erase level.
+
+The physical block size is 4 Mbit.
+
+                            Table 2. Memory Architecture Diagram: Block Erase Detail
+
+ 64-kbyte Block Erase (D8h)   32-kbyte Block Erase (52h)    4-kbyte Block Erase (20h)     Block Address Range
+
+                                                     4 kbytes (Block 127)       07F000h - 07FFFFh
+                                                       4 kbytes (B126)        07E000h - 07EFFFh
+                                                       4 kbytes (B125)        07D000h - 07DFFFh
+                                 32 kbytes                                                       4 kbytes (B124)        07C000h - 07CFFFh
+                                         (block 15)              4 kbytes (B123)        07B000h - 07BFFFh
+                                                       4 kbytes (B122)        07A000h - 07AFFFh
+                                                      4 kbytes (B1210)        079000h - 079FFFh
+        64 kbytes                                                       4 kbytes (B120)         078000h - 078FFFh
+           (block 7)                                       4 kbytes (B119)         077000h - 077FFFh
+                                                       4 kbytes (B118)         076000h - 076FFFh
+                                                       4 kbytes (B117)         075000h - 075FFFh
+                                 32 kbytes                                                       4 kbytes (B116)         074000h - 074FFFh
+                                         (block 14)              4 kbytes (B115)         073000h - 073FFFh
+                                                       4 kbytes (B114)         072000h - 072FFFh
+                                                       4 kbytes (B113)         071000h - 071FFFh
+                                                       4 kbytes (B112)         070000h - 070FFFh
+     64 kbytes (block 6)         32 kbytes (block 13)          4 kbytes (B111)         06F000h - 06FFFFh
+               to                               to                              to                             to
+     64 kbytes (block 1)         32 kbytes (block 2)           4 kbytes (B16)         010000h - 010FFFh
+
+                                                       4 kbytes (B15)         00F000h - 00FFFFh
+                                                       4 kbytes (B14)         00E000h - 00EFFFh
+                                                       4 kbytes (B13)         00D000h - 00DFFFh
+                                 32 kbytes                                                       4 kbytes (B12)         00C000h - 00CFFFh
+                                          (block 1)               4 kbytes (B11)         00B000h - 00BFFFh
+                                                       4 kbytes (B10)         00A000h - 00AFFFh
+                                                        4 kbytes (B9)          009000h - 009FFFh
+        64 kbytes                                                        4 kbytes (B8)          008000h - 008FFFh
+           (block 0)                                        4 kbytes (B7)          007000h - 007FFFh
+                                                        4 kbytes (B6)          006000h - 006FFFh
+                                                        4 kbytes (B5)          005000h - 005FFFh
+                                 32 kbytes                                                        4 kbytes (B4)          004000h - 004FFFh
+                                          (block 0)                4 kbytes (B3)          003000h - 003FFFh
+                                                        4 kbytes (B2)          002000h - 002FFFh
+                                                        4 kbytes (B1)          001000h - 001FFFh
+                                                        4 kbytes (B0)          000000h - 000FFFh
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 10
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 11 ===
+AT25SF041B Datasheet
+
+
+                       Table 3: AT25SF041B Device Block Memory Map — Page Program
+
+
+        4-kbyte Blocks                                       256 Byte Page          1 - 256 Byte Page Program
+    4 kbytes (Block 127)                                  256 Bytes            07FF00h - 07FFFFh
+      4 kbytes (B126)                                    256 Bytes            07FE00h - 07FEFFh
+      4 kbytes (B125)                                    256 Bytes            07FD00h - 07FDFFh
+      4 kbytes (B124)                                    256 Bytes            07FC00h - 07FCFFh
+      4 kbytes (B123)                                    256 Bytes            07FB00h - 07FBFFh
+      4 kbytes (B122)                                    256 Bytes            07FA00h - 07FAFFh
+      4 kbytes (B121)                                    256 Bytes            07F900h - 07F9FFh
+      4 kbytes (B120)                                    256 Bytes            07F800h - 07F8FFh
+      4 kbytes (B119)                                    256 Bytes            07F700h - 07F7FFh
+      4 kbytes (B118)                                    256 Bytes            07F600h - 07F6FFh
+      4 kbytes (B117)                                    256 Bytes            07F500h - 07F5FFh
+      4 kbytes (B116)                                    256 Bytes            07F400h - 07F4FFh
+      4 kbytes (B115)                                    256 Bytes            07F300h - 07F3FFh
+      4 kbytes (B114)                                    256 Bytes            07F200h - 07F2FFh
+      4 kbytes (B113)                                    256 Bytes            07F100h - 07F1FFh
+      4 kbytes (B112)                                    256 Bytes            07F000h - 07F0FFh
+                                                                                                                    .                                                .
+      4 kbytes (B111)                                 .                                                                                                                    .                                                .
+               to                                            .                                                                                                                    .                                                .
+      4 kbytes (B16)                                 .
+
+      4 kbytes (B15)                                     256 Bytes            000F00h - 000FFFh
+      4 kbytes (B14)                                     256 Bytes            000E00h - 000EFFh
+      4 kbytes (B13)                                     256 Bytes            000D00h - 000DFFh
+      4 kbytes (B12)                                     256 Bytes            000C00h - 000CFFh
+      4 kbytes (B11)                                     256 Bytes            000B00h - 000BFFh
+      4 kbytes (B10)                                     256 Bytes            000A00h - 000AFFh
+       4 kbytes (B9)                                     256 Bytes             000900h - 0009FFh
+       4 kbytes (B8)                                     256 Bytes             000800h - 0008FFh
+       4 kbytes (B7)                                     256 Bytes             000700h - 0007FFh
+       4 kbytes (B6)                                     256 Bytes             000600h - 0006FFh
+       4 kbytes (B5)                                     256 Bytes             000500h - 0005FFh
+       4 kbytes (B4)                                     256 Bytes             000400h - 0004FFh
+       4 kbytes (B3)                                     256 Bytes             000300h - 0003FFh
+       4 kbytes (B2)                                     256 Bytes             000200h - 0002FFh
+       4 kbytes (B1)                                     256 Bytes             000100h - 0001FFh
+       4 kbytes (B0)                                     256 Bytes             000000h - 0000FFh
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 11
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 12 ===
+AT25SF041B Datasheet
+
+5.  Device Operation
+
+The AT25SF041B is controlled by a set of commands sent from a host controller, SPI Master. The SPI Master
+communicates with the AT25SF041B through the SPI bus, which consists of four pins: Chip Select (CS), Serial
+Clock (SCK), Serial Input (SI), and Serial Output (SO).
+
+The SPI protocol defines a total of four modes of operation (mode 0, 1, 2, or 3). The AT25SF041B supports the
+two most common modes, SPI modes 0 and 3. For these modes, data is latched in on the rising edge of SCK and
+output on the falling edge of SCK.
+
+
+          CS
+
+
+
+
+                            Mode 3
+          SCK    Mode 0
+
+
+
+                SI               MSB                                               LSB
+
+
+
+          SO                                                                 MSB                                               LSB
+
+
+                                          Figure 4. SPI Mode 0 and 3
+
+5.1   Dual Output Read (1-1-2)
+The AT25SF041B features a Dual-Output Read mode that allows two bits of data to be clocked out of the device
+every clock cycle to improve throughput. To do this, both the SI and SO pins are used as outputs for the transfer of
+data bytes. With the Dual-Output Read Array command, the SI pin becomes an output along with the SO pin.
+
+5.2   Dual I/O Read (1-2-2)
+The AT25QF128A supports Dual I/O (1-2-2) transfers, which enhance throughput over the standard SPI mode.
+This mode transfers the command on the SI pin, but the address and data are transferred on the SI and SO pins.
+This means that only half the number of clocks are required to transfer the address and data.
+
+5.3  Quad Output Read (1-1-4)
+The AT25SF041B features a Quad-Output Read mode that allows four bits of data to be clocked out of the device
+every clock cycle to improve throughput. To do this, the SI, SO, WP, and HOLD pins are used as outputs for the
+transfer of data bytes. With the Quad-Output Read Array command, the SI, WP, and HOLD pins become outputs
+along with the SO pin.
+
+5.4  Quad I/O Read (1-4-4)
+The AT25QF128A supports Quad I/O (1-4-4) transfers, which enhance throughput over the standard SPI mode.
+This mode transfers the command on the SI pin, but the address and data are transferred on the SI, SO, WP, and
+HOLD pins. This means that only a quarter of the number of clocks are required to transfer the address and data.
+With the Quad I/O Read Array command, the SI, WP, and HOLD and SO pins become inputs during the address
+transfer, and switch to outputs during the data transfer.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 12
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 13 ===
+AT25SF041B Datasheet
+
+6.  Commands and Addressing
+
+A valid command or operation must be started by asserting the CS pin. After that, the host controller must clock
+out a valid 8-bit opcode on the SPI bus. Following the opcode, command-dependent information, such as address
+and data bytes, can be clocked out by the host controller. All opcode, address, and data bytes are transferred with
+the most-significant bit (MSB) first. An operation is ended by deasserting the CS pin.
+
+Opcodes not supported by the AT25SF041B are ignored, and no operation is started. The device continues to
+ignore any data presented on the SI pin until the start of the next operation (CS pin deasserted, then reasserted).
+If the CS pin is deasserted before complete opcode and address information is sent to the device, the device
+simply returns to the idle state and waits for the next operation.
+
+Device addressing requires three bytes, representing address bits A23-A0, to be sent. Since the upper address
+limit of the AT25SF041B memory array is 07FFFFh, address bits A23-A19 are always ignored by the device.
+
+                                    Table 4: AT25SF041B Command Table
+                           Command  Bus Transfer Type  Mode Bit Mode Bit    Wait Cycle    # of Data
+        Command Name
+                                Opcode     (OP-AD-DA) 1     Present   Clocks  Dummy Clocks   Bytes
+
+ System Commands
+
+ Enable Reset                          66h             1-0-0         N        0           0           0
+
+ Reset Device                          99h             1-0-0         N        0           0           0
+
+ Deep Power-down                    B9h             1-0-0         N        0           0           0
+
+ Release Power-down                 ABh             1-0-0         N        0           0           0
+
+ Read Commands
+
+ Normal Read Data                      03h             1-1-1         N        0           0          1+
+
+ Fast Read                          0Bh             1-1-1         N        0           8          1+
+
+ Dual Output Fast read                 3Bh             1-1-2         N        0           8          1+
+
+ Dual I/O Fast read                   BBh             1-2-2         Y        4           0          1+
+
+ Dual I/O Fast read (Continuous Mode)     BBh             0-2-2         Y        4           0          1+
+
+ Quad Output Fast read                 6Bh             1-1-4         N        0           8          1+
+
+ Quad I/O Fast read                  EBh             1-4-4         Y        2           4          1+
+
+ Quad I/O Fast read (Continuous Mode)    EBh             0-4-4         Y        2           4          1+
+
+ Word Read Quad I/O                  E7h             1-4-4         Y        2           2          1+
+
+ Word Read Quad I/O (Continuous         E7h             0-4-4         Y        2           2          1+
+
+ Set Burst With Wrap                    77h             1-0-4         N        0           6           1, D[6:4]
+
+ Write Commands
+
+ Write Enable                          06h             1-0-0         N        0           0           0
+
+ Volatile SR Write Enable                 50h             1-0-0         N        0           0           0
+
+ Write Disable                          04h             1-0-0         N        0           0           0
+
+ Program Commands
+
+ Page Program                         02h             1-1-1         N        0           0          1+
+
+ Quad Page Program                    32h             1-1-4         N        0           0          1+
+
+ Erase Commands
+
+ Block Erase (4 kbytes)                  20h             1-1-0         N        0           0           0
+
+ Block Erase (32 kbytes)                 52h             1-1-0         N        0           0           0
+
+ Block Erase (64 kbytes)                D8h             1-1-0         N        0           0           0
+
+ Chip Erase                          C7h/60h           1-0-0         N        0           0           0
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 13
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 14 ===
+AT25SF041B Datasheet
+
+
+
+                                 Table 4: AT25SF041B Command Table (Cont.)
+                           Command  Bus Transfer Type  Mode Bit Mode Bit    Wait Cycle    # of Data
+        Command Name
+                                Opcode     (OP-AD-DA) 1     Present   Clocks  Dummy Clocks   Bytes
+
+ Suspend/Resume Commands
+
+ Program/Erase Suspend                 75h             1-0-0         N        0           0           0
+
+ Program/Erase Resume                7Ah             1-0-0         N        0           0           0
+
+ Status Register Commands
+
+ Read Status Register 1                  05h             1-0-1         N        0           0           1
+
+ Read Status Register 2                  35h             1-0-1         N        0           0           1
+
+ Write Status Register 1                  01h             1-0-1         N        0           0           1
+
+ Write Status Register 2                  31h             1-0-1         N        0           0           1
+
+ Device Information Commands
+
+ Manufacturer/Device ID                  90h             1-1-1         N        0           0           2
+
+ Mfgr./Device ID Dual I/O                 92h             1-2-2         N        0           4           2
+
+ Mfgr./Device ID Quad I/O                94h             1-4-4         N        0           4           2
+
+ Read JEDEC ID                       9Fh             1-0-1         N        0           0           3
+
+ Read Serial Flash Discoverable
+                                   5Ah             1-1-1         N        0           8          1+
+ Parameter
+
+ OTP Commands
+
+ Erase Security Registers                 44h             1-1-0         N        0           0           0
+
+ Program Security Registers              42h             1-1-1         N        0           0          1+
+
+ Read Security Registers                 48h             1-1-1         N        0           8          1+
+
+ Read Unique ID Number                4Bh             1-0-1         N        0           32          1+
+
+    1. OP = Opcode (command number), AD = Address. DA = Data. 0 indicates the corresponding transfer does not occur in that command.
+      1 indicates the transfer does occur. For example, 1-0-0 indicates a command transfer occurs, but no address or data transfers occur.
+      Op: Opcode or Commands (8-bits): 0 => No Opcode [continuous Read], 1 => 8 clocks for Opcode, 2 => 4 clocks for Opcode, 4 => 2
+       clocks for opcode.
+      AD: Address (24-bits) Only: 0 => No address, Opcode only operation, 1 => 24 clocks for Address, 2 => 12 clocks for address, 4 => 6
+       clocks for address.
+      AD: Address (24-bits) + Mode (8-bits): 2 => 12 clocks for address, 4 clocks for mode [BBh only], 4 => 6 clocks for address, 2 clocks for
+     mode [EBh and E7h].
+      DA: Data(8-bits): 1 => 8 clocks for byte, 2 => 4 clocks for byte, 4 => 2 clocks for byte.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 14
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 15 ===
+AT25SF041B Datasheet
+
+7.  Read Commands
+
+7.1   Read Array (0Bh and 03h)
+The Read Array command can be used to sequentially read a continuous stream of data from the device by
+providing the clock pin once the initial starting address is specified. The device incorporates an internal address
+counter that automatically increments every clock cycle.
+
+To perform the Read Array operation, the CS pin first must be asserted, and the appropriate opcode (0Bh or 03h)
+must be clocked into the device. After the opcode has been clocked in, the three address bytes must be clocked in
+to specify the starting address location of the first byte to read within the memory array. If the 0Bh opcode is used
+for the Read Array operation, an additional dummy byte must be clocked into the device after the three address
+bytes.
+
+After the three address bytes (and the dummy byte, if using opcode 0Bh) have been clocked in, additional clock
+cycles result in data being output on the SO pin. The data is always output with the MSB of a byte first. When the
+last byte (07FFFFh) of the memory array has been read, the device continues reading back at the beginning of the
+array (000000h). No delays are incurred when wrapping around from the end of the array to the beginning of the
+array.
+
+Deasserting the CS pin terminates the read operation and puts the SO pin into high-impedance state. The CS pin
+can be deasserted at any time and does not require a full byte of data be read.
+
+
+     CS
+
+
+
+                  Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12          29 30 31 32 33 34 35 36 37 38 39 40
+    SCK    Mode 0
+
+
+                         OPCODE           ADDRESS BITS A23-A0
+
+        SI               0  0  0  0  0  0  1  1  A  A  A  A  A  A      A  A  A
+                          MSB                      MSB
+
+                                                                      DATA BYTE 1
+
+                     HIGH-IMPEDANCE
+     SO                                                            D  D  D  D  D  D  D  D  D  D
+                                                                                    MSB                      MSB
+
+                                       Figure 5. Read Array - 03h Opcode
+
+
+
+  CS
+
+
+
+            Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12          29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+ SCK    Mode 0
+
+
+                    OPCODE           ADDRESS BITS A23-A0           DON'T CARE
+
+    SI               0  0  0  0  1  0  1  1  A  A  A  A  A  A      A  A  A  X  X  X  X  X  X  X  X
+                    MSB                      MSB                              MSB
+
+                                                                                     DATA BYTE 1
+
+                 HIGH-IMPEDANCE
+  SO                                                                                 D  D  D  D  D  D  D  D  D  D
+                                                                                                        MSB                      MSB
+
+                                      Figure 6. Read Array - 0Bh Opcode
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 15
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 16 ===
+AT25SF041B Datasheet
+
+
+7.2   Dual-Output Read Array (3Bh)
+The Dual-Output Read Array command is similar to the standard Read Array command and can be used to
+sequentially read a continuous stream of data from the device by providing the clock pin once the initial starting
+address has been specified. Unlike the standard Read Array command, the Dual-Output Read Array command
+allows two bits of data to be clocked out of the device on every clock cycle, rather than just one.
+
+To perform the Dual-Output Read Array operation, the CS pin must first be asserted; then, the opcode 3Bh must
+be clocked into the device. After the opcode has been clocked in, the three address bytes must be clocked in to
+specify the location of the first byte to read within the memory array. Following the three address bytes, a single
+dummy byte also must be clocked into the device.
+
+After the three address bytes and the dummy byte have been clocked in, additional clock cycles output data on
+both the SO and SI pins. The data is output with the MSB of a byte first, and the MSB is output on the SO pin.
+During the first clock cycle, bit seven of the first data byte is output on the SO pin, while bit six of the same data
+byte is output on the SI pin. During the next clock cycle, bits five and four of the first data byte are output on the
+SO and SI pins, respectively. The sequence continues with each byte of data being output after every four clock
+cycles. When the last byte (07FFFFh) of the memory array has been read, the device continues reading from the
+beginning of the array (000000h). There are no delays when wrapping around from the end of the array to the
+beginning of the array. Deasserting the CS pin terminates the read operation and puts the SO and SI pins into a
+high-impedance state. The CS pin can be deasserted at any time and does not require that a full byte of data be
+read.
+
+
+   CS
+
+
+
+             Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12          29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+  SCK    Mode 0
+
+                                                                                                OUTPUT     OUTPUT
+                       OPCODE          ADDRESS BITS A23-A0            DON'T CARE      DATA BYTE1  DATA BYTE2
+
+     IO0              0  0  1  1  1  0  1  1  A  A  A  A  A  A      A  A  A  X  X  X  X  X  X  X  X  D6  D4  D2  D0  D6  D4  D2  D0  D6  D4
+                       MSB                      MSB                              MSB
+
+
+
+                   HIGH-IMPEDANCE
+     IO1                                                                                                                 D7  D5  D3  D1  D7  D5  D3  D1  D7  D5
+                                                                                                          MSB          MSB          MSB
+
+                                       Figure 7. Dual-Output Read Array
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 16
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 17 ===
+AT25SF041B Datasheet
+
+
+7.3   Dual-I/O Fast Read Array (BBh)
+The Dual-I/O Fast Read Array command is similar to the Dual-Output Read Array command and can be used to
+sequentially read a continuous stream of data from the device by providing the clock pin once the initial starting
+address with two bits of address on each clock and two bits of data on every clock cycle.
+
+To perform the Dual-I/O Fast Read Array operation, the CS pin must first be asserted; then, the opcode BBh must
+be clocked into the device. After the opcode has been clocked in, the three address bytes must be clocked in to
+specify the location of the first byte to read within the memory array. Following the three address bytes, a single
+mode byte also must be clocked into the device.
+
+After the three address bytes and the mode byte have been clocked in, additional clock cycles output data on both
+the SO and SI pins. The data is always output with the MSB of a byte first, and the MSB is always output on the
+SO pin. During the first clock cycle, bit seven of the first data byte is output on the SO pin, while bit six of the same
+data byte is output on the SI pin. During the next clock cycle, bits five and four of the first data byte are output on
+the SO and SI pins, respectively. The sequence continues with each byte of data output after every four clock
+cycles. When the last byte (07FFFFh) of the memory array has been read, the device continues reading from the
+beginning of the array (000000h). No delays are incurred when wrapping around from the end of the array to the
+beginning of the array. Deasserting the CS pin terminates the read operation and puts the SO and SI pins into a
+high-impedance state. The CS pin can be deasserted at any time and does not require that a full byte of data be
+read.
+
+
+       CS
+
+
+
+                      Mode 3    0  1  2  3  4  5  6  7  8  9  10 11 12          19 20 21 22 23 24 25 26 27
+      SCK       Mode 0
+
+                                                                 Address Bits     Address Bits
+                                         Opcode              A23-A16    A15-A8  A7-A0     M7-M0         Byte 1       Byte 2
+
+         I/O0                   1  0  1  1  1  0  1  1  A22 A20 A18 A16 A14 A       A0 M6 M4 M2 M0 D6 D4 D2 D0 D6
+
+                                MSB                      MSB
+
+
+         I/O1                                                    A23 A21 A19 A17 A15 A       A1 M7 M5 M3 M1  D7 D5 D3 D1  D7
+
+                                                        MSB
+
+                   Figure 8. Dual-I/O Fast Read Array (Initial command or previous M5, M4 ≠ 1,0)
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 17
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 18 ===
+AT25SF041B Datasheet
+
+
+7.3.1   Dual-I/O Fast Read Array (BBh) with Continuous Read Mode
+The Fast Read Dual I/O command can further reduce command overhead through setting the Continuous Read
+Mode bits (M7-0) after the input Address bits (A23-0), as shown in Figure 9. The upper nibble of M7-4 controls the
+length of the next Fast Read Dual I/O command through the inclusion, or exclusion, of the first byte command
+code. The lower nibble bits of M3-0 are don't care (“x”). However, the I/O pins must be high-impedance prior to the
+falling edge of the first data out clock. If the Continuous Read Mode bits M5-4 = (1,0), the next Fast Read Dual I/O
+command (after CS is raised and then lowered) does not require the BBh command code. This reduces the
+command sequence by eight clocks and allows the Read address to be immediately entered after CS is asserted
+low. If the Continuous Read Mode bits M5-4 do not equal to (1,0), the next command (after CS is raised and then
+lowered) requires the first byte command code, thus returning to normal operation. A Continuous Read Mode
+Reset command can also be used to reset M7-0 before issuing normal commands.
+
+
+        CS
+
+
+
+                        Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19 20 21
+       SCK       Mode 0
+
+                                        Address Bits            Address Bits
+                                        A23-A16      A15-A8          A7-A0      M7-M0         Byte 1       Byte 2
+
+            I/O0                    A22 A20 A18 A16 A14 A                    A0 M6 M4 M2 M0 D6 D4 D2 D0 D6
+
+                                  MSB
+
+
+            I/O1                    A23 A21 A19 A17 A15 A                    A1 M7 M5 M3 M1  D7 D5 D3 D1 D7
+
+                                  MSB
+
+
+                     Figure 9. Dual-I/O Fast Read Array (Previous command set M5, M4 = 1,0)
+
+7.4  Quad Output Fast Read Array (6Bh)
+The Quad-Output Fast Read Array command is followed by a three-byte address (A23 - A0) and one dummy byte,
+each bit being latched in during the rising edge of SCK; then, the memory contents are shifted out four bits per
+clock cycle from I/O3, I/O2, I/O1, and I/O0. The first byte addressed can be at any location. The address
+automatically increments to the next higher address after each byte of data is shifted out.
+
+
+   CS
+
+
+
+             Mode 3    0  1  2  3  4  5  6  7  8  9  10 11 12          29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+  SCK     Mode 0
+
+                                                                                                                                       Byte 1  Byte 2  Byte 3  Byte 4  Byte 5
+                           Opcode                Address Bits A23-A0                 Don't Care         OUT   OUT   OUT   OUT   OUT
+
+   I/O0                0  1  1  0  1  0  1  1  A  A  A  A  A  A      A  A  A  X  X  X  X  X  X  X  X  D4 D0 D4 D0 D4 D0 D4 D0 D4 D0
+                      MSB                      MSB                              MSB
+
+                  HIGH-IMPEDANCE
+   I/O1                                                                                                          D5 D1 D5 D1 D5 D1 D5 D1 D5 D1
+
+
+                  HIGH-IMPEDANCE
+   I/O2                                                                                                          D6 D2 D6 D2 D6 D2 D6 D2 D6 D2
+
+
+                  HIGH-IMPEDANCE
+   I/O3                                                                                                          D7 D3 D7 D3 D7 D3 D7 D3 D7 D3
+                                                                                                         MSB   MSB   MSB   MSB   MSB
+
+
+                                    Figure 10. Quad-Output Fast Read Array
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 18
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 19 ===
+AT25SF041B Datasheet
+
+
+7.5   Quad-I/O Fast Read Array (EBh)
+The Quad-I/O Fast Read Array command is similar to the Quad-Output Fast Read Array command. It allows four
+bits of address to be clocked into the device on every clock cycle, rather than just one.
+
+To perform the Quad-I/O Read Array operation, the CS pin must first be asserted; then, the opcode EBh must be
+clocked into the device. After the opcode has been clocked in, the three address bytes must be clocked in to
+specify the location of the first byte to read within the memory array. Following the three address bytes, a single
+mode byte must also be clocked into the device.
+
+After the three address bytes, the mode byte and two dummy bytes have been clocked in, additional clock cycles
+output data on the I/O3-0 pins. The data is output with the MSB of a byte first, and the MSB is output on the I/O3
+pin. During the first clock cycle, bit 7 of the first data byte is output on the I/O3 pin while bits 6, 5, and 4 of the same
+data byte are output on the I/O2, I/O1 and I/O0 pins, respectively. During the next clock cycle, bits 3, 2, 1, and 0 of
+the first data byte are output on the I/O3, I/O2, I/O1 and I/O0 pins, respectively. The sequence continues with each
+byte of data being output after every two clock cycles.
+
+When the last byte (07FFFFh) of the memory array has been read, the device continues reading from the
+beginning of the array (000000h). No delays are incurred when wrapping around from the end of the array to the
+beginning of the array. Deasserting the CS pin terminates the read operation and puts the I/O3, I/O2, I/O1 and I/O0
+pins into a high-impedance state. The CS pin can be deasserted at any time and does not require a full byte of
+data to be read. The Quad Enable bit (QE) of the Status Register must be set to enable for the Quad-I/O Read
+Array command.
+
+
+        CS
+
+                         Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15  16 17 18 19 20 21 22 23
+       SCK       Mode 0
+
+
+                                            Opcode             A23-A16  A15-A8   A7-A0   M7-M0     Dummy       Byte 1    Byte 2
+
+            I/O0                   1  1  1  0  1  0  1  1  A20 A16 A12 A8  A4  A0 M4 M0               D4 D0 D4 D0
+
+                                   MSB
+            I/O1                                                    A21 A17 A13 A9 A5  A1 M5 M1                D5 D1 D5  D1
+
+            I/O2                                                    A22 A18 A14 A10 A6  A2 M6 M2               D6 D2 D6  D2
+
+            I/O3                                                    A23 A19 A15 A11 A7  A3 M7 M3               D7 D3 D7  D3
+
+
+                    Figure 11. Quad-I/O Read Array (Initial command or previous M5, M4 ≠ 1,0)
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 19
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 20 ===
+AT25SF041B Datasheet
+
+
+7.5.1   Quad-I/O Fast Read Array (EBh) with Continuous Read Mode
+The Fast Read Quad I/O command can further reduce command overhead through setting the Continuous Read
+Mode bits (M7-0) after the input Address bits (A23-0), as shown in Figure 11. The upper nibble (M7-4) of the
+Continuous Read Mode bits controls the length of the next Fast Read Quad I/O command through the inclusion,
+or exclusion, of the first byte command code. The lower nibble bits (M3-0) of the Continuous Read Mode bits are
+don't care. However, the IO pins must be high-impedance prior to the falling edge of the first data out clock. If the
+Continuous Read Mode bits M5-4 = (1,0), the next Quad-I/O Read Array command (after CS is raised and then
+lowered) does not require the EBh command code, as shown in Figure 12. This reduces the command sequence
+by eight clocks and allows the Read address to be immediately entered after CS is asserted low. If the Continuous
+Read Mode bits M5-4 do not equal to (1,0), the next command (after CS is raised and then lowered) requires the
+first byte command code, thus returning to normal operation. A Continuous Read Mode Reset command can also
+be used to reset M7-0 before issuing normal commands.
+
+
+                   CS
+
+
+
+                                          Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15
+                  SCK       Mode 0
+
+
+
+                                                                   A23-A16  A15-A8   A7-A0   M7-M0     Dummy        Byte 1    Byte 2
+
+                            I/O0                    A20 A16 A12 A8  A4  A0 M4 M0               D4 D0 D4 D0
+
+                            I/O1                    A21 A17 A13 A9 A5  A1 M5 M1                D5 D1 D5  D1
+
+                            I/O2                   A22 A18 A14 A10 A6  A2 M6 M2               D6 D2 D6  D2
+
+                            I/O3                   A23 A19 A15 A11 A7  A3 M7 M3               D7 D3 D7  D3
+
+
+         Figure 12. Quad I/O Read Array with Continuous Read Mode (Previous Command Set M5, M4 = 1,0)
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 20
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 21 ===
+AT25SF041B Datasheet
+
+
+7.5.2   Set Burst with Wrap (77h)
+The Set Burst with Wrap command is used in conjunction with the Quad I/O Fast Read and Quad I/O Word Fast
+Read command to access a fixed length (8-, 16-, 32-, or 64-byte) section within a 256-byte page in standard SPI
+mode (see Table 5 and Figure 13).
+
+                               Table 5: Set Burst with Wrap Command Functions
+
+                               W4 = 0                       W4 = 1 (Default)
+         W6, W5
+                           Wrap Around       Wrap Length       Wrap Around         Wrap Length
+
+           0   0                   Yes               8 bytes             No                  N/A
+
+           0   1                   Yes              16 bytes             No                  N/A
+
+           1   0                   Yes              32 bytes             No                  N/A
+
+           1   1                   Yes              64 bytes             No                  N/A
+
+
+         CS
+
+                         Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15  16
+        SCK       Mode 0
+
+
+                                              Opcode                Byte 1   Byte 2   Byte 3    Byte 4
+
+             I/O0                   0  1  1  1  0  1  1  1  X  X  X  X  X  X W4 X  HIGH-IMPEDANCE
+
+                                     MSB
+             I/O1                          HIGH-IMPEDANCE       X  X  X  X  X  X W5 X  HIGH-IMPEDANCE
+
+             I/O2                          HIGH-IMPEDANCE      X  X  X  X  X  X W6 X  HIGH-IMPEDANCE
+
+             I/O3                          HIGH-IMPEDANCE      X  X  X  X  X  X  X  X  HIGH-IMPEDANCE
+
+
+                                Figure 13. Set Burst with Wrap Timing (SPI Mode)
+The Set Burst with Wrap command sequence is: CS goes low → Send Set Burst with Wrap command → Send
+24 Dummy bits → Send 8 Wrap bits → CS goes high.
+
+If W6-4 is set by a Set Burst with Wrap command, all the following Fast Read Quad I/O and Word Read Quad I/O
+commands use the W6-4 setting to access the 8-, 16-, 32-, or 64-byte section within any page. To exit the Wrap
+Around function and return to normal read operation, issue another Set Burst with Wrap command to set W4=1.
+The default value of W4 at power-on is 1.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 21
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 22 ===
+AT25SF041B Datasheet
+
+
+7.6   Quad-I/O Word Fast Read (E7h)
+The Quad I/O Word Fast Read command is similar to the Quad Fast Read command, except that the lowest
+address bit (A0) must equal 0 and have two dummy clock cycles. Figure 14 shows the command sequence; the
+first byte addressed can be at any location. The address is automatically incremented to the next higher address
+after each byte of data is shifted out. The Quad Enable bit (QE) of the Status Register (S9) must be set to enable.
+
+
+        CS
+
+                        Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15  16 17 18 19 20 21 22 23
+       SCK       Mode 0
+
+
+                                            Opcode             A23-A16  A15-A8   A7-A0   M7-M0  Dummy   Byte 1    Byte 2   Byte 3
+
+            I/O0                   1  1  1  0  0  1  1  1  A20 A16 A12 A8  A4  A0 M4 M0        D4 D0 D4 D0  D4 D0
+
+                                   MSB
+            I/O1                                                    A21 A17 A13 A9 A5  A1 M5 M1         D5 D1 D5  D1 D5  D1
+
+            I/O2                                                    A22 A18 A14 A10 A6  A2 M6 M2         D6 D2 D6  D2 D6  D2
+
+            I/O3                                                    A23 A19 A15 A11 A7  A3 M7 M3         D7 D3 D7  D3 D7  D3
+
+
+             Figure 14. Quad I/O Word Fast Read Timing (Initial Command Set M5, M4 ≠ 1,0) SPI Mode
+
+7.6.1  Quad I/O Word Fast Read with Continuous Read Mode
+The Quad I/O Word Fast Read command can further reduce command overhead by setting the Continuous Read
+Mode bits (M7-0) after input of the Address bits (A23-0). If the Continuous Read Mode bits (M5-4) = (1, 0), the next
+Quad I/O Fast Read command (after CS is raised and then lowered) does not require the E7h command code.
+Figure 15 shows the command sequence. If the Continuous Read Mode bits M5-4 do not equal to (1,0), the next
+command requires the first E7h command code, thus returning to normal operation. A Continuous Read Mode
+Reset command also can be used to reset (M5-4) before issuing normal command.
+
+
+             CS
+
+                                Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15
+            SCK      Mode 0
+
+
+
+                                                      A23-A16  A15-A8   A7-A0   M7-M0  Dummy   Byte 1    Byte 2   Byte 3
+
+                   I/O0                    A20 A16 A12 A8  A4  A0 M4 M0        D4 D0 D4 D0  D4 D0
+
+                   I/O1                    A21 A17 A13 A9 A5  A1 M5 M1         D5 D1 D5  D1 D5  D1
+
+                   I/O2                   A22 A18 A14 A10 A6  A2 M6 M2         D6 D2 D6  D2 D6  D2
+
+                   I/O3                   A23 A19 A15 A11 A7  A3 M7 M3         D7 D3 D7  D3 D7  D3
+
+
+            Figure 15. Quad I/O Word Fast Read Timing (Previous Command Set M5, M4 = 1,0) SPI Mode
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 22
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 23 ===
+AT25SF041B Datasheet
+
+
+7.6.2  Quad I/O Word Fast Read with 8-, 16-, 32-, 64-Byte Wrap Around in Standard SPI
+      Mode
+The Quad I/O Fast Read command also can be used to access a specific portion within a page by issuing a Set
+Burst with Wrap (77h) command prior to E7h. The Set Burst with Wrap (77h) command can enable or disable the
+Wrap Around feature for the following E7h commands. When enabled, the data accessed can be limited to an 8-,
+16-, 32-, or 64-byte section of a 256-byte page. The output data starts at the initial address specified in the
+command when it reaches the ending boundary of the 8-, 16-, 32-, or 64-byte section. The output wraps around to
+the beginning boundary automatically until CS is pulled high to terminate the command.
+
+The Burst with Wrap feature allows applications that use cache to quickly fetch a critical address and then fill the
+cache afterwards within a fixed length (8-, 16-, 32-, or 64-bytes) of data without issuing multiple read commands.
+
+The Set Burst with Wrap command allows three Wrap Bits (W6-4) to be set. W4 enables or disables the wrap
+around operation; W5 specifies the length of the wrap around section within a page.
+
+7.7   Read Serial Flash Discoverable Parameter (5Ah)
+The Serial Flash Discoverable Parameter (SFDP) standard provides a consistent method of describing the
+functional and feature capabilities of serial Flash devices in a standard set of internal parameter tables. These
+parameter tables can be interrogated by host system software to enable adjustments needed to accommodate
+divergent features from multiple vendors. SFDP is a JEDEC Standard, JESD216D. For more detailed SFDP
+values, contact Renesas Electronics.
+
+
+ CS
+
+
+         Mode 3    0  1  2  3  4  5  6  7  8  9  10 11 12     29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46
+SCK   Mode 0
+
+
+
+ DS
+
+                            Opcode                   Address Bits A23-A0              8 Dummy Cycles
+
+   SI              0  1  0  1  1  0  1  0  A  A  A  A  A     A  A  A  X  X  X  X  X  X  X  X
+              MSB                  MSB
+                                                                                                                           Output Data Byte 1
+
+ SO                                                                            D  D  D  D  D  D  D  D
+                                                                                MSB                  LSB
+
+                Figure 16. Read Serial Flash Discoverable Parameter Command Sequence Diagram
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 23
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 24 ===
+AT25SF041B Datasheet
+
+8.  Program and Erase Commands
+
+8.1   Byte/Page Program (02h)
+The Byte/Page Program command allows one to 256 bytes of data to be programmed into previously erased
+memory locations. An erased memory location is one that has all eight bits set to the logical 1 state (a byte value
+of FFh). Before a Byte/Page Program command can be started, the Write Enable command must have been
+issued to the device (see “Write Enable (06h)” on page 30) to set the Write Enable Latch (WEL) bit of the Status
+Register to a logical 1 state.
+
+To perform a Byte/Page Program command, an opcode of 02h must be clocked into the device, followed by the
+three address bytes denoting the first byte location of the memory array to begin programming at. After the
+address bytes have been clocked in, data can then be clocked into the device and is stored in an internal buffer.
+
+If the starting memory address denoted by A23-A0 does not fall on an even 256-byte page boundary (A7-A0 are
+not all 0), special circumstances regarding which memory locations to be programmed apply. In this situation, any
+data that is sent to the device that goes beyond the end of the page wraps around back to the beginning of the
+same page. For example, if the starting address denoted by A23-A0 is 0000FEh, and three bytes of data are sent
+to the device, then the first two bytes of data are programmed at addresses 0000FEh and 0000FFh, and the last
+byte of data is programmed at address 000000h. The remaining bytes in the page (addresses 000001h through
+0000FDh) are not programmed and remain in the erased state (FFh). Also, if more than 256 bytes of data are sent
+to the device, only the last 256 bytes sent are latched into the internal buffer.
+
+When the CS pin is deasserted, the device takes the data stored in the internal buffer and programs it into the
+appropriate memory array locations based on the starting address specified by A23-A0 and the number of data
+bytes sent to the device. If fewer than 256 bytes of data were sent to the device, the remaining bytes within the
+page are not programmed and remain in the erased state (FFh). The programming of the data bytes is internally
+self-timed and, if only programming a single byte, must take place in a time of tPP or tBP.
+
+The three address bytes and at least one complete data byte must be clocked into the device before the CS pin is
+deasserted, and the CS pin must be deasserted on even byte boundaries (multiples of eight bits); otherwise, the
+device aborts the operation and no data is programmed into the memory array. Also, if the memory is in the
+protected state, the Byte/Page Program command is not executed, and the device returns to the idle state once
+the CS pin has been deasserted. The WEL bit in the Status Register is reset to the logical 0 state if: the program
+cycle aborts due to an incomplete address being sent, an incomplete byte of data is sent, the CS pin is deasserted
+on uneven byte boundaries, or the memory location to be programmed is protected.
+
+While the device is programming, the Status Register can be read and indicates that the device is busy. For faster
+throughput, it is recommended that the Status Register be polled, rather than waiting the tBP or tPP time to
+determine if the data bytes have finished programming. At some point before the program cycle completes, the
+WEL bit in the Status Register is reset to the logical 0 state.
+
+
+        CS
+
+
+
+                      Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12          29 30 31 32 33 34 35 36 37 38 39
+       SCK    Mode 0
+
+
+                            OPCODE           ADDRESS BITS A23-A0           DATA IN
+
+            SI               0  0  0  0  0  0  1  0  A  A  A  A  A  A      A  A  A  D  D  D  D  D  D  D  D
+                               MSB                      MSB                              MSB
+
+
+
+                               High-Impedance
+       SO
+
+                                           Figure 17. Byte Program
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 24
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 25 ===
+AT25SF041B Datasheet
+
+
+
+
+  CS
+
+
+
+           Mode 3     0  1  2  3  4  5  6  7  8  9          29 30 31 32 33 34 35 36 37 38 39
+ SCK    Mode 0
+
+
+                    OPCODE       ADDRESS BITS A23-A0     DATA IN BYTE 1             DATA IN BYTE n
+
+    SI               0  0  0  0  0  0  1  0  A  A  A      A  A  A  D  D  D  D  D  D  D  D       D  D  D  D  D  D  D  D
+                    MSB                      MSB                     MSB                            MSB
+
+
+
+                   High-Impedance
+  SO
+
+                                           Figure 18. Page Program
+
+8.2  Quad Page Program (32h)
+This command is for programming the memory using pins: IO0, IO1, IO2, and IO3. To use this command, the Quad
+enable (bit 9 in Status Register) must be set (QE=1). A Write Enable command must previously have been
+executed to set the Write Enable Latch bit before sending the Page Program command. The Quad Page Program
+command is entered by driving CS low, followed by the command code (32h), three address bytes, and at least
+one data byte on I/O pins.
+
+Figure 19 shows the command sequence. If more than 256 bytes are sent to the device, previously latched data
+are discarded, and the last 256 data bytes are guaranteed to be programmed correctly within the same page. If
+fewer than 256 data bytes are sent to device, they are correctly programmed at the requested addresses without
+affecting other bytes of the same page. CS must be driven high after the eighth bit of the last data byte has been
+latched in; otherwise, the Quad Page Program command is not executed.
+
+As soon as CS is driven high, the self-timed Quad Page Program cycle (whose duration is tPP) is initiated. While
+the Quad Page Program cycle is in progress, the Status Register can be read to check the value of the RDY/BSY
+bit. The RDY/BSY bit is 1 during the self-timed Quad Page Program cycle; it is 0 when done. At some unspecified
+time before the cycle is completed, the Write Enable Latch bit is reset. A Quad Page Program command applied
+to a page which is protected by the Block Protect (BP4, BP3, BP2, BP1, BP0) bits (see Table 6 and Table 7) is not
+executed.
+
+
+  CS
+
+
+
+             Mode 3    0  1  2  3  4  5  6  7  8  9  10 1 1 12          29 30 31 32 33  34 35 36  37 38 39 40 41
+ SCK      Mode 0
+
+                                                                             DATA  DATA  DATA  DATA  DATA
+                    COMMAND              Address Bits A23-A0            IN 1    IN 2    IN 3    IN 4    IN 5
+
+   I/O0            C  C  C  C  C  C  C  C  A  A  A  A  A  A      A  A  A  D4 D0 D4 D0 D4 D0 D4 D0 D4 D0
+                     MSB                      MSB
+
+                     High-Impedance
+   I/O1                                                                               D5 D1 D5 D1 D5 D1 D5 D1 D5 D1
+
+
+                     High-Impedance
+   I/O2                                                                               D6 D2 D6 D2 D6 D2 D6 D2 D6 D2
+
+
+                     High-Impedance
+   I/O3                                                                               D7 D3 D7 D3 D7 D3 D7 D3 D7 D3
+                                                                               MSB   MSB   MSB   MSB   MSB
+
+                                  Figure 19. Quad Page Program (32h) Timing
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 25
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 26 ===
+AT25SF041B Datasheet
+
+
+8.3   Block Erase (20h, 52h, or D8h)
+A block of 4, 32, or 64 kbytes can be erased (all bits set to the logical 1 state) in a single operation by using one of
+three different opcodes for the Block Erase command. An opcode of 20h is used for a 4-kbytes erase, an opcode
+of 52h is used for a 32-kbytes erase, and D8h is used for a 64-kbytes erase. Before a Block Erase command can
+be started, the Write Enable command must have been previously issued to the device to set the WEL bit of the
+Status Register to a logical 1 state.
+
+To perform a Block Erase, the CS pin must first be asserted and the appropriate opcode (20h, 52h, or D8h) must
+be clocked into the device. After the opcode has been clocked in, the three address bytes specifying an address
+within the 4- or 32- or 64-kbytes block to be erased must be clocked in. Any additional data clocked into the device
+is ignored. When the CS pin is deasserted, the device erases the appropriate block. The erasing of the block is
+internally self-timed and takes place in a time of tBLKE.
+
+Since the Block Erase command erases a region of bytes, the lower order address bits do not need to be decoded
+by the device. Therefore, for a 4-kbytes erase, address bits A11-A0 are ignored by the device, and their values
+can be either a logical 1 or 0. For a 32-kbytes erase, address bits A14-A0 are ignored by the device. For a 64-
+kbytes erase, address bits A15-A0 are ignored by the device. Despite the lower-order address bits not being
+decoded by the device, the complete three address bytes must still be clocked into the device before the CS pin is
+deasserted, and the CS pin must be deasserted on a byte boundary (multiples of eight bits); otherwise, the device
+aborts the operation, and no erase operation is performed.
+
+If the memory is in the protected state, the Block Erase command is not executed, and the device returns to the
+idle state once the CS pin has been deasserted.
+
+The WEL bit in the Status Register is reset to the logical 0 state if: the erase cycle aborts due to an incomplete
+address being sent, the CS pin is deasserted on uneven byte boundaries, or because a memory location within
+the region to be erased is protected.
+
+While the device is executing a successful erase cycle, the Status Register can be read and indicates that the
+device is busy. For faster throughput, it is recommended that the Status Register be polled to determine if the
+device has finished erasing. At some point before the erase cycle completes, the WEL bit in the Status Register is
+reset to the logical 0 state.
+
+
+            CS
+
+
+
+                              Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12          26 27 28 29 30 31
+           SCK    Mode 0
+
+
+                                  OPCODE              ADDRESS BITS A23-A0
+
+                  SI           C  C  C  C  C  C  C  C  A  A  A  A  A  A      A  A  A  A  A  A
+                                       MSB                      MSB
+
+
+
+                                HIGH-IMPEDANCE
+           SO
+
+                                         Figure 20. Block Erase Timing
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 26
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 27 ===
+AT25SF041B Datasheet
+
+
+8.4   Chip Erase (60h or C7h)
+The entire memory array can be erased in a single operation by using the Chip Erase command. Before a Chip
+Erase command can be started, the Write Enable command must have been previously issued to the device to set
+the WEL bit of the Status Register to a logical 1 state.
+
+Two opcodes (60h and C7h) can be used for the Chip Erase command. There is no difference in device
+functionality when using the two opcodes; thus, they can be used interchangeably. To perform a Chip Erase, one
+of the two opcodes must be clocked into the device. Since the entire memory array is to be erased, no address
+bytes need to be clocked into the device, and any data clocked in after the opcode is ignored. When the CS pin is
+deasserted, the device erases the entire memory array. The erasing of the device is internally self-timed and takes
+place in a time of tCHPE.
+
+The complete opcode must be clocked into the device before the CS pin is deasserted, and the CS pin must be
+deasserted on an byte boundary (multiples of eight bits); otherwise, no erase is performed. Also, if the memory
+array is in the protected state, the Chip Erase command is not executed, and the device returns to the idle state
+once the CS pin has been deasserted. The WEL bit in the Status Register is reset to the logical 0 state if the CS
+pin is deasserted on uneven byte boundaries, or if the memory is in the protected state.
+
+While the device is executing a successful erase cycle, the Status Register can be read and indicates that the
+device is busy. For faster throughput, it is recommended that the Status Register be polled to determine if the
+device has finished erasing. At some point before the erase cycle completes, the WEL bit in the Status Register is
+reset to the logical 0 state.
+
+
+                      CS
+
+
+
+                                                  Mode 3     0  1  2  3  4  5  6  7
+                      SCK     Mode 0
+
+
+                                                 OPCODE
+
+                                  SI           C  C  C  C  C  C  C  C
+                                                            MSB
+
+
+
+                                                 HIGH-IMPEDANCE
+                      SO
+
+                                         Figure 21. Chip Erase Timing
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 27
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 28 ===
+AT25SF041B Datasheet
+
+
+8.5   Program/Erase Suspend (75h)
+The Program/Erase Suspend command allows an in-progress program or erase operation to be suspended so
+that other device operations can be performed. For example, by suspending an erase operation to a particular
+block, the system can perform functions such as a program or read to a different block.
+
+Chip Erase cannot be suspended. The Program/Erase Suspend command is ignored if it is issued during a Chip
+Erase.A program operation can be performed while an erase operation is suspended, but the program operation
+cannot be suspended while an erase operation is currently suspended.
+
+Other device operations, such as a Read Status Register, can also be performed while a program or erase
+operation is suspended.
+
+Since the need to suspend a program or erase operation is immediate, the Write Enable command does not need
+to be issued prior to the Program/Erase Suspend command being issued. Thus, the Program/Erase Suspend
+command operates independently of the state of the WEL bit in the Status Register.
+
+To perform a Program/Erase Suspend, the CS pin must first be asserted, and the 75h opcode must be clocked
+into the device. No address bytes need to be clocked into the device. Any data clocked in after the opcode is
+ignored. When the CS pin is deasserted, the program or erase operation currently in progress is suspended. The
+Suspend (E_SUS or P_SUS) bits in the Write Status Register are set to the logical 1 state to indicate that the
+program or erase operation has been suspended. Also, the RDY/BSY bit in the Status Register indicates that the
+device is ready for another operation. The complete opcode must be clocked into the device before the CS pin is
+deasserted, and the CS pin must be deasserted on a byte boundary (multiples of eight bits); otherwise, no
+suspend operation is performed.
+
+A program operation is not allowed to a block that has been erase suspended. If a program operation is attempted
+to an erase suspended block, then the program operation aborts, and the WEL bit in the Status Register is reset to
+a logical 0 state. Likewise, an erase operation is not allowed to a block that included the page that has been
+program suspended. If attempted, the erase operation aborts, and the WEL bit in the Status Register is reset to a
+logical 0 state.
+
+If an attempt is made to perform an operation that is not allowed during a program or erase suspend, such as a
+Write Status Register operation, the device ignores the opcode, and no operation is performed. The state of the
+WEL bit in the Status Register is not affected.
+
+Note: Repeated suspend/resume sequences might significantly impact progress of the erase or program
+operation. To ensure timely completion of the erase or program operation, limit the number of suspend/resume
+sequences during the same erase or program operation; alternatively, provide sufficient time (up to 10 ms) after a
+resume operation to allow the erase or program operation to complete.
+
+
+          CS
+
+
+
+                          Mode 3     0  1  2  3  4  5  6   7                           0  1  2  3  4  5  6   7
+         SCK    Mode 0
+
+                               OPCODE                          tSUS
+
+               SI               0  1  1  1  0  1  0  1                        Command During Supend
+
+
+                                   Figure 22. Erase/Program Suspend Timing
+
+Note: See application note AN500 for operational guidance on implementing suspend and resume operations.
+
+8.6   Program/Erase Resume (7Ah)
+The Program/Erase Resume command allows a suspended program or erase operation to be resumed and
+continue programming a Flash page or erasing a Flash memory block where it left off. The Program/Erase
+Resume command is accepted by the device only if the E_SUS or P_SUS bit in the Write Status Register is 1, and
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 28
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 29 ===
+AT25SF041B Datasheet
+
+
+the RDY/BSY bit is 0. If the E_SUS and P_SUS bits are 0, or the RDY/BSY bit is 1, the Program/Erase Resume
+command is ignored by the device. As with the Program/Erase Suspend command, the Write Enable command
+does not need to be issued before to the Program/Erase Resume command is issued. Thus, the Program/Erase
+Resume command operates independently of the state of the WEL bit in the Status Register.
+
+To perform Program/Erase Resume, the CS pin must first be asserted, and opcode 7Ah must be clocked into the
+device.
+
+No address bytes need to be clocked into the device, and any data clocked in after the opcode is ignored. When
+the CS pin is deasserted, the program or erase operation currently suspended resumes. The E_SUS or P_SUS
+bit in the Status Register is set back to the logical 0 state to indicate the program or erase operation is no longer
+suspended. Also, the RDY/BSY bit in the Status Register indicates that the device is busy with a program or erase
+operation. The complete opcode must be clocked into the device before the CS pin is deasserted, and the CS pin
+must be deasserted on a byte boundary (multiples of eight bits); otherwise, no resume operation is performed.
+
+During a simultaneous Erase Suspend/Program Suspend condition, issuing the Program/Erase Resume
+command results in the program operation resuming first. After the program operation has been completed, the
+Program/Erase Resume command must be issued again for the erase operation to be resumed.
+
+While the device is busy resuming a program or erase operation, any attempts at issuing the Program/Erase
+Suspend command are ignored. Thus, if a resumed program or erase operation needs to be subsequently
+suspended again, the system must either wait before issuing the Program/Erase Suspend command, or it must
+check the status of the RDY/BSY bit or the E_SUS or P_SUS bit in the Status Register to determine if the
+previously suspended program or erase operation has resumed.
+
+
+                      CS
+
+
+
+                                                 Mode 3     0  1  2  3  4  5  6  7
+                     SCK    Mode 0
+
+
+                                                OPCODE
+
+                                 SI               0  1  1  1  1  0  1  0
+                                                           MSB
+
+
+
+                                                          High-Impedance
+                     SO
+
+                              Figure 23. Erase/Program Resume Command Timing
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 29
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 30 ===
+AT25SF041B Datasheet
+
+9.   Protection Commands and Features
+
+9.1   Write Enable (06h)
+The Write Enable command sets the Write Enable Latch (WEL) bit in the Status Register to a logical 1 state. The
+WEL bit must be set before a Byte/Page Program, Erase, Program Security Register Pages, Erase Security
+Register Pages or Write Status Register command can be executed. This makes the issuance of these
+commands a two step process, thus reducing the chances of a command being accidentally or erroneously
+executed. If the WEL bit in the Status Register is not set prior to the issuance of one of these commands, the
+command is not executed.
+
+To issue the Write Enable command, the CS pin must first be asserted, and the opcode of 06h must be clocked
+into the device. No address bytes need to be clocked into the device, and any data clocked in after the opcode is
+ignored. When the CS pin is deasserted, the WEL bit in the Status Register is set to a logical 1. The complete
+opcode must be clocked into the device before the CS pin is deasserted, and the CS pin must be deasserted on
+an byte boundary (multiples of eight bits); otherwise, the device aborts the operation, and the WEL bit state does
+not change.
+
+
+                       CS
+
+
+
+                                                  Mode 3     0  1  2  3  4  5  6  7
+                      SCK     Mode 0
+
+
+                                                 OPCODE
+
+                                  SI               0  0  0  0  0  1  1  0
+                                                            MSB
+
+
+
+                                                 HIGH-IMPEDANCE
+                      SO
+
+                                        Figure 24. Write Enable Timing
+
+9.2   Write Disable (04h)
+The Write Disable command resets the Write Enable Latch (WEL) bit in the Status Register to the logical 0 state.
+With the WEL bit reset, all Byte/Page Program, Erase, Program Security Register Page, and Write Status Register
+commands are not executed. Other conditions can also cause the WEL bit to be reset; for more details, see the
+WEL bit section of the Status Register description (Section 9.1).
+
+To issue this command, the CS pin must be asserted first, and the opcode of 04h must be clocked into the device.
+No address bytes need to be clocked into the device, and any data clocked in after the opcode is ignored. When
+the CS pin is deasserted, the WEL bit in the Status Register is reset to a logical 0. The complete opcode must be
+clocked into the device before the CS pin is deasserted, and the CS pin must be deasserted on an byte boundary
+(multiples of eight bits); otherwise, the device aborts the operation, and the WEL bit state does not change.
+
+                      CS
+
+
+
+                                                 Mode 3     0  1  2  3  4  5  6  7
+                     SCK    Mode 0
+
+
+                                                OPCODE
+
+                                 SI               0  0  0  0  0  1  0  0
+                                                          MSB
+
+
+
+                                                HIGH-IMPEDANCE
+                     SO
+
+                                        Figure 25. Write Disable Timing
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 30
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 31 ===
+AT25SF041B Datasheet
+
+
+9.3   Non-Volatile Protection
+The device can be software-protected against erroneous or malicious program or erase operations by using the
+Non-Volatile Protection feature. Non-Volatile Protection can be enabled or disabled by using the Write Status
+Register command to change the value of the Protection (CMP, BP4, BP3, BP2, BP1, BP0) bits in the Status
+Register. Table 6 outlines the states of the Protection bits and the associated protection area.
+
+
+                                      Table 6: Memory Array with CMP = 0
+
+                 Protection Bits                                   Memory Content
+
+  BP4    BP3    BP2    BP1    BP0          Address Range                       Portion2
+   X1      X       0        0        0                None                          None
+
+    0        0        0        0        1            070000h-07FFFFh                     Upper 1/8
+
+    0        0        0        1        0            060000h-07FFFFh                     Upper 1/4
+
+    0        0        0        1        1            040000h-07FFFFh                     Upper 1/2
+    0        1        0        0        1            000000h-00FFFFh                     Lower 1/8
+
+    0        1        0        1        0            000000h-01FFFFh                     Lower 1/4
+
+    0        1        0        1        1            000000h-03FFFFh                     Lower 1/2
+
+    0      X       1      X      X            000000h-07FFFFh                     ALL
+
+    1        0        0        0        1            07F000h-07FFFFh                    Upper 1/128
+
+    1        0        0        1        0           07E000h-07FFFFh                    Upper 1/64
+
+    1        0        0        1        1           07C000h-07FFFFh                    Upper 1/32
+
+    1        0        1        0      X            078000h-07FFFFh                    Upper 1/16
+
+    1        0        1        1        0            078000h-07FFFFh                    Upper 1/16
+
+    1        1        0        0        1            000000h-000FFFh                    Lower 1/128
+
+    1        1        0        1        0            000000h-001FFFh                    Lower 1/64
+
+    1        1        0        1        1            000000h-003FFFh                    Lower 1/32
+
+    1        1        1        0      X            000000h-007FFFh                    Lower 1/16
+
+    1        1        1        1        0            000000h-007FFFh                    Lower 1/16
+
+    1      X       1        1        1            000000h-07FFFFh                     ALL
+
+    1. X = don’t care
+    2. If any Erase or Program command specifies a memory region that contains a protected data portion, that command is ignored.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 31
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 32 ===
+AT25SF041B Datasheet
+
+
+
+                                 Table 7: Memory Array Protection with CMP = 1
+
+                 Protection Bits                                   Memory Content
+  BP4    BP3    BP2    BP1    BP0           Address Range                        Portion2
+   X1      X        0        0        0            000000h-07FFFFh                                  All
+
+    0        0        0        0        1            000000h-06FFFFh                    Lower 7/8
+
+    0        0        0        1        0            000000h-05FFFFh                    Lower 3/4
+
+    0        0        0        1        1            000000h-03FFFFh                    Lower 1/2
+
+    0        1        0        0        1            010000h-07FFFFh                    Upper 7/8
+
+    0        1        0        1        0            020000h-07FFFFh                    Upper 3/4
+
+    0        1        0        1        1            040000h-07FFFFh                    Upper 1/2
+
+    0      X        1      X      X             NONE                    NONE
+
+    1        0        0        0        1            000000h-07EFFFh                  Lower 127/128
+
+    1        0        0        1        0            000000h-07DFFFh                   Lower 63/64
+
+    1        0        0        1        1            000000h-07BFFFh                   Lower 31/32
+
+    1        0        1        0      X            000000h-077FFFh                   Lower 15/16
+
+    1        0        1        1        0            000000h-077FFFh                   Lower 15/16
+
+    1        1        0        0        1            001000h-07FFFFh                  Upper 127/128
+
+    1        1        0        1        0            002000h-07FFFFh                   Upper 63/64
+
+    1        1        0        1        1            004000h-07FFFFh                   Upper 31/32
+
+    1        1        1        0      X            008000h-07FFFFh                   Upper 15/16
+
+    1        1        1        1        0            008000h-07FFFFh                   Upper 15/16
+
+    1      X        1        1        1             NONE                    NONE
+
+    1. X = don’t care
+    2. If any Erase or Program command specifies a memory region that contains a protected data portion, that command is ignored.
+
+As a safeguard against accidental or erroneous protecting or unprotecting of the memory array, the Protection can
+be locked from updates by using the WP pin (see “Protected States and the Write Protect Pin” on page 32, for
+more details).
+
+9.4   Protected States and the Write Protect Pin
+The WP pin is not linked to the memory array itself and has no direct effect on the protection status of the memory
+array. Instead, the WP pin, controls the hardware locking mechanism of the device.
+
+If the WP pin is permanently connected to GND, then the protection bits cannot be changed.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 32
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 33 ===
+AT25SF041B Datasheet
+
+
+9.5   Enable Reset (66h) and Reset Device (99h)
+Because of the small package and the limitation on the number of pins, the AT25SF041B provides a software
+Reset command instead of a dedicated RESET pin. Once the software Reset command is accepted, any on-going
+internal operations are terminated, and the device returns to its default power-on state and loses all the current
+volatile settings, including the Volatile Status Register bits, Write Enable Latch (WEL) status, Program/Erase
+Suspend status, Continuous Read Mode bit setting (M7-M0), and Wrap Bit setting (W6-W4).
+
+To avoid accidental reset, the Enable Reset and Reset Device commands must be issued in sequence. Any other
+commands other than Reset (99h) after the Enable Reset (66h) command disables the Reset Enable state. A new
+sequence of Enable Reset and Reset Device is needed to reset the device. Once the Reset command is accepted
+by the device, the device takes approximately 30 µs to reset. During this period, no command is accepted.
+
+The Enable Reset and Reset Device command sequence is shown in Figure 26.
+
+Data corruption can happen if there is an on-going or suspended internal Erase or Program operation when the
+Reset command sequence is accepted by the device. Check the BUSY bit and the E_SUS and P_SUS bits in the
+Status Register before issuing the Reset command sequence.
+
+
+              CS
+
+
+
+                                 Mode 3     0  1  2  3  4  5  6  7                      0  1  2  3  4  5  6  7
+             SCK    Mode 0
+
+
+                                    OPCODE                         OPCODE
+
+                     SI               0  1  1  0  0  1  1  0                      1  0  0  1  1   0  0   1
+
+
+                Figure 26. Enable Reset (66h) and Reset Device (99h) Command Timing (SPI Mode)
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 33
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 34 ===
+AT25SF041B Datasheet
+
+10. Security Register Commands
+
+The device contains three extra Security Registers pages, that can be used for unique device serialization,
+system-level Electronic Serial Number (ESN) storage, locked key storage, etc. The Security Registers are
+independent of the main Flash memory.
+
+Each page of the Security Register can be erased and programmed independently. Each page can also be
+independently locked to prevent further changes.
+
+10.1  Read Unique ID Number (4Bh)
+The Read Unique ID Number command accesses a factory-set, read-only 64-bit number that is unique to each
+AT25SF041B device. The ID number can be used in conjunction with user software methods to help prevent
+copying or cloning of a system. The Read Unique ID command is initiated by driving the CS pin low and shifting
+the command code 4Bh, followed by four dummy byte clock cycles. After this, the 64-bit ID is shifted out on the
+falling edge of SCK, as shown in Figure 27.
+
+
+  CS
+
+        Mode 3     0   1   2   3   4   5   6   7   8   9   10   11  12  13  14   15  16  17  18  19   20  21  22  23
+  SCK   Mode 0
+
+                          Command                   Dummy Byte  1                 Dummy Byte  2
+
+    SI                           4Bh
+
+  SO                                                     High-Impedance_
+
+
+  CS
+
+            23  24  25   26   27  28  29  30  31  32  33  34  35   36  37  38  39  40   41        100 101 102 103  Mode 3
+ SCK                                                                                                   Mode 0
+
+                   Dummy Byte 3                    Dummy Byte 4
+
+    SI
+
+
+                                     High-Impedance_
+  SO                                                                              63  62             2   1    0
+                                                                MSB                                                                                                                     64-bit Unique
+                                                                                                                          Serial Number
+
+                                  Figure 27. Read Unique ID Timing (SPI Mode)
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 34
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 35 ===
+AT25SF041B Datasheet
+
+
+10.2  Erase Security Registers (44h)
+Before an erase Security Register Page command can be started, the Write Enable command must have been
+previously issued to the device to set the WEL bit of the Status Register to a logical 1 state.
+
+To perform an Erase Security Register Page command, the CS pin must be asserted first, and the opcode 44h
+must be clocked into the device. After the opcode has been clocked in, the three address bytes specifying the
+Security Register Page to be erased must be clocked in. When the CS pin is deasserted, the device erases the
+appropriate page. The erasing of the page is internally self-timed and takes place in a time of tPP.
+
+Since the Erase Security Register Page command erases a region of bytes, the lower-order address bits do not
+need to be decoded by the device. Thus, address bits A7-A0 are ignored by the device. Despite the lower-order
+address bits not being decoded by the device, the complete three address bytes must be clocked into the device
+before the CS pin is deasserted, and the CS pin must be deasserted right after the last address bit (A0);
+otherwise, the device aborts the operation, and no erase operation is performed.
+
+While the device is executing a successful erase cycle, the Status Register can be read and indicates that the
+device is busy. For faster throughput, it is recommended that the Status Register be polled (rather than waiting the
+tPP time to determine if the device has finished erasing). After the erase cycle completes, the RDY/BSY bit in the
+Status Register is reset to the logical 0 state.
+
+The WEL bit in the Status Register is reset to the logical 0 state if: the erase cycle aborts due to an incomplete
+address being sent, the CS pin being deasserted on uneven byte boundaries, or because a memory location
+within the region to be erased is protected.
+
+The Security Registers Lock Bits (LB3-LB1) in the Status Register can be used to OTP protect the security
+registers. Once a Lock Bit is set to 1, the corresponding Security Register is permanently locked. The Erase
+Security Register Page command is ignored for Security Registers with their Lock Bit set.
+
+                 Table 8: Security Register Addresses for Erase Security Register Page Command
+
+          Address               A23-A16            A15-A12             A11-A8               A7-A0
+
+       Security Register 1              00h                 1h                 0h                  Don’t Care
+
+       Security Register 2              00h                 2h                 0h                  Don’t Care
+
+       Security Register 3              00h                 3h                 0h                  Don’t Care
+
+
+
+                CS
+
+
+
+                                       Mode 3    0  1  2  3  4  5  6  7  8  9            29 30 31
+               SCK     Mode 0
+
+                                        OPCODE             24-BIT ADDRESS
+
+                         SI               0  1  0  0  0  1  0  0  A  A          A  A  A
+                                               MSB
+
+                                    Figure 28. Erase Security Register Page
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 35
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 36 ===
+AT25SF041B Datasheet
+
+
+10.3  Program Security Registers (42h)
+The Program Security Registers command uses the internal 256-byte buffer for processing. Thus, the contents of
+the buffer are altered from their previous state when this command is issued.
+
+The Security Registers can be programmed in a similar fashion to the Program Array operation up to the
+maximum clock frequency specified by fCLK. Before a Program Security Registers command can be started, the
+Write Enable command must have been previously issued to the device (see “Write Enable (06h)” on page 30) to
+set the Write Enable Latch (WEL) bit of the Status Register to a logical 1 state. To program the Security Registers,
+the CS pin must first be asserted, and the opcode of 42h must be clocked into the device. After the opcode has
+been clocked in, the three address bytes must be clocked in to specify the starting address location of the first
+byte to program within the Security Register.
+
+
+  CS
+
+
+
+           Mode 3     0  1  2  3  4  5  6  7  8  9          29 30 31 32 33 34 35 36 37 38 39
+ SCK    Mode 0
+
+
+                    OPCODE       ADDRESS BITS A23-A0     DATA IN BYTE 1             DATA IN BYTE n
+
+    SI               0  1  0  0  0  0  1  0  A  A  A      A  A  A  D  D  D  D  D  D  D  D       D  D  D  D  D  D  D  D
+                    MSB                      MSB                     MSB                            MSB
+
+
+
+                   High-Impedance
+  SO
+
+                                     Figure 29. Program Security Registers
+
+
+                  Table 9: Security Register Addresses for Program Security Registers Command
+
+         Address               A23-A16            A15-A12             A11-A8              A7-A0
+
+       Security Register 1              00h                 1h                  0h                Byte Address
+
+       Security Register 2              00h                 2h                  0h                Byte Address
+
+       Security Register 3              00h                 3h                  0h                Byte Address
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 36
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 37 ===
+AT25SF041B Datasheet
+
+
+10.4  Read Security Registers (48h)
+The Security Register can be sequentially read in a similar fashion to the Read Array operation up to the
+maximum clock frequency specified by fCLK. To read the Security Register, the CS pin must first be asserted and
+the opcode of 48h must be clocked into the device. After the opcode has been clocked in, the three address bytes
+must be clocked in to specify the starting address location of the first byte to read within the Security Register.
+Following the three address bytes, one dummy byte must be clocked into the device before data can be output.
+
+After the three address bytes and the dummy byte have been clocked in, additional clock cycles result in the
+Security Register data being output on the SO pin. When the last byte (0003FFh) of the Security Register has
+been read, the device continues reading back at the beginning of the register (000000h). No delays are incurred
+when wrapping around from the end of the register to the beginning of the register.
+
+Deasserting the CS pin terminates the read operation and puts the SO pin into a high-impedance state. The CS
+pin can be deasserted at any time and does not require that a full byte of data be read.
+
+
+                   Table 10: Security Register Addresses for Read Security Registers Command
+
+         Address               A23-A16            A15-A12             A11-A8              A7-A0
+
+       Security Register 1              00h                 1h                  0h                Byte Address
+
+       Security Register 2              00h                 2h                  0h                Byte Address
+
+       Security Register 3              00h                 3h                  0h                Byte Address
+
+
+
+
+
+ CS
+
+
+
+          Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12          29 30 31 32 33 34 35 36
+SCK    Mode 0
+
+
+                   OPCODE           ADDRESS BITS A23-A0              DON'T CARE
+
+   SI               0  1  0  0  1  0  0  0  A  A  A  A  A  A      A  A  A  X  X  X  X  X  X      X  X  X
+                   MSB                      MSB                              MSB
+
+                                                                                          DATA BYTE 1
+
+                   High-Impedance
+ SO                                                                                       D  D  D  D  D  D  D  D  D  D
+                                                                                                              MSB                      MSB
+
+                                      Figure 30. Read Security Registers
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 37
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 38 ===
+AT25SF041B Datasheet
+
+11. Status Register Commands
+
+11.1  Read Status Register (05h and 35h)
+The Status Register can be read to determine the device's ready/busy status, as well as the status of many other
+functions, such as Block Protection. It can be read at any time, including during an internally self-timed program or
+erase operation.
+
+To read Status Register Byte 1, the CS pin must first be asserted, and the opcode of 05h must be clocked into the
+device. After the opcode has been clocked in, the device puts out Status Register Byte 1 data on the SO pin
+during every subsequent clock cycle. After the last bit (0) of Status Register Byte 1 has been clocked out, the
+sequence repeats itself, starting with bit 7, as long as the CS pin remains asserted and the clock pin is being
+pulsed. The data in the Status Register is constantly being updated, so each repeating sequence outputs new
+data. Deasserting the CS pin ends the Read Status Register operation and puts the SO pin into a high-impedance
+state. The CS pin can be deasserted at any time and does not require that a full byte of data be read.
+
+To read Status Register Byte 2, the CS pin must first be asserted, and the opcode of 35h must be clocked into the
+device. After the opcode has been clocked in, the device begins outputting Status Register Byte 2 data on the SO
+pin during every subsequent clock cycle. After the last bit (0) of Status Register Byte 2 has been clocked out, the
+sequence repeats itself starting again with bit 7 as long as the CS pin remains asserted and the clock pin is being
+pulsed. The data in the Status Register is constantly being updated, so each repeating sequence outputs new
+data. Deasserting the CS pin terminates the Read Status Register operation and puts the SO pin into a high-
+impedance state. The CS pin can be deasserted at any time and does not require that a full byte of data be read.
+
+                                   Table 11: Status Register 1 Bit Assignments
+   Bit1   Mnemonic           Name              Type2                        Description
+
+   7      SRP0      Status Register Protection bit 0    R/W        See Table 13 on Status Register Protection.
+
+   6       BP4      Block Protection bit 4           R/W
+
+   5       BP3      Block Protection bit 3           R/W
+
+   4       BP2      Block Protection bit 2           R/W        See Table 6 and Table 7 on Non-Volatile Protection.
+
+   3       BP1      Block Protection bit 1           R/W
+
+   2       BP0      Block Protection bit 0           R/W
+
+                                                           0   Device is not Write Enabled (default).
+   1      WEL       Write Enable Latch Status        R
+                                                           1   Device is Write Enabled.
+
+                                                           0   Device is ready.
+   0     RDY/BSY    Ready/Busy Status            R
+                                                           1   Device is busy with an internal operation.
+
+
+    1.  Only bits designated as R/W can be modified when using the Write Status Register command. Bits designated as R cannot be modified.
+    2. R/W = Readable and writable; R = Readable only.
+
+
+     CS
+
+
+
+                Mode 3     0  1  2  3  4  5  6  7  8  9  10 11  12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+    SCK   Mode 0
+
+
+                          OPCODE
+
+        SI           C  C  C  C  C  C  C  C
+                         MSB
+                                                 STATUS REGISTER       STATUS REGISTER        STATUS REGISTER
+                                               BYTE 1              BYTE 1               BYTE 1
+
+                        High-Impedance
+     SO                                D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D
+                                                  MSB                      MSB                      MSB
+
+                                       Figure 31. Read Status Register 1
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 38
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 39 ===
+AT25SF041B Datasheet
+
+
+
+                                  Table 12: Status Register 2 Bit Assignments
+  Bit 1              Name                Type 2                          Description
+
+                                                     0   Erase operation is not suspended (default).
+   7    E_SUS  Erase Suspend Status         R
+                                                     1   Erase operation is suspended.
+
+   6    CMP   Complement Block Protection    R/W    0   See Table 6 and Table 7 on Block Protection.
+
+                                                     0    Security Register page-3 is not locked (default).
+   5      LB3    Lock Security Register 3       R/W
+                                                     1    Security Register page-3 cannot be erased/programmed.
+
+                                                     0    Security Register page-2 is not locked (default).
+   4      LB2    Lock Security Register 2       R/W
+                                                     1    Security Register page-2 cannot be erased/programmed.
+
+                                                     0    Security Register page-1 is not locked (default).
+   3      LB1    Lock Security Register 1       R/W
+                                                     1    Security Register page-1 cannot be erased/programmed.
+
+                                                     0   Program operation is not suspended (default).
+   2    P_SUS  Program Suspend Status       R
+                                                     1   Program operation is suspended.
+
+                                                     0  HOLD and WP function normally (default).
+   1     QE   Quad Enable               R/W
+                                                     1  HOLD and WP are I/O pins.
+
+   0     SRP1   Status Register Protect bit 1     R/W        See Table 14 on Status Register Protection.
+
+    1.  Only bits designated as R/W can be modified when using the Write Status Register command. Bits designated as R cannot be modified.
+    2. R/W = Readable and writable; R = Readable only.
+
+     CS
+
+
+
+                Mode 3     0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+    SCK   Mode 0
+
+
+                          OPCODE
+
+        SI              0  0  1  1  0  1  0  1
+                         MSB
+                                                 STATUS REGISTER       STATUS REGISTER        STATUS REGISTER
+                                               BYTE 2              BYTE 2               BYTE 2
+
+                        High-Impedance
+    SO                                D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D
+                                                  MSB                      MSB                      MSB
+
+                                       Figure 32. Read Status Register 2
+
+11.1.1  SRP1, SRP0 Bits
+The SRP1 and SRP0 bits determine if the Status Register can be modified. The state of the WP pin, along with the
+values of the SRP1 and SRP0, determine if the device is software-protected, hardware-protected, or power supply
+lock-down, as shown in Table 13.
+
+                                   Table 13: Status Register Protection Table
+
+  SRP1    SRP0    WP        Status Register                              Description
+
+                                                 The Status Register can be written to after a Write Enable command,
+    0         0       X        Software Protected
+                                       WEL = 1.(Factory Default)
+
+    0         1         0       Hardware Protected  WP = 0, the Status Register is locked and cannot be written.
+
+                                   WP = 1, the Status Register is unlocked and can be written to after a
+    0         1         1      Hardware Unprotected
+                                                             Write Enable command, WEL = 1.
+
+                                                            Status Register is protected and cannot be written to again until the
+    1         0       X    Power Supply Lock-Down
+                                                            next Power-Down, Power-Up cycle.
+
+    1. When SRP1, SRP0 = (1, 0), a Power-Down, Power-Up cycle changes SRP1, SRP0 to the (0, 0) state.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 39
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 40 ===
+AT25SF041B Datasheet
+
+
+11.1.2  CMP, BP4, BP3, BP2, BP1, BP0 Bits
+The CMP, BP4, BP3, BP2, BP1, and BP0 bits control which portions of the array are protected from erase and
+program operations (see Table 6 and Table 7).
+
+The CMP bit complements the effect of the other bits.
+
+The BP4 bit selects between large and small block size protection.
+
+The BP3 bit selects between top of the array or bottom of the array protection.
+
+The BP2, BP1, and BP0 bits determine how much of the array is protected.
+
+11.1.3 WEL Bit
+The WEL bit indicates the current status of the internal Write Enable Latch. When the WEL bit is in the logical 0
+state, the device does not accept any Byte/Page Program, erase, Program Security Register, Erase Security
+Register, or Write Status Register commands. The WEL bit defaults to the logical 0 state after a device power-up
+or reset operation. Also, the WEL bit is reset to the logical 0 state automatically under the following conditions:
+
+▪Write Disable operation completes successfully.
+▪Write Status Register operation completes successfully or aborts.
+▪Program Security Register operation completes successfully or aborts.
+▪Erase Security Register operation completes successfully or aborts.
+▪Byte/Page Program operation completes successfully or aborts.
+▪Block Erase operation completes successfully or aborts.
+▪Chip Erase operation completes successfully or aborts.
+If the WEL bit is in the logical 1 state, it is not reset to a logical 0 if an operation aborts because of an incomplete
+or unrecognized opcode being clocked into the device before the CS pin is deasserted. For the WEL bit to be
+reset when an operation aborts prematurely, the entire opcode for a Byte/Page Program, erase, Program Security
+Register, Erase Security Register, or Write Status Register command must have been clocked into the device.
+
+11.1.4  RDY/BSY Bit
+The RDY/BSY bit is used to determine whether or not an internal operation, such as a program or erase, is in
+progress. To poll the RDY/BSY bit to detect the completion of a program or erase cycle, new Status Register data
+must be continually clocked out of the device until the state of the RDY/BSY bit changes from a logical 1 to a
+logical 0.
+
+11.1.5  LB3, LB2, LB1 Bits
+The LB3, LB2, and LB1 bits are used to determine if any of the three Security Register pages are locked.
+
+The LB3 bit is in the logical 1 state if Security Register page-2 is locked and cannot be erased or programmed.
+
+The LB2 bit is in the logical 1 state if Security Register page-1 is locked and cannot be erased or programmed.
+
+The LB1 bit is in the logical 1 state if Security Register page-0 is locked and cannot be erased or programmed.
+
+11.1.6  E_SUS Bit
+This bit is set and cleared by hardware and indicates the status of an erase operation. This bit is encoded as
+follows:
+
+0: Erase operation is not suspended (default).
+1: Erase operation is suspended.
+
+Hardware clears this bit once the condition that caused the erase suspend operation has been removed.
+Hardware typically sets this bit when a Program/Erase Suspend (75h) command is executed, and clears the bit
+when a Program/Erase Resume (7Ah) command is executed.
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 40
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 41 ===
+AT25SF041B Datasheet
+
+
+11.1.7  P_SUS Bit
+This bit is set and cleared by hardware. It indicates the status of a program operation. Its encoding is:
+0: Program operation is not suspended (default).
+1: Program operation is suspended.
+Hardware clears this bit once the condition that caused the program suspend operation has been removed.
+Hardware typically sets this bit when a Program/Erase Suspend (75h) command is executed, and clears the bit
+when a Program/Erase Resume (7Ah) command is executed.
+
+11.1.8 QE Bit
+The QE bit determines if the device is in the Quad Enabled mode. If it is in the logical 1 state, the HOLD and WP
+pins functions as input/output pins similar to the SI and SO. If it is in the logical 0 state, the HOLD pin functions as
+an input only, and the WP pin functions as an input only.
+
+11.2  Write Status Register (01h and 31h)
+The Write Status Register command modifies the Block Protection, Security Register Lock-down, Quad Enable,
+and Status Register Protection. Before the Write Status Register command can be issued, the Write Enable
+command must have been previously issued to set the WEL bit in the Status Register to a logical 1.
+
+The CS pin must be driven high after the eighth bit of the data byte has been latched; if not, the Write Status
+Register command is not executed. When the CS pin is driven high, the self-timed Write Status Register cycle is
+initiated.
+
+While the Write Status Register cycle is in progress, the Status Register can be read to check the value of the
+RDY/BSY bit. The RDY/BSY bit is 1 during the self-timed Write Status Register cycle, and 0 when it is completed.
+When the cycle is completed, the Write Enable Latch is reset.
+
+The Write Status Register command lets the user change the values of the Block Protect (BP4-0) bits, to define
+the size of the area that is to be treated as read-only. The Write Status Register command also lets the user set or
+reset the Status Register Protect (SRP1 and SRP0) bits in accordance with the Write Protect (WP) pin.
+
+The Status Register Protect (SRP1 and SRP0) bits and WP pin allow the device to be put in the hardware
+protected mode. The Write Status Register command is not executed once the hardware protected mode is
+entered.
+
+
+
+   CS
+
+
+           Mode 3    0    1    2    3    4    5    6    7    8    9    10    11   12   13   14   15
+
+  SCK    Mode 0
+
+                      Command                              Status Register in
+
+     SI                      01h or 31h                  7    6    5    4    3    2    1    0
+
+                                             MSB
+
+                                 High-Impedance
+   SO
+
+                                        Figure 33. Write Status Register
+
+.                                        Table 14: Write Status Register 1
+
+      Bit 7            Bit 6            Bit 5            Bit 4            Bit 3            Bit 2            Bit 1            Bit 0
+
+    SRP0        BP4         BP3         BP2         BP1         BP0       WEL       RDY/BSY
+
+                                        Table 15: Write Status Register 2
+
+      Bit 7            Bit 6            Bit 5            Bit 4            Bit 3            Bit 2            Bit 1           Bit 0
+
+   E_SUS      CMP         LB3          LB2          LB1        P_SUS       QE        SRP1
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 41
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 42 ===
+AT25SF041B Datasheet
+
+
+11.3  Write Enable for Volatile Status Register (50h)
+The non-volatile Status Register bits can be written to as volatile bits. During power-up reset, the non-volatile
+Status Register bits are copied to a volatile version of the Status Register that is used during device operation.
+This gives more flexibility to change the system configuration and memory protection schemes quickly without
+waiting for the typical non-volatile bit write cycles or affecting the endurance of the Status Register non-volatile
+bits.
+
+To write the volatile version of the Status Register bits, the Write Enable for Volatile Status Register (50h)
+command must be issued prior to each Write Status Registers (01h) command. The Write Enable for Volatile
+Status Register command does not set the Write Enable Latch bit. It is valid only for the next Write Status
+Registers command, to change the volatile Status Register bit values.
+
+
+                       CS
+
+
+
+                                                  Mode 3     0  1  2  3  4  5  6  7
+                      SCK    Mode 0
+
+
+                                                 OPCODE
+
+                                  SI               0  1  0  1  0  0  0  0
+                                                            MSB
+
+
+                                                               High-Impedance
+                      SO
+
+                               Figure 34. Write Enable for Volatile Status Register
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 42
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 43 ===
+AT25SF041B Datasheet
+
+12. Other Commands and Functions
+
+The AT25SF041B supports three different commands to access device identification that indicates the
+manufacturer, device type, and memory density. The returned data bytes provide the information shown in Table
+16.
+
+                                Table 16: Manufacturer and Device ID Information
+
+                                     Dummy    Manufacturer ID     Device ID        Device ID
+           Command              Opcode
+                                                   Bytes        (Byte #1)         (Byte #2)         (Byte #3)
+
+Read Manufacturer and Device ID            9Fh         0           1Fh             84h             01h
+
+Read ID (Legacy Command)                 90h         3           1Fh                            12h
+
+Read ID (Dual I/O)                         92h         3           1Fh                            12h
+
+Read ID (Quad I/O)                        94h         3           1Fh                            12h
+
+Resume from Deep Power-Down and Read    ABh        3                                           12h
+
+12.1  Read Manufacturer and Device ID (9Fh)
+Identification information can be read from the device to enable systems to electronically query and identify the
+device.
+
+Since not all Flash devices are capable of operating at very high clock frequencies, design applications to read the
+identification information from the devices at a reasonably low clock frequency to ensure all devices used in the
+application can be identified properly. Once the identification process is complete, the application can increase the
+clock frequency to accommodate specific Flash devices that are capable of operating at the higher clock
+frequencies.
+
+To read the identification information, the CS pin must first be asserted and the opcode of 9Fh must be clocked
+into the device. After the opcode has been clocked in, the device begins outputting the identification data on the
+SO pin during the subsequent clock cycles. The first byte output is the Manufacturer ID, followed by two bytes of
+Device ID information. Deasserting the CS pin terminates the Manufacturer and Device ID read operation and
+puts the SO pin into a high-impedance state. The CS pin can be deasserted at any time and does not require that
+a full byte of data be read.
+
+                                Table 17: Manufacturer and Device ID Information
+
+                             Byte Number               Data Type              Value
+
+                                 1                    Manufacturer ID           1Fh
+
+                                 2                  Device ID (Part 1)           84h
+
+                                 3                  Device ID (Part 2)           01h
+
+
+
+                                 Table 18: Manufacturer and Device ID Details
+
+                                                               Hex
+    Data Type       Bit 7   Bit 6   Bit 5   Bit 4   Bit 3   Bit 2   Bit 1   Bit 0                         Details
+                                                                         Value
+                            JEDEC Assigned Code                     JEDEC Code: 0001 1111
+ Manufacturer ID                                                      1Fh
+                   0      0     0     1     1     1     1     1             (1Fh for Renesas Electronics)
+
+                        Family Code                  Density Code                      Family Code: 100 (AT25SFxxx
+ Device ID (Part 1)                                                      84h                                                                                                   series)                   1      0     0     0     0     1     0     0
+                     Sub Code              Product Version Code               Sub Code: 000 (Standard series)
+ Device ID (Part 2)                                                      01h
+                   0      0     0     0     0     0     0     1             Product Version: 00001
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 43
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 44 ===
+AT25SF041B Datasheet
+
+
+
+
+            CS
+
+
+
+                              Mode 3     0         6  7  8         14 15 16        22 23 24        30 31 32
+            SCK   Mode 0
+
+
+                                     OPCODE
+
+                   SI                   9Fh
+
+
+
+
+                                  High-Impedance
+            SO                                    1Fh              84h              01h
+
+
+                                                 MANUFACTURER ID    DEVICE ID        DEVICE ID
+                                                                            BYTE1           BYTE2
+
+
+
+                                     Note: Each transition          shown for SI and SO represents one byte (8 bits)
+
+
+                                  Figure 35. Read Manufacturer and Device ID
+
+12.2  Read ID (Legacy Command) (90h)
+Identification information can be read from the device to enable systems to electronically query and identify the
+device. The JEDEC standard “Read Manufacturer and Device ID (9Fh)” method, described in Section 12.1, is
+preferred; however, the legacy Read ID command is supported on the AT25SF041B to enable backwards
+compatibility to previous generation devices.
+
+To read the identification information, the CS pin must first be asserted, and the opcode 90h must be clocked into
+the device, followed by three dummy bytes. After the opcode has been clocked, in followed by three dummy bytes,
+the device begins outputting the identification data on the SO pin during the subsequent clock cycles. The first
+byte output is the Manufacturer ID of 1Fh, followed by a single byte of data representing a device code. After the
+device code is output, the sequence of bytes repeats.
+
+Deasserting the CS pin terminates the Read ID operation and puts the SO pin into a high-impedance state. The
+CS pin can be deasserted at any time and does not require that a full byte of data read.
+
+
+     CS
+
+
+
+                 Mode 3    0  1  2  3  4  5  6  7                     29 30 31 32 33 34 35 36  37 38 39
+    SCK     Mode 0
+
+
+                        OPCODE            3 DUMMY BYTES
+                                                                     DEVICE ID
+        SI               1  0  0  1  0  0  0  0  X  X            X  X  X
+                         MSB
+
+
+                                                              MANUFACTURE ID + DEVICE ID
+                         High-Impedance
+    SO                                                      D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D
+                                                                                MSB                       MSB
+
+                                     Figure 36. Read ID (Legacy Command)
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 44
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 45 ===
+AT25SF041B Datasheet
+
+
+12.3  Dual I/O Read Manufacture ID/ Device ID (92h)
+The Dual I/O Read Manufacturer/Device ID command is an alternative to the Release from Power-Down/Device
+ID command that provides both the JEDEC-assigned Manufacturer ID and the specific Device ID by Dual I/O.
+
+The command is initiated by driving the CS pin low and shifting the command code 92h, followed by a 24-bit
+address (A23 - A0) of 000000h. If the 24-bit address is initially set to 000001h, the Device ID is read first.
+
+
+   CS
+
+        Mode 3   0   1   2   3   4    5   6   7   8   9   10  11  12  13  14  15  16  17  18  19  20  21  22  23
+
+  SCK  Mode 0
+
+                       Command
+
+                             92h                 6   4   2   0   6   4   2   0   6   4   2   0   6   4   2   0
+    IO0
+
+
+                    High-Impedance
+                                                 7   5   3   1   7   5   3   1   7   5   3   1   7   5   3   1    IO1
+                                              A23-16          A15-8          A7-0          Dummy
+
+   CS
+
+         23  24  25  26  27  28  29  30  31  32               39   40  41  42  43  44  45  46  47  SCK
+
+
+
+                                                                                          HIGH-IMPEDANCE
+   IO0        6   4   2   0   6   4   2   0                         6   4   2   0   6   4   2   0
+
+
+                                     MFR and Device ID
+                                                                                          HIGH-IMPEDANCE
+   IO1        7   5    3   1   7   5   3   1                         7   5    3   1   7   5    3   1
+              MFR ID          Device ID                (repeat)       MFR ID (repeat)   Device ID (repeat)
+
+                           Figure 37. Dual I/O Read Manufacture ID/ Device ID Timing
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 45
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 46 ===
+AT25SF041B Datasheet
+
+
+12.4  Quad I/O Read Manufacture ID / Device ID (94h)
+The Quad I/O Read Manufacturer/Device ID command is an alternative to the Release from Power-Down/Device
+ID command that provides both the JEDEC assigned Manufacturer ID and the specific Device ID by quad I/O.
+
+The command is initiated by driving the CS pin low and shifting the command code 94h, followed by a 24-bit
+address (A23 - A0) of 000000h and four dummy clocks. If the 24-bit address is initially set to 000001h, the Device
+ID is read out first.
+
+
+   CS
+
+            Mode 3  0   1   2   3  4   5  6   7  8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23
+  SCK   Mode 0
+                   Command
+
+                         94h              4   0   4  0   4   0   4   0                 4  0   4   0
+    IO0
+
+                    High-Impedance
+    IO1                                    5   1   5   1   5   1   5   1                 5  1   5   1
+
+
+                     High-Impedance
+    IO2                                    6   2   6   2   6   2   6   2                 6  2   6   2
+
+
+                     High-Impedance
+    IO3                                    7   3   7   3   7   3   7   3                 7  3   7   3
+
+                                          A23-16  A15-8  A7-0  dummy    dummy   MFR ID Device ID
+
+
+
+   CS
+        23  24  25  26  27 28  29  30  31
+  SCK
+
+
+            4   0  4  0   4   0  4   0
+    IO0
+
+
+           5   1   5   1   5   1   5   1
+    IO1
+
+           6   2   6   2   6   2   6   2
+    IO2
+
+
+           7   3   7   3   7   3   7   3
+    IO3    MFR ID  DID ID MFR ID DID ID
+             (repeat) (repeat) (repeat) (repeat)
+
+                     Figure 38. Quad I/O Read Manufacture ID / Device ID Sequence Diagram
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 46
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 47 ===
+AT25SF041B Datasheet
+
+
+12.5  Deep Power-Down (B9h)
+During normal operation, the device is placed in Standby Mode to consume less power as long as the CS pin
+remains deasserted and no internal operation is in progress. The Deep Power-Down command lets the device be
+put into an even lower-power consumption state, called the Deep Power-Down mode.
+
+When the device is in the Deep Power-Down mode, all commands, including the Read Status Register command,
+are ignored, with the exception of the Resume from Deep Power-Down command. Since all commands are
+ignored, the mode can be used as an extra protection mechanism against program and erase operations.
+
+Entering the Deep Power-Down mode is done by asserting the CS pin, clocking in the opcode of B9h, and then
+deasserting the CS pin. Any additional data clocked into the device after the opcode is ignored. When the CS pin
+is deasserted, the device enters the Deep Power-Down mode.
+
+The complete opcode must be clocked in before the CS pin is deasserted, and the CS pin must be deasserted on
+an byte boundary (multiples of eight bits); otherwise, the device aborts the operation and returns to the Standby
+Mode once the CS pin is deasserted. Also, the device defaults to the Standby Mode after a power-cycle.
+
+The Deep Power-Down command is ignored if an internally self-timed operation, such as a program or erase
+cycle, is in progress. The Deep Power-Down command must be reissued after the internally self-timed operation
+has been completed in order for the device to enter the Deep Power-Down mode.
+
+
+                 CS
+                                                                                tEDPD
+
+
+                                       Mode 3     0  1  2  3  4  5  6  7
+                SCK    Mode 0
+
+
+                                         OPCODE
+
+                          SI               1  0  1  1  1  0  0  1
+                                                 MSB
+
+
+
+                                                High-Impedance
+                SO
+
+
+                                                            Active Current
+
+                         ICC
+
+
+                                            Standby Mode Current
+                                                           Deep Power-Down Mode Current
+
+                                         Figure 39. Deep Power-Down
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 47
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 48 ===
+AT25SF041B Datasheet
+
+
+12.6  Resume from Deep Power-Down (ABh)
+To exit the Deep Power-Down mode and resume normal device operation, the Resume from Deep Power-Down
+command must be issued. The Resume from Deep Power-Down command is the only command that the device
+recognizes while in the Deep Power-Down mode.
+
+To resume from the Deep Power-Down mode, the CS pin must be asserted first, and the opcode of ABh must be
+clocked into the device. Any additional data clocked into the device after the opcode is ignored. When the CS pin
+is deasserted, the device exits the Deep Power-Down mode and returns to the Standby Mode. After the device
+has returned to the Standby Mode, normal command operations, such as Read Array, can be resumed.
+
+If the complete opcode is not clocked in before the CS pin is deasserted, or if the CS pin is not deasserted on an
+byte boundary (multiples of eight bits), the device aborts the operation and returns to the Deep Power-Down
+mode.
+
+
+                 CS
+                                                                              tRDPD
+
+
+                                       Mode 3     0  1  2  3  4  5  6  7
+                SCK    Mode 0
+
+
+                                         OPCODE
+
+                          SI               1  0  1  0  1  0  1  1
+                                                 MSB
+
+
+
+                                                High-Impedance
+                SO
+
+
+                                                            Active Current
+
+                         ICC
+
+
+                                                                            Standby Mode Current
+                                      Deep Power-Down Mode Current
+
+                                   Figure 40. Resume from Deep Power-Down
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 48
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 49 ===
+AT25SF041B Datasheet
+
+
+12.6.1 Resume from Deep Power-Down and Read Device ID (ABh)
+The Resume from Deep Power-Down command also can be used to read the Device ID.When used to release the
+device from the Power-Down state and obtain the Device ID, the CS pin must first be asserted and opcode ABh
+must be clocked into the device, followed by three dummy bytes. The Device ID bits are then shifted out on the
+falling edge of SCK with the MSB first, as shown in Figure 41. This command only outputs a single byte Device ID.
+The Device ID value for the AT25SF041B is listed in Table 16 on page 43.
+
+After the last bit (0) of the Device ID has been clocked out, the sequence repeats itself, starting again with bit 7, as
+long as the CS pin remains asserted and the SCK pin is being pulsed. After CS is deasserted, it must remain high
+until new commands can be received.
+
+The same command can be used to read the device ID when not in power-down mode. In that case, CS does not
+have to remain high remain after it is deasserted.
+
+
+         CS
+
+
+
+                        Mode 3     0  1  2  3  4  5  6  7                     29 30 31 32 33 34 35 36  37 38 39
+        SCK    Mode 0
+
+
+                              OPCODE            3 DUMMY BYTES
+                                                                                                                            tRDPO
+              SI               1  0  1  0  1  0  1  1  X  X            X  X  X
+                                 MSB
+
+
+                                                                            DEVICE ID
+                                 High-Impedance
+        SO                                                      D  D  D  D  D  D  D  D
+                                                                                        MSB
+
+                                          Active Current
+
+             ICC
+
+                         Deep Power-Down Mode Current                                               Standby Mode Current
+
+                      Figure 41. Resume from Deep Power-Down and Read Device ID Timing
+
+12.7  Hold Function
+The HOLD pin pauses the serial communication with the device without having to stop or reset the clock
+sequence. This mode does not affect internally self-timed operations, such as a program or erase cycle. Thus, if
+an erase cycle is in progress, asserting the HOLD pin does not pause the operation, and the erase cycle
+continues until it is finished.
+
+If the QE bit value in the Status Register has been set to 1, the HOLD pin does not function as a control pin. The
+HOLD pin functions as an output for Quad-Output Read and input/output for Quad-I/O Read.
+
+The Hold mode can only be entered while the CS pin is asserted. This mode is activated by asserting the HOLD
+pin during the SCK low pulse. If the HOLD pin is asserted during the SCK high pulse, the Hold mode is not started
+until the beginning of the next SCK low pulse. The device remains in this mode as long as the HOLD pin and CS
+pin are asserted.
+
+While in the Hold mode, the SO pin is in a high-impedance state. Also, both the SI pin and the SCK pin are
+ignored. The WP pin, however, can be asserted or deasserted while in the Hold mode.
+
+To end the Hold mode and resume serial communication, the HOLD pin must be deasserted during the SCK low
+pulse. If the HOLD pin is deasserted during the SCK high pulse, the Hold mode does not end until the beginning of
+the next SCK low pulse.
+
+If the CS pin is deasserted while the HOLD pin is asserted, any operations that have been started are aborted,
+and the device resets the WEL bit in the Status Register to 0.
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 49
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 50 ===
+AT25SF041B Datasheet
+
+13.  Electrical Specifications
+
+13.1  Absolute Maximum Ratings
+
+  Temperature under Bias . . . . . . . . . . . -55 °C to +125 °C              *Notice: Stresses beyond those listed here can cause
+                                                              permanent damage to the device. This is a stress  Storage Temperature. . . . . . . . . . . . . . -65 °C to +150 °C
+                                                                               rating only; functional operation of the device at these
+  All Input Voltages (including NC Pins)                                  or any other conditions beyond those indicated in the
+  with Respect to Ground. . . . . . . . . . . . . .-0.5 V to +4.0 V             operational sections of this specification is not
+                                                                            implied. Exposure to absolute maximum rating
+  All Output Voltages                                                    conditions for extended periods can affect device
+  with Respect to Ground. . . . . . . . . .-0.6 V to VCC + 0.5 V                  reliability.
+
+13.2 DC and AC Operating Range
+
+                               Parameter                              Value
+
+                       Operating Temperature (Case)                      -40 °C to 85 °C
+                  VCC Power Supply                           2.7 V to 3.6 V or 2.5 V to 3.6 V
+
+13.3 DC Characteristics
+
+                                                                                        2.5 V to 3.6 V
+ Symbol           Parameter                   Condition                                                 Units
+                                                                 Min       Typ 1      Max
+                                      CS, HOLD, WP = VIH   IDPD   Deep Power-Down Current                                                        1.2         11        µA                                                         All inputs at CMOS levels
+                                      CS, HOLD, WP = VIH    ISB    Standby Current                                                              13.3        30        µA                                                         All inputs at CMOS levels
+                                                                            f = 20 MHz; IOUT = 0                             3.3          4.7      mA
+            Active Current, Read (03h, 0Bh)
+    ICC1                                                               f = 50 MHz; IOUT = 0                             3.8          5.4      mA           Operation
+                                                                            f = 85 MHz; IOUT = 0                             4.5          6.5      mA
+                                                                            f = 50 MHz; IOUT = 0                             4.8          6.7      mA
+            Active Current,(3Bh, BBh
+    ICC2                                                               f = 85 MHz and 108 MHz;         Read Operation (Dual)                                                            6.2          8.8      mA
+                                           IOUT = 0
+                                                                            f = 50 MHz; IOUT = 0                             5.7          8.2      mA
+            Active Current,(6Bh, EBh
+    ICC3                                                               f = 85 MHz and 108 MHz;         Read Operation (Quad)                                                           7.6        12      mA
+                                           IOUT = 0
+
+            Active Current,
+    ICC4                         CS = VCC                                   11        16      mA          Program Operation
+
+            Active Current,
+    ICC5                         CS = VCC                                 7         12      mA           Erase Operation
+       ILI     Input Load Current                   All inputs at CMOS levels                               ±2        µA
+    ILO    Output Leakage Current             All inputs at CMOS levels                               ±2        µA
+     VIL     Input Low Voltage                                                       -0.5              VCC x 0.3     V
+    VIH     Input High Voltage                                     VCC x 0.7            VCC + 0.4     V
+   VOL    Output Low Voltage               IOL = 100 µA                                                 0.4        V
+   VOH    Output High Voltage             IOH = -100 µA               VCC - 0.2                       V
+
+    1. Typical values measured at 3.0 V, 25 °C.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 50
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 51 ===
+AT25SF041B Datasheet
+
+
+13.4 AC Characteristics - Maximum Clock Frequencies
+
+                                                                                                2.5 V to 3.6 V
+  Symbol                              Parameter                                                          Units
+                                                                          Min    Typ   Max
+     fCLK    Maximum Clock Frequency for all opcodes except 03h, 0Bh, 3Bh, and 6Bh                    108    MHz
+     fCLK1    Maximum Clock Frequency for opcodes 0Bh, 3Bh, and 6Bh                                85     MHz
+     fCLK2    Maximum Clock Frequency for 03h opcode                                             55     MHz
+
+13.5 AC Characteristics - All Other Parameters
+
+                                                                                             2.5 V to 3.6 V
+  Symbol 1                          Parameter                                                             Units
+                                                                     Min      Typ     Max
+     tCLKH     Clock High Time                                               4                             ns
+     tCLKL     Clock Low Time                                               4                             ns
+     tCLKR     Clock Rise Time, Peak-to-Peak (Slew Rate)                             0.1                            V/ns
+     tCLKF     Clock Fall Time, Peak-to-Peak (Slew Rate)                              0.1                            V/ns
+     tCSH    CS High Time                                                20                            ns
+     tCSLS    CS Low Setup Time (relative to Clock)                              5                             ns
+     tCSLH    CS Low Hold Time (relative to Clock)                               5                             ns
+    tCSHS   CS High Setup Time (relative to Clock)                             5                             ns
+    tCSHH   CS High Hold Time (relative to Clock)                              5                             ns
+      tDS      Data In Setup Time                                             2                             ns
+      tDH      Data In Hold Time                                              2                             ns
+      tDIS      Output Disable Time                                                               6        ns
+       tV      Output Valid Time                                                                             7.5        ns
+     tOH      Output Hold Time                                              0                             ns
+     tHLS    HOLD Low Setup Time (relative to Clock)                           5                             ns
+     tHLH    HOLD Low Hold Time (relative to Clock)                            5                             ns
+     tHHS    HOLD High Setup Time (relative to Clock)                           5                             ns
+     tHHH    HOLD High Hold Time (relative to Clock)                            5                             ns
+     tHLQZ    HOLD Low to Output High-Z                                                         6        ns
+    tHHQZ   HOLD High to Output High-Z                                                        6        ns
+     tRES1    CS High to Standby Mode Without Electronic Signature Read                              20        µs
+     tRES2    CS High to Standby Mode With Electronic Signature Read                                20        µs
+     tSUS    CS High to Next Command After Suspend                                             20        µs
+     tWPS      Write Protect Setup Time                                       20                            ns
+    tWPH      Write Protect Hold Time                                        100                            ns
+    tEDPD   CS High to Deep Power-Down                                                      20        µs
+    tRDPD   CS High to Standby Mode                                                          20        µs
+    tRDPO    Resume Deep Power-Down, CS High to ID                                            20        µs
+
+    1. Not 100% tested. Value guaranteed by design and characterization.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 51
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 52 ===
+AT25SF041B Datasheet
+
+
+13.6  Program and Erase Characteristics
+
+                                                                                           2.5 V to 3.6 V
+ Symbol                 Parameter                      Condition                                         Units
+                                                                    Min      Typ 1     Max 2
+    tPP   Page Program Time (256 Bytes)                                                       0.4        2       ms
+   tBP1   Byte Program Time (First Byte)                                               30        50        µs
+   tBP24   Additional Byte Program Time (After First Byte)                                        1.5         7.6        µs
+                                                       4 kbytes                   60       200
+  tBLKE   Block Erase Time                               32 kbytes                  120       300      ms
+                                                      64 kbytes                  200       400
+ tCHPE 3  Chip Erase Time                                                                     1.5        3         sec
+  tWRSR   Write Status Register Time                                                   5        30       ms
+
+    1. Typical values measured at 3.0 V, 25 °C.
+    2. Unless specified otherwise, maximum is worst-case after 100k cycles at cycling VCC.
+    3. Max spec based on limited endurance cycle.
+    4. The time to program N bytes can be calculated as follows: tBP1 + (N-1) * tBP2.
+
+13.7  Power-Up Conditions
+
+  Symbol                                   Parameter                                 Min    Max    Units
+    tVSL     Minimum VCC to Chip Select Low Time                                           70              µs
+
+
+
+                             VCC
+
+                    VCC max
+
+
+                                  Chip selection is not allowed
+
+
+
+
+                    VCC min
+
+                                                   tVSL         Device is fully accessible
+
+
+
+
+
+                                                                  Time
+
+                                    Figure 42. Power-Up Timing and Voltage
+
+13.8  Input Test Waveforms and Measurement Levels
+
+                    AC     0.9VCC               AC
+                     DRIVING                      VCC/2  MEASUREMENT
+                    LEVELS                       LEVEL                                    0.1VCC
+
+                                 tR, tF < 2 ns (10% to 90%)
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 52
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 53 ===
+AT25SF041B Datasheet
+
+
+
+
+13.9  Output Test Load
+
+
+                                            Device
+                                         Under
+                                               Test
+
+                                                        30pF
+
+
+
+
+
+14. AC Waveforms
+
+
+                                                                                          tCSH
+
+      CS
+
+                      tCSLS                                         tCSLH                                tCSHH
+                                       tCLKH                    tCLKL                      tCSHS
+     SCK
+
+                           tDS            tDH
+
+          SI               MSB                                    LSB                             MSB
+
+
+
+
+                        High-Impedance
+      SO
+
+                                         Figure 43. Serial Input Timing
+
+
+
+
+      CS
+
+                                    tCLKH        tCLKL  tDIS
+
+    SCK
+
+
+
+          SI
+
+                     tOH
+           tV          tV
+     SO
+
+                                        Figure 44. Serial Output Timing
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 53
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 54 ===
+AT25SF041B Datasheet
+
+
+
+     CS
+
+                       tWPS                                        tWPH
+
+    WP
+
+
+
+    SCK
+
+
+
+        SI                     0             0             0             X                              MSB
+
+                               MSB OF                                         LSB OF                                 MSB OF
+                            WRITE STATUS REGISTER                           WRITE STATUS REGISTER                           NEXT OPCODE
+                               OPCODE                                        DATA BYTE
+
+                     High-Impedance
+     SO
+
+
+                     Figure 45. WP Timing for Write Status Register Command When BPL = 1
+
+
+
+      CS
+
+
+
+      SCK
+
+                                       tHHH                    tHLS
+                                                                       tHLH                  tHHS
+    HOLD
+
+
+
+          SI
+
+
+
+
+                        High-Impedance
+      SO
+
+                                     Figure 46. HOLD Timing – Serial Input
+
+
+
+       CS
+
+
+
+      SCK
+
+                           tHHH                    tHLS
+                                                                       tHLH                  tHHS
+     HOLD
+
+
+
+           SI
+
+                                    tHLQZ                                 tHHQX
+
+      SO
+
+
+                                    Figure 47. HOLD Timing – Serial Output
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 54
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 55 ===
+AT25SF041B Datasheet
+
+15. Ordering Information
+
+            AT 25SF 041 B - S H B - T
+
+                                                                             Shipping Carrier
+         Designator                                                          T = Tape and Reel
+                                                                      B = Bulk (tubes)
+
+                                                                            Operating Voltage     Product Family
+                                                                      B = 2.7 V - 3.6 V
+                                                                 D = 2.5 V - 3.6 V
+     Device Density                                                       Device Grade
+            041 = 4 Mbit                                                H = Green NiPdAu lead frame
+
+                                                                   Package Options
+        Generation                                                                      SS = 8-lead, SOP 150-mil
+                                                                      S = 8-lead, SOP 208-mil
+                                                              MA = 8-pad 2 x 3 DFN
+                                                        M = 8-pad 5 x 6 DFN
+                                                              DWF = Die Wafer Form
+
+
+
+
+
+                                                                         Voltage
+     Ordering Code1                    Package                                Max. Freq.   Operation Range
+                                                             Range
+
+ AT25SF041B-SSHB-B
+                                                                              2.7 V – 3.6 V                              8-lead, 150-mil Narrow, Plastic Gull Wing Small
+ AT25SF041B-SSHB-T
+                             Outline Package (JEDEC SOIC)
+ AT25SF041B-SSHD-T
+                                                                              2.5 V – 3.6 V
+ AT25SF041B-SHD-B
+
+ AT25SF041B-SHB-B
+                                                                              2.7 V – 3.6 V                              8-lead, 208-mil Wide, Plastic Gull Wing Small
+ AT25SF041B-SHB-T
+                             Outline Package (EIAJ SOIC)
+ AT25SF041B-SHD-B
+                                                                              2.5 V – 3.6 V
+ AT25SF041B-SHD-T                                                                                                        Industrial
+                                                                               108 MHz
+                                                                                                                 (-40 °C to +85 °C)
+                          8-pad (2 x 3 x 0.6 mm body), Thermally
+ AT25SF041B-MAHB-T
+                       Enhanced Plastic Dual Flat No-lead (DFN)
+                                                                              2.7 V – 3.6 V
+                          8-pad (5 x 6 x 0.6 mm), Thermally Enhanced
+ AT25SF041B-MHB-T
+                               Plastic Dual Flat No-lead (DFN)
+
+                          8-pad (2 x 3 x 0.6 mm body), Thermally
+ AT25SF041B-MAHD-T
+                       Enhanced Plastic Dual Flat No-lead (DFN)
+
+                          8-pad (5 x 6 x 0.6 mm), Thermally Enhanced      2.5 V – 3.6 V
+ AT25SF041B-MHD-T
+                               Plastic Dual Flat No-lead (DFN)
+
+ AT25SF041B-DWF2       Die Wafer Form
+
+
+   1 The shipping carrier option code is not marked on the devices.
+   2 Contact Renesas Electronics for detailed information.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 55
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 56 ===
+AT25SF041B Datasheet
+
+
+15.1  8-Lead, 150-mil Narrow JEDEC SOIC
+
+
+
+
+                                       C
+
+
+
+
+                                         1
+
+
+
+
+
+                                   E                                                        E1
+
+
+
+
+
+                                   N                              L
+
+
+                                                 Ø
+         TOP VIEW
+                                 END VIEW
+
+        e                    b
+                             A                 COMMON DIMENSIONS
+                                                                                          (Unit of Measure = mm)
+
+                                               SYMBOL  MIN   NOM  MAX  NOTE
+                                 A1
+                                                    A      1.35    1.60    1.75
+
+                                                        A1     0.10    0.18    0.25
+
+                                                              b      0.31    0.43    0.51
+
+                                                C      0.17    0.22    0.25
+
+                                                D      4.80    4.83    5.05
+                D
+                                                        E1     3.81    3.90    3.99
+
+                                                    E      5.79    6.00    6.20
+           SIDE VIEW                             e            1.27 BSC
+
+      Notes:  This drawing is for general information only.                L      0.40    0.60    1.27
+             Refer to JEDEC Drawing MS-012, Variation AA         Ø       0°     3.75     8°
+                for proper dimensions, tolerances, datums, etc.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 56
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 57 ===
+AT25SF041B Datasheet
+
+
+15.2  8-Lead, 208-mil Wide EIAJ SOIC
+
+
+
+
+                                                        C
+
+
+
+
+
+                                                                                    1
+
+
+
+
+
+                                              E                    E1
+
+
+
+
+
+                                                                    L
+                                                                 N
+
+                TOP VIEW                           T
+
+                                 END VIEW
+
+                           e                          b                  COMMON DIMENSIONS
+                                           A                                    (Unit of Measure = mm)
+
+                                                          SYMBOL   MIN   NOM   MAX   NOTE
+                                                     A1         A        1.70     1.95     2.16
+
+                                                                      A1       0.05     0.15     0.25
+
+                                                                             b        0.35     0.42     0.48     4
+
+                                                           C        0.15     0.20     0.35     4
+
+                                                           D        5.13     5.28     5.38
+                               D
+                                                                y           E1       5.18     5.23     5.40     2
+
+                                                                E        7.70     7.90     8.26
+
+                                                                             L        0.50     0.65     0.85
+                   SIDE VIEW                                                                                      y    —    —       0.10     5
+
+                                                                                  T         0°   —       8°
+
+                                                                             e              1.27 BSC            3
+
+   Notes: 1. This drawing is for general information only; refer to EIAJ Drawing EDR-7320 for additional information.
+           2. Mismatch of the upper and lower dies and resin burrs aren't included.
+           3. Determines the true geometric position.
+           4. Values b,C apply to plated terminal. The standard thickness of the plating layer shall measure between 0.007 to .021 mm.
+           5. y = coplanarity spec.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 57
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 58 ===
+AT25SF041B Datasheet
+
+
+15.3  8-Pad, 2 x 3 x 0.6 DFN
+
+
+
+                      E
+
+
+
+
+
+                        Pin 1 ID
+
+       D                                                            SIDE VIEW
+
+
+
+
+
+                                                                                     A3
+                  TOP VIEW                                                                                     A1
+
+                                                                     A
+
+
+
+                                                                                       0.15 mm                       COMMON DIMENSIONS
+                                                                                                                      (Unit of Measure = mm)
+                                                                                                            0.15 mm
+
+                                   (C 0.15 x 45°)                              SYMBOL    MIN    NOM    MAX
+
+                                                                       A        0.50      0.55      0.60
+                    E2                                                  A1       0.00      0.02      0.05
+
+             8                                       1                            A3              0.150 REF
+
+                                                                                      b        0.20      0.25      0.30
+
+                                                                  D                2.00 BSC
+             7                                       2
+                   D2                                                D2       1.55      1.60      1.65
+                                                   e
+                                                                       E                3.00 BSC
+             6                                       3                                e                0.50 BSC
+
+                                                                             E2       0.15      0.20      0.25
+
+             5                                       4                          K        0.20
+
+                                                                                     L        0.40      0.45      0.50
+                                                  b
+             L               K
+
+                BOTTOM VIEW
+
+
+
+
+
+                                                Notes: 1. This package conforms to JEDEC reference MO-229, Saw Singulation.
+                                                               2. The terminal #1 ID is a laser-marked feature.
+                                                               3. The exposed thermal pad is not electrically connected.
+                                                               4. It is recommended that the exposed thermal pad be tied to system ground to minimize
+                                                           the possibility of EMI related issues. It is also recommended for mechanical stability.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 58
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 59 ===
+AT25SF041B Datasheet
+
+
+15.4  8-Pad, 5 x 6 DFN
+
+
+
+
+
+                    E
+                                                C
+
+
+
+
+                      Pin 1 ID
+
+      D                                                 SIDE VIEW
+
+
+                                                                                             y
+
+
+
+
+
+                 TOP VIEW
+                                                       A1
+                                            A
+
+
+         K           E2
+
+                                       0.45           Option A
+            8                                     1                 Pin #1
+                                      Pin #1 Notch                               Chamfer          COMMON DIMENSIONS
+                                          (0.20 R)                                  (C 0.35)                    (Unit of Measure = mm)
+                                       (Option B)
+            7                                     2                  SYMBOL   MIN   NOM   MAX   NOTE
+                                                                A       0.45      0.55     0.60
+      D2                                 e
+                                                                      A1      0.00      0.02     0.05
+            6                                     3
+                                                                             b       0.35      0.40     0.48
+
+                                                            C             0.152 REF
+
+            5                                     4                    D       4.90      5.00     5.10
+
+                                                                   D2      3.80      4.00     4.20
+                                          b
+                                                                E       5.90      6.00     6.10
+       L           BOTTOM VIEW                                   E2      3.20      3.40     3.60
+
+                                                                             e                 1.27
+
+                                                                             L       0.50      0.60     0.75
+
+                                                                                      y       0.00      –       0.08
+
+                                                                K       0.20      –       –
+
+
+
+                                                Notes: 1. This package conforms to JEDEC reference MO-229, Saw Singulation.
+                                                              2. The terminal #1 ID is a laser-marked feature.
+                                                              3. The exposed thermal pad is not electrically connected.
+                                                              4. It is recommended that the exposed thermal pad be tied to system ground to minimize
+                                                          the possibility of EMI related issues. It is also recommended for mechanical stability.
+
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 59
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 60 ===
+AT25SF041B Datasheet
+
+16. Revision History
+
+
+   Revision Number        Date                                        Description
+
+        A               1/2020         Initial release of AT25SF041B data sheet.
+
+                                      Replaced numerous drawings for legibility and consistency (no content alterations).
+                                        Entered characterized AC and DC numbers.
+                                   Added ordering information and package designations for part that supports 2.5 V to
+        B               5/2020
+                                           3.6 V.
+                                   Changed document designation from Advanced to Preliminary.
+                                   Added timing diagrams for opcodes 04h, 06h, 75h, 7Ah, and 60h/C7h.
+
+        C               6/2020       Correction to Table 9.2.
+
+                                      Replaced sentence in section 10.2:
+                                               “At some point before the erase cycle completes, the RDY/BSY bit in the Status
+                                           Register is reset to the logical “0” state.”
+                                             with
+                                                 “After the erase cycle completes, the RDY/BSY bit in the Status Register is reset to the
+        D               8/2020
+                                                  logical “0” state.”
+                                   Added 8-pad Ultra-Thin UDFN(5 x 6 x 0.6 mm) to Features List on front page.
+                                   Added ordering info and package info for UDFN (5 x 6 x 0.6 mm) to figure and tables in
+                                          Section 15.
+                                   Added package drawing for UDFN (5 x 6 x 0.6 mm) to Section 16.
+
+                                     Updated AC and DC Characteristics numbers.
+        E               3/2021
+                                 Removed “Preliminary” from title page.
+
+                                   Added tolerances to two rows in Section 16.3 table.
+         F               5/2021
+                                          Applied new template to document.
+
+       G               8/2021      Updated UDFN package drawing in Section 16.3
+
+                                       Revised UDFN package drawing in Section 16.3.
+                                          Applied new corporate template.
+                                   Added physical block size information.
+                                   Added the following text in Section 8.5: “If a read operation is attempted to a physical        H               06/2022
+                                           block that includes a suspended area, the device might provide unreliable data. (For
+                                   more information about physical blocks and for the techniques to ensure high data
+                                                      integrity, see Application Note AN-500.)
+                                   Changed the description of WP and HOLD in Table 1.
+
+                                   Changed text in Feature List and Section 1 to conform to new SF device data sheets.
+                                       Reorganized Section 15.
+                                        Relocated physical block information to Section 4.
+                    I               02/2024
+                                   Changed all instance of WIP to RDY/BSY.
+                                  Opcode 75h wording updated. See application note AN-500 for operational guidance.
+                                     Updated the 105-mil and 208-mil PODs in Sections 16.1 and 16.2, respectively.
+           J               04/2024     Changed the typ and max values the tBP2 in Section 13.6.
+                                   Changed ‘Sector’ to ‘Block.’
+                                   Changed ‘UDFN’ to ‘DFN.’
+                                         Corrected pin symbols in various figures. Removed I/O0-3 from SPI figures and SI/SO
+                                        from Dual or Quad operations.
+                                         Corrected VIL minimum value in section 13.3 ‘DC Characteristics.’
+        K               09/2024
+                                     Updated section 13.6 ‘Program and Erase Characteristics.’
+                                     Updated Figure 42 ‘Power-Up Timing and Voltage.’
+                                   Added notes to ‘8-Pad, 5 x 6 DFN’ and ‘8-Pad, 2 x 3 x 0.6 DFN.’
+                                     Updated ‘8-Lead, 208-mil Wide EIAJ SOIC’ POD.
+                                   Combined Ordering Information and Packaging Information sections.
+
+
+
+
+DS-AT25SF041B-190  Rev. K                                                        Page 60
+Sep 19, 2024                                           © 2024 Renesas Electronics
+
+=== PDF PAGE 61 ===
+IMPORTANT NOTICE AND DISCLAIMER
+
+ RENESAS ELECTRONICS CORPORATION AND ITS SUBSIDIARIES (“RENESAS”) PROVIDES TECHNICAL
+ SPECIFICATIONS AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING
+ REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND
+ OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED,
+ INCLUDING, WITHOUT LIMITATION, ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+ PARTICULAR PURPOSE, OR NON-INFRINGEMENT OF THIRD-PARTY INTELLECTUAL PROPERTY RIGHTS.
+ These resources are intended for developers who are designing with Renesas products. You are solely responsible for (1)
+ selecting the appropriate products for your application, (2) designing, validating, and testing your application, and (3)
+ ensuring your application meets applicable standards, and any other safety, security, or other requirements. These
+ resources are subject to change without notice. Renesas grants you permission to use these resources only to develop an
+ application that uses Renesas products. Other reproduction or use of these resources is strictly prohibited. No license is
+ granted to any other Renesas intellectual property or to any third-party intellectual property. Renesas disclaims
+ responsibility for, and you will fully indemnify Renesas and its representatives against, any claims, damages, costs, losses,
+ or liabilities arising from your use of these resources. Renesas' products are provided only subject to Renesas' Terms and
+ Conditions of Sale or other applicable terms agreed to in writing. No use of any Renesas resources expands or otherwise
+ alters any applicable warranties or warranty disclaimers for these products.
+
+
+
+
+
+                                                                                          (Disclaimer Rev.1.01 Jan 2024)
+
+
+
+Corporate Headquarters                      Contact Information
+TOYOSU FORESIA, 3-2-24 Toyosu,                            For further information on a product, technology, the most
+Koto-ku, Tokyo 135-0061, Japan                                  up-to-date version of a document, or your nearest sales
+www.renesas.com                                                         office, please visit www.renesas.com/contact-us/.
+
+Trademarks
+Renesas and the Renesas logo are trademarks of Renesas
+Electronics Corporation. All trademarks and registered
+trademarks are the property of their respective owners.
+
+
+
+
+
+                                        © 2024 Renesas Electronics Corporation. All rights reserved.

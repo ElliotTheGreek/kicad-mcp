@@ -1,0 +1,1257 @@
+
+=== TNPW0402 PDF PAGE 1 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+          High Stability Thin Film Flat Chip Resistors
+
+                                      FEATURES
+                                                           • Rated dissipation P70 up to 0.52 W for size
+                                                       1206
+
+                                                           • AEC-Q200 qualified
+
+                                                           • Products are PFAS free
+
+                                                           • Permissible film temperature up to 175 °C
+
+                                                           • Superior temperature cycling robustness
+
+                                                           • Excellent   overall   stability   at   different
+                                                               environmental conditions
+
+                                                           • Superior moisture resistivity, |ΔR/R| < 0.1 % (85 °C; 85 %
+                                                      RH; 1000 h)
+LINKS TO ADDITIONAL RESOURCES                  • Superior   sulfur   resistance   verified  according   to
+                                             ASTM B 809 and ANSI/EIA-977
+  3D 3D                                                     • Material  categorization:  for  definitions  of compliance
+  3D Models      Product Page      Infographics     Order Samples                     please see www.vishay.com/doc?99912
+
+                                         APPLICATIONS
+Vishay Automotive Grade TNPW e3  thin  film  flat chip
+                                                           • Automotive
+resistors are the perfect choice for most fields of modern
+electronics where highest reliability and stability is of major      • Industrial equipment with enhanced requirements
+concern. Typical applications include automotive, industrial,      • Test and measuring equipment
+test and measuring equipment, and medical equipment.                                                           • Medical equipment
+
+
+ TECHNICAL SPECIFICATIONS
+
+ DESCRIPTION               TNPW0201 e3  TNPW0402 e3 TNPW0603 e3 TNPW0805 E3 TNPW1206 e3  TNPW1210 e3
+
+  Imperial size                       0201           0402          0603         0805         1206          1210
+
+  Metric size code                RR0603M      RR1005M     RR1608M     RR2012M     RR3216M     RR3225M
+
+  Resistance range                22 Ω to 40 kΩ   10 Ω to 100 kΩ  1 Ω to 332 kΩ   1 Ω to 1 MΩ    1 Ω to 2 MΩ  10 Ω to 3.01 MΩ
+  Resistance tolerance (1)         ± 0.5 %; ± 0.1 %                        ± 1 %; ± 0.5 %; ± 0.1 %
+  Temperature coefficient (1)         ± 25 ppm/K                ± 50 ppm/K; ± 25 ppm/K; ± 15 ppm/K; ± 10 ppm/K
+  Rated dissipation, P70 (2)              0.075 W         0.130 W        0.210 W       0.260 W       0.520 W        0.520 W
+  Rated dissipation, P                   0.25 W          0.33 W          0.5 W         0.75 W         1 W           1.25 W
+  at terminal part temperature, ϑt (3)                                        105 °C
+  Operating voltage,
+                                   25 V           75 V         100 V         150 V         200 V          200 V
+  Umax. ACRMS or DC
+  Permissible film
+                                                                     175 °C
+  temperature, ϑF max. (2)
+  Operating temperature range (4)                                          -55 °C to 175 °C
+
+  Permissible voltage against
+  ambient (insulation):
+                   1 min; Uins        50 V           75 V         100 V         200 V         300 V          300 V
+  Failure rate: FITobserved                                               ≤ 0.1 x 10-9/h
+
+Notes
+(1) Please refer to TNPU e3 - Ultra Precision Thin Film Chip Resistors for ultra precision options with resistance tolerances ≤ ± 0.1% and
+   temperature coefficients ≤ ± 10 ppm/K
+(2) Please refer to APPLICATION INFORMATION
+(3) The specified maximum terminal part temperature must not be exceeded; compliance shall be ensured by appropriate thermal management
+   and PCB design at the customer’s application level
+(4) Please refer to table MAXIMUM RESISTANCE CHANGE AT RATED DISSIPATION, see below
+
+
+
+
+
+Revision: 10-Apr-2026                                      1                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 2 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+APPLICATION INFORMATION
+When the resistor dissipates power, a temperature rise above the ambient temperature occurs, dependent on the thermal
+resistance of the assembled resistor together with the printed circuit board. The rated dissipation applies only if the permitted
+film temperature is not exceeded.
+
+Please   consider   the   application   note   “Thermal  Management   in  Surface-Mounted   Resistor   Applications”
+(www.vishay.com/doc?28844) for information on the general nature of thermal resistance.
+
+These resistors do not feature a limited lifetime when operated within the permissible limits. However, resistance value drift
+increasing over operating time may result in exceeding a limit acceptable to the specific application, thereby establishing a
+functional lifetime.
+
+
+ MAXIMUM RESISTANCE CHANGE AT RATED DISSIPATION
+
+ OPERATION MODE                                       GENERAL       POWER       ADVANCED
+
+                                         TNPW0201 e3        0.050 W            0.075 W                   -
+
+                                         TNPW0402 e3        0.070 W            0.105 W            0.130 W
+
+                                         TNPW0603 e3        0.110 W            0.170 W            0.210 W
+  Rated dissipation, P70
+                                         TNPW0805 e3        0.140 W            0.220 W            0.260 W
+
+                                         TNPW1206 e3        0.270 W            0.420 W            0.520 W
+
+                                         TNPW1210 e3        0.330 W            0.500 W            0.520 W
+
+  Operating temperature range                                           -55 °C to 125 °C    -55 °C to 155 °C    -55 °C to 175 °C
+  Permissible film temperature, ϑF max.                                     125 °C            155 °C            175 °C
+                                         TNPW0201 e3                      22 Ω to 40 kΩ
+
+                                         TNPW0402 e3                     10 Ω to 100 kΩ
+
+                                         TNPW0603 e3                      1 Ω to 332 kΩ
+
+                                         TNPW0805 e3                       1 Ω to 1 MΩ
+  Max. resistance change at P70 for resistance range,                                         TNPW1206 e3                       1 Ω to 2 MΩ
+  |ΔR/R| after:
+                                         TNPW1210 e3                     1 Ω to 3.01 MΩ
+
+                                                       1000 h       ≤ 0.05 %          ≤ 0.10 %          ≤ 0.20 %
+
+                                                       8000 h       ≤ 0.10 %          ≤ 0.20 %                   -
+
+                                                    225 000 h       ≤ 0.30 %          ≤ 0.60 %                   -
+
+Note
+•  The presented operation modes do not refer to different types of resistors, but actually show examples of different loads, that lead
+   to different film temperatures and different achievable load-life stability (drift) of the resistance value. A suitable low thermal resistance of
+   the circuit board assembly must be safeguarded in order to maintain the film temperature of the resistors within the specified limits.
+   Please consider the application note “Thermal Management in Surface-Mounted Resistor Applications” (www.vishay.com/doc?28844) for
+   information on the general nature of thermal resistance
+
+
+
+
+
+Revision: 10-Apr-2026                                      2                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 3 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+ TEMPERATURE COEFFICIENT AND RESISTANCE RANGE
+ TYPE / SIZE                TCR            TOLERANCE          RESISTANCE            E-SERIES
+                                                  ± 0.5 %              22 Ω to 40 kΩ
+ TNPW0201 e3               ± 25 ppm/K                                                                  E24; E192
+                                                   ± 0.1               22 Ω to 25 kΩ
+                                                  ± 1 %                                            E24; E96
+                                                                         10 Ω to 100 kΩ
+                           ± 50 ppm/K              ± 0.5 %
+                                                                                                             E24; E192
+                                                  ± 0.1 %             47 Ω to 100 kΩ
+                                                  ± 1 %                                            E24; E96
+ TNPW0402 e3                                                           10 Ω to 100 kΩ
+                           ± 25 ppm/K              ± 0.5 %
+                                                  ± 0.1 %
+                           ± 15 ppm/K                                  47 Ω to 100 kΩ
+                                                  ± 0.1 %
+                                                                                                             E24; E192
+                           ± 10 ppm/K
+                                                 ± 0.05 %
+ TNPU0402 e3 (1)                                    ± 0.1 %             100 Ω to 100 kΩ
+                            ± 5 ppm/K
+                                                 ± 0.05 %
+                                                  ± 1 %                                            E24; E96
+                                                                          1 Ω to 332 kΩ
+                           ± 50 ppm/K              ± 0.5 %
+                                                                                                             E24; E192
+                                                  ± 0.1 %                3.5 Ω to 332 kΩ
+                                                  ± 1 %                                            E24; E96
+ TNPW0603 e3                                                            1 Ω to 332 kΩ
+                           ± 25 ppm/K              ± 0.5 %
+                                                  ± 0.1 %                3.5 Ω to 332 kΩ
+                           ± 15 ppm/K
+                                                  ± 0.1 %             47 Ω to 332 kΩ
+                           ± 10 ppm/K
+                                                 ± 0.05 %
+                                                  ± 0.1 %              24.9 Ω to 100 kΩ             E24; E192
+                            ± 5 ppm/K              ± 0.05 %
+ TNPU0603 e3 (1)                                   ± 0.02 %            100 Ω to 100 kΩ
+                                                  ± 0.1 %
+                            ± 2 ppm/K              ± 0.05 %             500 Ω to 20 kΩ
+                                                 ± 0.02 %
+                                                  ± 1 %                                            E24; E96
+                                                                           1 Ω to 1 MΩ
+                           ± 50 ppm/K              ± 0.5 %
+                                                                                                             E24; E192
+                                                  ± 0.1 %                 3.5 Ω to 1 MΩ
+                                                  ± 1 %                                            E24; E96
+ TNPW0805 e3                                                             1 Ω to 1 MΩ
+                           ± 25 ppm/K              ± 0.5 %
+                                                  ± 0.1 %
+                           ± 15 ppm/K                                          3.5 Ω to 1 MΩ
+                                                  ± 0.1 %
+                           ± 10 ppm/K
+                                                 ± 0.05 %
+                                                  ± 0.1 %             100 Ω to 332 kΩ             E24; E192
+                            ± 5 ppm/K              ± 0.05 %
+ TNPU0805 e3 (1)                                   ± 0.02 %            100 Ω to 200 kΩ
+                                                  ± 0.1 %
+                            ± 2 ppm/K              ± 0.05 %             500 Ω to 20 kΩ
+                                                 ± 0.02 %
+                                                  ± 1 %                                            E24; E96
+                                                                           1 Ω to 2 MΩ
+                           ± 50 ppm/K              ± 0.5 %
+                                                                                                             E24; E192
+                                                  ± 0.1 %                 3.5 Ω to 2 MΩ
+                                                  ± 1 %                                            E24; E96
+ TNPW1206 e3                                                             1 Ω to 2 MΩ
+                           ± 25 ppm/K              ± 0.5 %
+                                                  ± 0.1 %                 3.5 Ω to 2 MΩ
+                           ± 15 ppm/K
+                                                  ± 0.1 %              47 Ω to 2 MΩ
+                           ± 10 ppm/K
+                                                 ± 0.05 %
+                                                  ± 0.1 %             100 Ω to 511 kΩ             E24; E192
+                            ± 5 ppm/K              ± 0.05 %
+ TNPU1206 e3 (1)                                   ± 0.02 %            100 Ω to 200 kΩ
+                                                  ± 0.1 %
+                            ± 2 ppm/K              ± 0.05 %             500 Ω to 20 kΩ
+                                                 ± 0.02 %
+
+Revision: 10-Apr-2026                                      3                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 4 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+ TEMPERATURE COEFFICIENT AND RESISTANCE RANGE
+ TYPE / SIZE                TCR            TOLERANCE          RESISTANCE            E-SERIES
+                                                  ± 1 %                                            E24; E96
+                                                                        10 Ω to 3.01 MΩ
+                           ± 50 ppm/K              ± 0.5 %
+                                                                                                             E24; E192
+                                                  ± 0.1 %             47 Ω to 2.13 MΩ
+                                                  ± 1 %                                            E24; E96
+ TNPW1210 e3                                                           10 Ω to 3.01 MΩ
+                           ± 25 ppm/K              ± 0.5 %
+                                                  ± 0.1 %
+                                                                                                             E24; E192
+                           ± 15 ppm/K                                  47 Ω to 2.13 MΩ
+                                                  ± 0.1 %
+                           ± 10 ppm/K
+
+Note
+(5) For more information on the TNPU e3 series, please refer to www.vishay.com/ppg?28779
+
+
+ PACKAGING
+
+                                          PACKAGING                             PACKAGING
+ TYPE / SIZE           CODE    QUANTITY                      WIDTH     PITCH
+                                               STYLE                                DIMENSIONS
+
+ TNPW0201 e3           ET7 = ED     10 000
+                                                                                   2 mm      Ø 180 mm / 7"
+ TNPW0402 e3           ET7 = ED     10 000
+                                                  Paper tape according
+                                                                        8 mm
+ TNPW0603 e3                                    IEC 60286-3, Type 1a                        ET1 = EA      5000                                         4 mm      Ø 180 mm / 7"
+ TNPW0805 e3
+ TNPW1206 e3
+                       ET6 = EC (1)    20 000                                        4 mm      Ø 330 mm / 13" TNPW1210 e3
+
+Notes
+•  For more information on the TNPU e3 series, please refer to www.vishay.com/ppg?28779
+(1) 20 000 pieces packaging is available only for resistors with TCR ± 25 ppm/K and ± 50 ppm/K
+
+
+ PART NUMBER AND PRODUCT DESCRIPTION
+
+  Part Number: TNPW12061K32DEEA
+
+       T   N   P  W    1    2    0    6    1   K    3    2   D   E   E   A
+
+
+
+     TYPE / SIZE       RESISTANCE       TOLERANCE          TCR          PACKAGING         SPECIAL
+
+     TNPW0201       R = decimal       B = ± 0.1 %      H = ± 50 ppm/K         ED          Up to 2 digits
+     TNPW0402       K = thousand      D = ± 0.5 %      E = ± 25 ppm/K         EA            Blank = standard
+     TNPW0603      M = million         F = ± 1.0 %      X = ± 15 ppm/K         EC        0H = single lot date
+     TNPW0805               (4 digits)                       Y = ± 10 ppm/K       (E.. = lead (Pb)-free)         code
+     TNPW1206
+     TNPW1210
+
+
+  Product Description: TNPW1206 1K32 0.5 % T-9 ET1 e3
+
+     TNPW1206           1K32                 0.5 %                T-9              ET1                e3
+
+
+     TYPE / SIZE       RESISTANCE       TOLERANCE          TCR          PACKAGING      LEAD (Pb)-FREE
+
+     TNPW0201        54R1 = 54.1 Ω         ± 0.1 %         T-2 = ± 50 ppm/K          ET7         e3 = pure matte tin
+     TNPW0402       1K32 = 1320 Ω         ± 0.5 %         T-9 = ± 25 ppm/K         ET1            termination finish
+     TNPW0603                           ± 1.0 %        T-10 = ± 15 ppm/K         ET6
+     TNPW0805                                              T-13 = ± 10 ppm/K     (E.. = lead (Pb)-free)   BV 20545 = single
+     TNPW1206                                                                                                                              lot date code
+     TNPW1210
+
+
+Notes
+•  The product can be ordered using either the PART NUMBER or the PRODUCT DESCRIPTION
+•  For more information on the TNPU e3 series, please refer to www.vishay.com/ppg?28779
+
+
+Revision: 10-Apr-2026                                      4                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 5 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+DESCRIPTION                             MATERIALS
+Production is strictly controlled and follows an extensive set      Vishay  acknowledges  the  following  systems  for  the
+of   instructions   established   for   reproducibility.  A       regulation of hazardous substances:
+homogeneous film of special metal alloy is deposited on a      • IEC 62474, Material Declaration for Products of and for the
+high grade ceramic substrate (AI2O3) and conditioned to         Electrotechnical  Industry,  with  the  list  of  declarable
+achieve  the  desired  temperature  coefficient.  Specially                                                          (3)                                                           substances given therein
+designed inner contacts are deposited on both sides. A
+                                                           • The  Global  Automotive  Declarable  Substance  List
+special laser is used to achieve the target value by smoothly                              (4)                                                        (GADSL)
+fine trimming the  resistive  layer without damaging the
+ceramics. A further conditioning  is applied  in order to      • The REACH regulation (1907/2006/EC) and the related list
+stabilize the trimming  result. The resistor elements are         of substances with very high concern (SVHC)  (5) for its
+covered by a protective coating designed for electrical,        supply chain
+mechanical  and  climatic  protection.  The  terminations      The products do not contain any of the banned substances
+receive  a   final  pure  matte   tin  on  nickel   plating.      as  per  IEC  62474, GADSL,  or  the SVHC   list,  see
+The result of the determined production is verified by an      www.vishay.com/how/leadfree.
+extensive  testing  procedure  and   optical  inspection                                                   Hence  the  products  fully  comply  with  the  following
+performed on 100 % of the individual chip resistors. This                                                                       directives:
+includes full screening for the elimination of products with a
+                                                           • 2000/53/EC  End-of-Life  Vehicle  Directive  (ELV) andpotential risk of early life failures (feasible for R ≥ 10 Ω). Only
+                                                      Annex II (ELV II)accepted  products  are  laid  directly  into  the  tape  in
+accordance with IEC 60286-3, Type 1a (1).                     • 2011/65/EU  Restriction  of  the  Use  of  Hazardous
+                                                          Substances    Directive   (RoHS)   with   amendment
+ASSEMBLY                                             2015/863/EU
+The resistors are suitable for processing on automatic SMD      • 2012/19/EU Waste Electrical and Electronic Equipment
+assembly  systems.  They  are  suitable  for  automatic         Directive (WEEE)
+soldering using wave, reflow or vapour phase as shown in      Vishay pursues the elimination of conflict minerals from its
+IEC 61760-1 (1). The  encapsulation  is  resistant  to  all      supply  chain,  see  the  Conflict  Minerals  Policy  at
+cleaning  solvents commonly  used  in  the  electronics      www.vishay.com/doc?49037.
+industry, including alcohols, esters and aqueous solutions.
+The suitability of conformal coatings, potting compounds    RELATED PRODUCTS
+and  their processes,   if  applied,  shall be  qualified by      The TNPW with SnPb termination plating is designed for
+appropriate means to ensure the long-term stability of the      those applications, where lead bearing terminations are
+whole system (2).                                            mandatory. For ordering TNPW with SnPb terminations
+The resistors are RoHS-compliant, the pure matte tin plating      please  refer  to  latest  edition  of  datasheet TNPW
+provides   compatibility   with   lead    (Pb)-free   and      (www.vishay.com/doc?31006).
+lead-containing  soldering  processes.   Solderability   is     TNPU e3 ultra precision thin film flat chip resistors combine
+specified for 2 years after production or requalification. The       the proven reliability of TNPW e3 products with a most
+permitted storage time is 20 years. The immunity of the      advanced     level     of    precision    and     stability
+plating against tin whisker growth has been proven under      (www.vishay.com/doc?28779).
+extensive testing.
+                                              TNPS .... ESCC high-reliability thin film chip resistors are the
+                                                     premium choice for design and manufacture of equipment,
+                                                      where  matured  technology and  proven  reliability  are
+                                                                    of  utmost  importance.  They  are  regularly  used  in
+                                                        communication and research satellites and fit equally well
+                                                                       into aircraft and military electronic systems.
+                                                           Approval of the TNPS .... ESCC products is granted by the
+                                                       European Space Components Coordination and registered
+                                                                            in   the  ESCC    Qualified    Parts    List,   REP005
+                                                           (www.vishay.com/doc?28789).
+                                              TNPV e3 High Voltage Thin Film Flat Chip Resistors are
+                                                          designed  for most  fields  of modern  electronics where
+                                                                    precision, reliability and stability at high operating voltage
+                                                               are primary concerns (www.vishay.com/doc?28881).
+
+
+Notes
+(1) The quoted IEC standards are also released as EN standards with the same number and identical contents
+(2) For details refer to application note “Preserving Precision: Conformal Coatings Applied to Thin Film Resistors” www.vishay.com/doc?28960
+(3) The IEC 62474 list of declarable substances is maintained in a dedicated database, which is available at http://std.iec.ch/iec62474
+(4) The Global Automotive Declarable Substance List (GADSL) is maintained by the American Chemistry Council and available at www.gadsl.org
+(5) The SVHC list is maintained by the European Chemical Agency (ECHA) and available at http://echa.europa.eu/candidate-list-table
+
+Revision: 10-Apr-2026                                      5                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 6 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+FUNCTIONAL PERFORMANCE
+
+ PERFORMANCE IN SULFUR-CONTAINING AMBIANCE
+
+                                    HUMID SULFUR VAPOR TEST             DRY SULFUR TEST
+ TEST NAME
+                                                  FOS-90                             FOS-105
+
+  Reference specification                         ASTM B 809                             ANSI/EIA-977
+
+  Test conditions                                      90 °C ± 2 °C                           105 °C ± 2 °C
+  (temperature, humidity)                             76 % to 95 % RH              RH not specified, not applicable
+
+  Aggressive agent                                         Sulfur (saturated vapor)                              Sulfur, sublimed
+
+  Failure criteria in VI under magnification       Silver sulfide growth: length shall be < 50 μm               Not applicable
+
+  Failure criteria in electrical test                       ≤ (± 1 % R + 0.05 Ω)                      ≤ (± 1 % R + 0.05 Ω)
+
+  Test duration                                          1000 h                                1000 h
+
+
+                                                                         Axis Title
+         0.4                                                                                                             10000
+                                                                                      ▬▬▬TNPW0201 e3
+                                                                                      ▬▬▬TNPW0402 e3
+                                                                                      ▬▬▬TNPW0603 e3
+    (W)    0.3                                                                             ▬▬▬TNPW0805▬▬▬TNPW1206 e3e3
+                                                                                      ▬▬▬TNPW1210 e3   1000
+ line                                                                                                                                                                                                                                                                                    line line
+         0.2              Dissipation                                                                                                                                                                                                            1st 2nd2nd
+
+                                                                                                                        100      Power
+ -    0.1
+ P
+
+
+
+         0                                                                                                               10
+                      -50                    0                    50       70          100                  150
+                                                              ϑamb - Ambient Temperature (°C)
+
+Derating - General Operation
+
+
+                                                                         Axis Title
+         0.6                                                                                                             10000
+                                                                                      ▬▬▬TNPW0201 e3
+                                                                                      ▬▬▬TNPW0402 e3
+         0.5                                                                             ▬▬▬TNPW0603 e3
+    (W)                                                                                  ▬▬▬TNPW0805▬▬▬TNPW1206 e3e3
+         0.4                                                                             ▬▬▬TNPW1210 e3   1000
+ line                                                                                                                                                                                                                                                                                    line line
+         0.3              Dissipation                                                                                                                                                                                                            1st 2nd2nd
+
+         0.2                                                                                                              100      Power
+
+ -
+ P
+         0.1
+
+
+         0                                                                                                               10
+                      -50                    0                    50       70           100                  150
+                                                              ϑamb - Ambient Temperature (°C)
+
+Derating - Power Operation
+
+
+
+
+
+Revision: 10-Apr-2026                                      6                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 7 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+
+                                                                         Axis Title
+         0.6                                                                                                             10000
+                                                                                ▬▬▬ TNPW0402 e3
+                                                                                ▬▬▬ TNPW0603 e3
+         0.5                                                                       ▬▬▬ TNPW0805 e3
+    (W)                                                                             ▬▬▬ TNPW1206 e3, TNPW1210 e3
+         0.4                                                                                                              1000
+ line                                                                                                                                                                                                                                                                                    line line
+         0.3              Dissipation                                                                                                                                                                                                            1st 2nd2nd
+
+         0.2                                                                                                              100      Power
+
+ -
+ P
+         0.1
+
+
+         0                                                                                                               10
+                      -50                    0                    50       70          100                  150        175
+                                                              ϑamb - Ambient Temperature (°C)
+
+Derating - Advanced Operation
+
+
+                                                                         Axis Title
+         1.4                                                                                                             10000
+                                                                                      ▬▬▬TNPW0201 e3
+                                                                                      ▬▬▬TNPW0402 e3
+         1.2
+                                                                                      ▬▬▬TNPW0603 e3
+    (W)    1.0                                                                             ▬▬▬TNPW0805▬▬▬TNPW1206 e3e3
+                                                                                      ▬▬▬TNPW1210 e3   1000
+ line      0.8                                                                                                                                                                                                                                                                   line line              Dissipation         0.6                                                                                                                                                                                                  1st 2nd2nd
+
+                                                                                                                        100      Power -    0.4
+ P
+         0.2
+
+
+         0                                                                                                               10
+                      -50                    0                    50                     105                150        175
+                                                                             ϑt - Terminal Part Temperature (°C)
+
+
+Derating - Terminal Part Temperature
+
+
+                                                                         Axis Title
+       100                                                                                                             10000
+                                                                                      ▬▬▬TNPW0201 e3
+    (W)                                                                                  ▬▬▬TNPW0402 e3
+                                                                                      ▬▬▬TNPW0603 e3
+                                                                                      ▬▬▬TNPW0805 e3
+2
+                                                                                      ▬▬▬TNPW1206 e3       Power    10
+       Pulse                                                                                                                   1000                                                                                                                                                                                                                                                                                         line line
+                                                                                                                                                                                                                  1st 2nd
+         1
+                                                                                                                       100                Permissible
+
+ -
+            max.
+    Pi,   0.1
+
+                                                                                                                        10
+         10 μs             100 μs             1 ms             10 ms            100 ms              1 s               10 s
+                                                                                                                                                        ti - Pulse Duration
+                     Maximum pulse load, single pulse; applicable if P → 0 and n ≤ 1000 and Uˆ ≤ Uˆ max.;
+                                                for permissible resistance change ± (0.5 % R + 0.05 Ω)
+Single Pulse
+
+
+
+
+Revision: 10-Apr-2026                                      7                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 8 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+
+                                                                         Axis Title
+       100                                                                                                             10000
+                                                                                      ▬▬▬TNPW0201 e3
+    (W)                                                                                  ▬▬▬TNPW0402 e3
+                                                                                      ▬▬▬TNPW0603 e3
+                                                                                      ▬▬▬TNPW0805 e3
+2       Power                                                                                  ▬▬▬TNPW1206 e3        10
+       Pulse                                                                                                                   1000                                                                                                                                                                                                                                                                                         line line
+                                                                                                                                                                                                                  1st 2nd
+         1
+                                                                                                                       100                Permissible
+
+ -
+            max.
+    Pi,   0.1
+
+                                                                                                                        10
+         10 μs             100 μs             1 ms             10 ms            100 ms              1 s               10 s
+                                                                                                                                                        ti - Pulse Duration
+                      Maximum pulse load, continuous pulse; applicable if P ≤ P (ϑamb) and Uˆ ≤ Uˆ max.;
+                                                for permissible resistance change ± (0.5 % R + 0.05 Ω)
+Continuous Pulse
+
+
+                                                                         Axis Title
+       1K                                                                                                             10000
+                                                                                      ▬▬▬TNPW0201 e3
+                                                                                      ▬▬▬TNPW0402 e3
+                                                                                      ▬▬▬TNPW0603 e3
+2 (V)                                                                                  ▬▬▬TNPW0805▬▬▬TNPW1206 e3e3
+          Voltage                                                                                                                   1000     line line
+                                                                                                                                                                                                                  1st 2nd       Pulse   100
+ -                                                                                                                   100
+ ˄Umax.
+
+
+
+
+        10                                                                                                              10
+         10 μs             100 μs             1 ms             10 ms            100 ms              1 s               10 s
+                                                                                                                                                        ti - Pulse Duration
+                      Maximum pulse voltage, single and continuous pulses; applicable if Pˆ ≤ Pˆ max.;
+                                                for permissible resistance change ± (0.5 % R + 0.05 Ω)
+Pulse Voltage
+
+
+                                                                         Axis Title
+      10K                                                                                                             10000
+
+                                                                                     ▬▬▬TNPW0603 e3
+                                                                                     ▬▬▬TNPW0805 e3
+
+
+    (V)   1K                                                                                                              1000
+ line
+2nd Voltage                                                                                                                                                                                                                                                                                line1st line2nd
+     Test   100                                                                                                              100
+
+
+
+
+
+        10                                                                                                               10
+           10                        100                      1K                      10K                      100K
+
+                                          R - Resistance Value (Ω)
+
+                              Pulse load rating in accordance with EN 60115-1 clause 4.27; 1.2 μs/50 μs;
+                        5 pulses at 12 s intervals; for permissible resistance change ± (0.5 % R + 0.05 Ω)
+1.2/50 Pulse
+
+Revision: 10-Apr-2026                                      8                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 9 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+
+                                                                         Axis Title
+      10K                                                                                                             10000
+
+                                                                                     ▬▬▬TNPW0603 e3
+                                                                                     ▬▬▬TNPW0805 e3
+
+
+    (V)   1K                                                                                                              1000
+ line
+2nd Voltage                                                                                                                                                                                                                                                                                line1st line2nd
+     Test   100                                                                                                              100
+
+
+
+
+
+        10                                                                                                               10
+           10                        100                      1K                      10K                      100K
+
+                                          R - Resistance Value (Ω)
+
+                              Pulse load rating in accordance with EN 60115-1 clause 4.27; 10 μs/700 μs;
+                      10 pulses at 1 minute intervals; for permissible resistance change ± (0.5 % R + 0.05 Ω)
+10/700 Pulse
+
+
+                                                                         Axis Title
+         1                                                                                                             10000
+            ▬▬▬TNPW0402 e3
+            ▬▬▬TNPW0603 e3
+            ▬▬▬TNPW0805 e3        (μV/V)        ▬▬▬TNPW1206 e3
+      Ratio          ▬▬▬Multiple curves                                                                                           1000
+ line                                                                                                                                                                                                                                                                                    line line
+         0.12nd Voltage                                                                                                                                                                                                            1st 2nd
+
+                                                                                                                        100      Noise
+         Current
+
+       0.01                                                                                                               10
+          100                      1K                      10K                      100K                   1M
+
+                                                                Resistance Value (Ω)
+
+                                                             In accordance with IEC 60195
+Current Noise Voltage Ratio
+
+
+                                                                         Axis Title
+       130                                                                                                             10000
+                                                                                       ▬▬▬TNPW0402 e3
+       120                                                                              ▬▬▬TNPW0603 e3
+                                                                                       ▬▬▬TNPW0805 e3
+                                                                                       ▬▬▬TNPW1206 e3
+     (dB)   110                                                                                                     ▬▬▬Multiple curves     1000
+  A3
+ line     100                                                                                                                                                                                                                                                                   line line
+2nd      90                                                                                                                                                                                                  1st 2nd
+
+                                                                                                                        100                 Non-Linearity    80
+
+
+        70
+
+
+        60                                                                                                               10
+           10                      100                    1K                     10K                    100K
+
+                                                                Resistance Value (Ω)
+
+                                                             In accordance with IEC 60195
+Non-Linearity
+
+
+
+
+Revision: 10-Apr-2026                                      9                                  Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 10 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+
+                                Axis Title                                                                         Axis Title
+         4                                         10000                      5                                         10000
+            TNPW0201 e3                                                     TNPW0201 e3
+                                                                              4
+         2                                           25 Ω
+                                                      50 Ω                        3
+                                                      100 Ω
+         0                                                                    2
+    (%)                                               1000                                  (ϑ°)                                                 251000Ω
+                                                                              1
+                                                                                                                                                                                                                                                                                         line line                                                                              0                                           50 Ω line R0)/R0     -2                                                                                                         line line                 line Angle2nd -     -4                                                                               1st 2nd             2nd                                                                                            1st 2nd
+                                                                                                 -1     (|Z|                                               100                                               Phase                                               100
+           -6                                                                                     -2                                           100 Ω
+                                                                                                 -3                                           549 Ω
+           -8                                     549 Ω
+                                                                                                 -4
+
+        -10                                         10                              -5                                         10
+           1          10        100       1000                                 1          10        100       1000
+
+                                             f - Frequency (MHz)                                                                                                          f - Frequency (MHz)
+
+HF Performance (1)                               HF Performance (1)
+
+
+                                Axis Title                                                                         Axis Title
+         4                                         10000                      5                                         10000
+            TNPW0402 e3                                                     TNPW0402 e3
+                                                                              4
+         2                                           25 Ω                                                                      25 Ω
+                                                      50 Ω                        3
+         0                                           100 Ω                       2
+    (%)                                               1000                                  (ϑ°)                                               1000
+                                                                              1
+
+                                                                              0 line R0)/R0     -2                                           200 Ω      line line                 line Angle                                                                                                                       line line2nd -     -4                                                                               1st 2nd             2nd                                                                                            1st 2nd
+                                                                                                 -1
+     (|Z|                                                                                                                        100                                                   100                                               Phase                                                                                              Ω                                                                                                 -2                                           50           -6
+
+                                                                                                 -3                                           100 Ω
+           -8                                549 Ω
+                                                                                                 -4                                           200 Ω
+                                                                                                                                549 Ω
+        -10                                         10                              -5                                         10
+           1          10        100       1000                                 1          10        100       1000
+
+                                             f - Frequency (MHz)                                                                                                          f - Frequency (MHz)
+
+HF Performance (1)                               HF Performance (1)
+
+
+                                Axis Title                                                                         Axis Title
+        20                                         10000                     25                                         10000
+            TNPW0603 e3                                                     TNPW0603 e3                            10 Ω
+                                                     10 Ω
+                                                     25 Ω                        20
+                                        Ω         0                                           50
+                                                     100                                         Ω                       15
+                                                     200 Ω
+    (%)                                               1000                                  (ϑ°)    10                                         1000
+        -20
+                                                      549 Ω       line line                 line Angle     5                                                                                                         line line line R0)/R02nd -                                                                                         1st 2nd             2nd       0                                           25 Ω      1st 2nd
+        -40
+                                                                                                                                50                                                                                              Ω
+                                                                                                                        100     (|Z|                                               100                                               Phase     -5                                           100                                                                                               Ω
+                                                      1000 Ω
+                                                                                        -10                     200 Ω / 549 Ω          1000 Ω        -60                                                                                                                                4750 Ω
+                                                 4750 Ω                             -15                                           10 000 Ω
+                                   10 000 Ω
+        -80                                         10                          -20                                         10
+           1          10        100       1000                                 1          10        100       1000
+
+                                             f - Frequency (MHz)                                                                                                          f - Frequency (MHz)
+
+HF Performance (1)                               HF Performance (1)
+
+Note
+(1) Typical figures, HF-characteristic also depends on termination and circuit design
+
+
+
+
+Revision: 10-Apr-2026                                      10                                 Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 11 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+
+                                Axis Title                                                                         Axis Title
+        20                                         10000                     20                                         10000
+            TNPW0805 e3                                                     TNPW0805 e3
+                                             10 Ω
+                                             100 Ω                                                                      10 Ω
+         0                                                                    0
+                                                                                                                        100 Ω
+                                             1000 Ω
+    (%)                                               1000                                  (ϑ°)                                               1000
+        -20                                                                            -20
+                                                                                                                        1000 Ω                     line line line R0)/R0                                                                                                                      line line                 line Angle2nd -                                                                                         1st 2nd             2nd                                                                                            1st 2nd
+        -40                                                                            -40     (|Z|                                               100                                               Phase                                               100
+
+        -60                                                                            -60
+
+                                             10 000 Ω                                                                   10 000 Ω
+        -80                                         10                          -80                                         10
+           1          10        100       1000                                 1          10        100       1000
+
+                                             f - Frequency (MHz)                                                                                                          f - Frequency (MHz)
+
+HF Performance (1)                               HF Performance (1)
+
+Note
+(1) Typical figures, HF-characteristic also depends on termination and circuit design
+
+
+
+
+
+Revision: 10-Apr-2026                                      11                                 Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 12 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+TEST AND REQUIREMENTS
+All tests are carried out in accordance with the following      The testing also covers most of the requirements specified
+specifications:                                           by EIA / ECA-703 and JIS-C-5201-1.
+EN 60115-1, generic specification                          The  tests are carried out under standard atmospheric
+EN 60115-8, sectional specification                              conditions in accordance with IEC 60068-1, 4.3, whereupon
+                                                               the following values are applied:
+EN 140401-801, detail specification
+                                                           Temperature: 15 °C to 35 °C
+IEC 60068-2-xx, test methods
+                                                                   Relative humidity: 25 % to 75 %
+The  parameters  stated  in  the  Test  Procedures  and
+                                                                          Air pressure: 86 kPa to 106 kPa (860 mbar to 1060 mbar)Requirements table are based on the required tests and
+permitted limits of EN 140401-801. The detail specification     A climatic category LCT / UCT / 56 is applied, defined by the
+EN 140401-801 does not cover case size 0201. The table       lower category temperature  (LCT), the upper category
+                                                            temperature (UCT), and the duration of exposure in thepresents only the most important tests, for the  full test
+                                              damp heat, steady state test (56 days).
+schedule refer to the documents listed above. However,
+some  additional  tests and a number  of improvements      The components are mounted for testing on printed circuit
+                                                         boards  in accordance with EN 60115-8,  5.2.2, unlessagainst those minimum requirements have been included.
+                                                              otherwise specified.
+
+
+
+ TEST PROCEDURES AND REQUIREMENTS
+
+ EN 60115-1  IEC 60068-2 (1)                                                  REQUIREMENTS
+                            TEST            PROCEDURE
+  CLAUSE   TEST METHOD                                                  PERMISSIBLE CHANGE (ΔR)
+
+                                                       Stability for product types:
+
+                                                    TNPW0201 e3                22 Ω to 40 kΩ
+
+                                                    TNPW0402 e3               10 Ω to 100 kΩ
+
+                                                    TNPW0603 e3                1 Ω to 332 kΩ
+
+                                                    TNPW0805 e3                 1 Ω to 1 MΩ
+
+                                                    TNPW1206 e3                 1 Ω to 2 MΩ
+
+                                                    TNPW1210 e3               10 Ω to 3.01 MΩ
+
+  6.1                     -           Resistance                           -                         ± 1 %; ± 0.5 %; ± 0.1 %
+
+                              Temperature            At (20 / -55 / 20) °C                 ± 50 ppm/K; ± 25 ppm/K;
+  6.2                     -
+                                       coefficient           and (20 / 125 / 20) °C                 ± 15 ppm/K; ± 10 ppm/K
+
+                                   U =  P70 x R or U = Umax.;
+                                                  whichever is the less severe;                              Endurance
+                                                            1.5 h on; 0.5 h off;                                       at 70 °C:
+                                    general               70 °C; 1000 h                     ± (0.05 % R + 0.01 Ω)
+                                   operation
+                           mode                70 °C; 8000 h                     ± (0.1 % R + 0.02 Ω)
+
+                                                  70 °C; 225 000 h                    ± (0.3 % R + 0.05 Ω)
+                                   U =  P70 x R or U = Umax.;
+                                                  whichever is the less severe;                              Endurance
+  7.1                     -                                    1.5 h on; 0.5 h off;                                       at 70 °C:
+                               power                70 °C; 1000 h                     ± (0.1 % R + 0.01 Ω)
+                                   operation
+                           mode                70 °C; 8000 h                     ± (0.2 % R + 0.02 Ω)
+
+                                                  70 °C; 225 000 h                    ± (0.6 % R + 0.05 Ω)
+                              Endurance      U =  P70 x R or U = Umax.;
+                                       at 70 °C:          whichever is the less severe;
+                              advanced               1.5 h on; 0.5 h off;
+                           mode                70 °C; 1000 h                     ± (0.2 % R + 0.05 Ω)
+
+                             Endurance at            125 °C; 1000 h                    ± (0.05 % R + 0.01 Ω)
+                                 upper
+  7.3                     -                               155 °C; 1000 h                     ± (0.1 % R + 0.02 Ω)
+                                  category
+                                temperature             175 °C; 1000 h                    ± (0.25 % R + 0.05 Ω)
+
+
+
+
+Revision: 10-Apr-2026                                      12                                 Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 13 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+ TEST PROCEDURES AND REQUIREMENTS
+
+ EN 60115-1  IEC 60068-2 (1)                                                  REQUIREMENTS
+                            TEST            PROCEDURE
+  CLAUSE   TEST METHOD                                                  PERMISSIBLE CHANGE (ΔR)
+
+                                                       Stability for product types:
+
+                                                    TNPW0201 e3                22 Ω to 40 kΩ
+
+                                                    TNPW0402 e3               10 Ω to 100 kΩ
+
+                                                    TNPW0603 e3                1 Ω to 332 kΩ
+
+                                                    TNPW0805 e3                 1 Ω to 1 MΩ
+
+                                                    TNPW1206 e3                 1 Ω to 2 MΩ
+
+                                                    TNPW1210 e3               10 Ω to 3.01 MΩ
+
+                        Damp heat,             (40 ± 2) °C; 56 days;
+  10.4           78 (Cab)                                                          ± (0.1 % R + 0.01 Ω)
+                                steady state                (93 ± 3) % RH
+
+                        Damp heat,
+                                steady state                  (85 ± 2) °C
+                                   accelerated:                (85 ± 5) % RH
+  10.5           67 (Cy)                                                           ± (0.1 % R + 0.01 Ω)
+                                    general         U =  0.1 x P70 x R ;
+                                   operation        U ≤ 0.3 x Umax.; 1000 h
+                           mode
+
+  -               1 (Ab)          Cold                   -55 °C; 2 h                      ± (0.05 % R + 0.01 Ω)
+
+                                           30 min at LCT and 30 min at UCT;
+                             Rapid change  10.1           14 (Na)                     LCT = -55 °C; UCT = 155 °C;               ± (0.1 % R + 0.01 Ω)
+                                   of temperature
+                                                    1000 cycles
+
+                                  Short time
+                                      U = 2.5 x  P70 x R                                    overload:
+                                                              or U = 2 x Umax.;                                    general                                             ± (0.05 % R + 0.01 Ω)
+                                                  whichever is the less severe;
+                                   operation
+                                                        5 s
+                           mode
+  8.1                     -
+                                  Short time
+                                      U = 2.5 x  P70 x R                                    overload:
+                                                              or U = 2 x Umax.;                               power                                              ± (0.1 % R + 0.01 Ω)
+                                                  whichever is the less severe;
+                                   operation
+                                                        5 s
+                           mode
+
+                                   Single pulse                Severity no. 4:
+                                 high                                       voltage       U = 10 x  P70 x R  or                  ± (0.5 % R + 0.02 Ω)                                    overload:
+                                        U = 2 x Umax.;                                    general                                                 no visible damage
+                                   operation         whichever is the less severe;
+                           mode            10 pulses 10 μs/700 μs
+  8.2                     -
+                                   Single pulse                Severity no. 4:
+                                 high                                       voltage       U = 10 x  P70 x R  or                  ± (1 % R + 0.02 Ω)                                    overload:
+                                        U = 2 x Umax.;                               power                                                                                     no visible damage
+                                   operation         whichever is the less severe;
+                           mode            10 pulses 10 μs/700 μs
+
+                                     Periodic
+                                      U =  15 x P70 x R                                          electric
+                                                              or U = 2 x Umax.;                                    overload:                                             ± (0.5 % R + 0.05 Ω)
+                                                            0.1 s on; 2.5 s off;
+                                    general                                                 no visible damage
+                                                  whichever is the less severe;
+                                   operation
+                                                    1000 cycles
+                           mode
+  8.4 (2)                  -
+                                     Periodic
+                                      U =  15 x P70 x R                                          electric
+                                                              or U = 2 x Umax.;                                    overload:                                              ± (1 % R + 0.05 Ω)
+                                                            0.1 s on; 2.5 s off;
+                               power                                                                                    no visible damage (2)
+                                                  whichever is the less severe;
+                                   operation
+                                                    1000 cycles
+                           mode
+
+
+
+
+
+Revision: 10-Apr-2026                                      13                                 Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 14 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+
+ TEST PROCEDURES AND REQUIREMENTS
+
+ EN 60115-1  IEC 60068-2 (1)                                                  REQUIREMENTS
+                            TEST            PROCEDURE
+  CLAUSE   TEST METHOD                                                  PERMISSIBLE CHANGE (ΔR)
+
+                                                       Stability for product types:
+
+                                                    TNPW0201 e3                22 Ω to 40 kΩ
+
+                                                    TNPW0402 e3               10 Ω to 100 kΩ
+
+                                                    TNPW0603 e3                1 Ω to 332 kΩ
+
+                                                    TNPW0805 e3                 1 Ω to 1 MΩ
+
+                                                    TNPW1206 e3                 1 Ω to 2 MΩ
+
+                                                    TNPW1210 e3               10 Ω to 3.01 MΩ
+                                                    IEC 61340-3-1 (1);
+                                                   3 pos. + 3 neg.
+                                                      (equivalent to MIL-STD-883, method                                   Electro static
+                                                             3015)                                  discharge
+  8.5                     -                         TNPW0201 e3: 400 V                  ± (0.5 % R + 0.05 Ω)
+                            (human body
+                                           TNPW0402 e3: 500 V
+                                  model)                                          TNPW0603 e3: 1000 V
+                                          TNPW0805 e3: 1500 V
+                                          TNPW1206 e3: 2000 V
+
+                                                 Endurance by sweeping;
+                                                  10 Hz to 2000 Hz;
+                                                                               ± (0.05 % R + 0.01 Ω)
+  9.11            6 (Fc)          Vibration              no resonance;
+                                                                                     no visible damage
+                                                      amplitude ≤ 1.5 mm or
+                                                   ≤ 200 m/s2; 7.5 h
+
+                                                        Solder bath method;
+                                               SnPb40; non-activated flux
+                                                       (215 ± 3) °C; (3 ± 0.3) s
+                                                                        Good tinning (≥ 95 % covered);
+  11.1           58 (Td)        Solderability
+                                                        Solder bath method;                     no visible damage
+                                              SnAg3Cu0.5 or SnAg3.5;
+                                                          non-activated flux
+                                                       (235 ± 3) °C; (2 ± 0.2) s
+
+                                Resistance to           Solder bath method;
+  11.2           58 (Td)                                                                               ± (0.02 % R + 0.01 Ω)
+                                  soldering heat         (260 ± 5) °C; (10 ± 1) s (3)
+
+                           Component
+  11.3           45 (XA)          solvent        Isopropyl alcohol + 50 °C; method 2             No visible damage
+                                    resistance
+
+                                           TNPW0201 e3: 2 N
+
+                                 Shear     TNPW0402 e3 and TNPW0603 e3: 9 N
+  9.7            21 (Ue3)        (adhesion)                                          No visible damage
+                                       TNPW0805 e3, TNPW1206 e3,
+                                               and TNPW1210 e3: 45 N
+
+                                                                               ± (0.05 % R + 0.01 Ω)
+                                  Substrate
+  9.8            21 (Ue1)                           Depth 2 mm, 3 times                    no visible damage,                                bending
+                                                                                no open circuit in bent position
+
+  12.2                    -          Voltage proof         URMS = Uins; 60 ± 5 s               No flashover or breakdown
+
+                                                    IEC 60695-11-5 (1),
+  12.4                    -          Flammability                                        No burning after 30 s
+                                                      needle flame test; 10 s
+
+Notes
+(1) The quoted IEC standards are also released as EN standards with the same number and identical contents
+(2) Periodic electric overload test for power operation mode not applicable for case size 0201
+(3) For TNPW0201 e3 only similar to DIN EN 60115-8 test procedure. Due to the components small size they were fixed by glue previous to
+   testing instead of applying tweezers
+
+
+
+
+
+Revision: 10-Apr-2026                                      14                                 Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 15 ===
+                                     TNPW e3
+            www.vishay.com                                               Vishay
+
+DIMENSIONS
+
+
+                                                                     L
+
+                                                                        Tt
+
+
+
+
+
+                                                   W
+                            H
+
+
+                                                                           Tb
+
+
+ DIMENSIONS AND MASS
+
+                          L          W             H                    Tt / Tb           MASS TYPE / SIZE
+                        (mm)              (mm)              (mm)             (mm)                (mg)
+
+ TNPW0201 e3             0.6 ± 0.05             0.3 ± 0.05            0.23 ± 0.03           0.12 ± 0.05              0.14
+
+ TNPW0402 e3             1.0 ± 0.05             0.5 ± 0.05            0.35 ± 0.05            0.2 ± 0.10               0.65
+
+ TNPW0603 e3            1.55 ± 0.05           0.85 ± 0.10           0.45 ± 0.10            0.3 ± 0.20              2
+
+ TNPW0805 e3              2.0 ± 0.1            1.25 ± 0.15           0.45 ± 0.10            0.4 ± 0.20                5.5
+
+ TNPW1206 e3          3.2 + 0.1 / - 0.2          1.6 ± 0.15            0.55 ± 0.10            0.5 ± 0.25              10
+
+ TNPW1210 e3          3.2 + 0.1 / - 0.2         2.45 ± 0.15           0.60 ± 0.15            0.5 ± 0.25              16
+
+
+SOLDERING RECOMMENDATIONS
+
+For recommended solder pad dimensions please refer to www.vishay.com/doc?28950.
+
+For recommended soldering profiles please refer to www.vishay.com/doc?31090.
+
+
+ REVISION HISTORY
+
+  REVISION DATE          DESCRIPTION
+
+                              • Update of material categorization
+  10-Apr-2026
+                              • Added rated dissipation at terminal part temperature 105 °C
+
+
+
+
+
+Revision: 10-Apr-2026                                      15                                 Document Number: 28758
+                                      For technical questions, contact: thinfilmchip@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+=== TNPW0402 PDF PAGE 16 ===
+                                       Legal Disclaimer Notice
+            www.vishay.com                                               Vishay
+
+                          Disclaimer
+
+
+
+ALL PRODUCT, PRODUCT SPECIFICATIONS AND DATA ARE SUBJECT TO CHANGE WITHOUT NOTICE TO IMPROVE
+RELIABILITY, FUNCTION OR DESIGN OR OTHERWISE.
+
+Vishay Intertechnology, Inc., its affiliates, agents, and employees, and all persons acting on its or their behalf (collectively,
+“Vishay”), disclaim any and all liability for any errors, inaccuracies or incompleteness contained in any datasheet or in any other
+disclosure relating to any product.
+
+Vishay makes no warranty, representation or guarantee regarding the suitability of the products for any particular purpose or
+the continuing production of any product. To the maximum extent permitted by applicable law, Vishay disclaims (i) any and all
+liability arising out of the application or use of any product,  (ii) any and  all liability, including without limitation special,
+consequential or incidental damages, and  (iii) any and all implied warranties, including warranties of fitness for particular
+purpose, non-infringement and merchantability.
+
+Statements regarding the suitability of products for certain types of applications are based on Vishay's knowledge of typical
+requirements that are often placed on Vishay products in generic applications. Such statements are not binding statements
+about the suitability of products for a particular application. It is the customer's responsibility to validate that a particular product
+with the properties described in the product specification is suitable for use in a particular application. Parameters provided in
+datasheets and / or specifications may vary in different applications and performance may vary over time. All operating
+parameters, including typical parameters, must be validated for each customer application by the customer's technical experts.
+Product specifications do not expand or otherwise modify Vishay's terms and conditions of purchase, including but not limited
+to the warranty expressed therein.
+
+Hyperlinks included in this datasheet may direct users to third-party websites. These links are provided as a convenience and
+for informational purposes only. Inclusion of these hyperlinks does not constitute an endorsement or an approval by Vishay of
+any of the products, services or opinions of the corporation, organization or individual associated with the third-party website.
+Vishay disclaims any and all liability and bears no responsibility for the accuracy, legality or content of the third-party website
+or for that of subsequent links.
+
+Vishay products are not designed for use in life-saving or life-sustaining applications or any application in which the failure of
+the Vishay product could result in personal injury or death unless specifically qualified in writing by Vishay. Customers using or
+selling Vishay products not expressly indicated for use in such applications do so at their own risk. Please contact authorized
+Vishay personnel to obtain written terms and conditions regarding products designed for such applications.
+
+No license, express or implied, by estoppel or otherwise, to any intellectual property rights is granted by this document or by
+any conduct of Vishay. Product names and markings noted herein may be trademarks of their respective owners.
+
+
+
+
+
+© 2026 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED
+
+Revision: 01-Jan-2026                                      1                                  Document Number: 91000
+
+
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                 ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "all_step_geometry_valid": true,
+  "tested_clear_bore_diameter_mm": 8.98,
+  "tested_bore_Z_mm": [
+    -20,
+    30
+  ],
+  "solid_intersection_volume_mm3": 0.0,
+  "pcb_sha256": "2022f21be92650bd2935fab72a30888d504ca824a4667b77b163c384b796f56e"
+}
